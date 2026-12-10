@@ -1835,6 +1835,18 @@
                                             placeholder="https://.../kop.png">
                                     </div>
                                     <div class="mb-3">
+                                        <label class="form-label fw-semibold small">Link Logo Kiri Kop Raport Semester</label>
+                                        <input type="url" class="form-control bg-light" id="set-raport-logo-kiri"
+                                            placeholder="https://.../logo-kiri.png">
+                                        <small class="text-muted" style="font-size:0.75rem;">Kosongkan untuk memakai Logo Aplikasi / default</small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold small">Link Logo Kanan Kop Raport Semester</label>
+                                        <input type="url" class="form-control bg-light" id="set-raport-logo-kanan"
+                                            placeholder="https://.../logo-kanan.png">
+                                        <small class="text-muted" style="font-size:0.75rem;">Kosongkan untuk memakai emblem DT default</small>
+                                    </div>
+                                    <div class="mb-3">
                                         <label class="form-label fw-semibold small">Link Tanda Tangan Kepala
                                             Sekolah</label>
                                         <input type="url" class="form-control bg-light" id="set-ttd-kepsek"
@@ -2243,6 +2255,10 @@
                         $('#set-app-bg').val(options.appSettings.APP_BG);
                     }
                     if (options.appSettings.KOP_SURAT) $('#set-kop-surat').val(options.appSettings.KOP_SURAT);
+                    const logoKiri = options.appSettings.RAPORT_LOGO_KIRI || localStorage.getItem('pdpat_raport_logo_kiri') || '';
+                    const logoKanan = options.appSettings.RAPORT_LOGO_KANAN || localStorage.getItem('pdpat_raport_logo_kanan') || '';
+                    if (logoKiri) $('#set-raport-logo-kiri').val(logoKiri);
+                    if (logoKanan) $('#set-raport-logo-kanan').val(logoKanan);
                     if (options.appSettings.TTD_KEPSEK) $('#set-ttd-kepsek').val(options.appSettings.TTD_KEPSEK);
                     if (options.appSettings.NAMA_WAKA) $('#set-nama-waka').val(options.appSettings.NAMA_WAKA);
                     if (options.appSettings.TTD_WAKA) $('#set-ttd-waka').val(options.appSettings.TTD_WAKA);
@@ -4476,7 +4492,15 @@
                 const tanggalText = $('#sem-meta-tanggal').val() || 'Bandung, 4 Mei 2026';
                 const kepsekText = $('#sem-meta-kepsek').val() || 'Dewi Puspita, S.Si';
                 const nikKepsekText = $('#sem-meta-nik-kepsek').val() || '220712.2.053';
-                const leftLogoUrl = (window.appSettings && window.appSettings.APP_LOGO) ? window.appSettings.APP_LOGO : DEFAULT_SMAPI_LOGO;
+                const leftLogoUrl = ($('#set-raport-logo-kiri').val() || '').trim()
+                    || (window.appSettings && window.appSettings.RAPORT_LOGO_KIRI)
+                    || localStorage.getItem('pdpat_raport_logo_kiri')
+                    || (window.appSettings && window.appSettings.APP_LOGO)
+                    || DEFAULT_SMAPI_LOGO;
+                const rightLogoUrl = ($('#set-raport-logo-kanan').val() || '').trim()
+                    || (window.appSettings && window.appSettings.RAPORT_LOGO_KANAN)
+                    || localStorage.getItem('pdpat_raport_logo_kanan')
+                    || '';
 
                 const dtLogoSvg = `
                     <svg viewBox="0 0 100 100" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
@@ -4534,7 +4558,9 @@
                                     <div class="raport-kop-sub">Telp 081299312010, website : smapi.daaruttauhiid.sch.id Email : smadtbsputri@gmail.com</div>
                                 </td>
                                 <td style="width: 72px; text-align: center;">
-                                    ${dtLogoSvg}
+                                    ${rightLogoUrl
+                                        ? `<img src="${escapeHtmlAttr(rightLogoUrl)}" alt="Logo Kanan" style="width: 62px; height: 62px; object-fit: contain;" onerror="this.style.display='none'">`
+                                        : dtLogoSvg}
                                 </td>
                             </tr>
                         </table>
@@ -4767,11 +4793,20 @@
             /* --- BAGIAN PENGATURAN APP (TAMPILAN & AKSES) --- */
 
             function saveSettingsBatch() {
+                const logoKiriVal = ($('#set-raport-logo-kiri').val() || '').trim();
+                const logoKananVal = ($('#set-raport-logo-kanan').val() || '').trim();
+                try {
+                    localStorage.setItem('pdpat_raport_logo_kiri', logoKiriVal);
+                    localStorage.setItem('pdpat_raport_logo_kanan', logoKananVal);
+                } catch (e) {}
+
                 const settingsData = {
                     APP_NAME: $('#set-app-name').val(),
                     APP_LOGO: $('#set-app-logo').val(),
                     APP_BG: $('#set-app-bg').val(),
                     KOP_SURAT: $('#set-kop-surat').val(),
+                    RAPORT_LOGO_KIRI: logoKiriVal,
+                    RAPORT_LOGO_KANAN: logoKananVal,
                     TTD_KEPSEK: $('#set-ttd-kepsek').val(),
                     NAMA_WAKA: $('#set-nama-waka').val(),
                     TTD_WAKA: $('#set-ttd-waka').val(),
