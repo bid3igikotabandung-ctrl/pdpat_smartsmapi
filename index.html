@@ -81,6 +81,7 @@
             background-size: 50% 100%;
             animation: waveAnim 8s linear infinite;
         }
+
         .wave.wave2 {
             top: -5px;
             background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="%23ffffff" fill-opacity="0.3"></path></svg>') repeat-x;
@@ -88,8 +89,13 @@
         }
 
         @keyframes waveAnim {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
         }
 
         /* Bubbles */
@@ -100,16 +106,61 @@
             border-radius: 50%;
             animation: floatUp infinite ease-in;
         }
-        .bubble1 { width: 25px; height: 25px; left: 15%; animation-duration: 8s; animation-delay: 1s; }
-        .bubble2 { width: 35px; height: 35px; left: 45%; animation-duration: 12s; animation-delay: 4s; }
-        .bubble3 { width: 20px; height: 20px; left: 75%; animation-duration: 6s; animation-delay: 2s; }
-        .bubble4 { width: 28px; height: 28px; left: 85%; animation-duration: 10s; animation-delay: 0s; }
-        .bubble5 { width: 45px; height: 45px; left: 30%; animation-duration: 14s; animation-delay: 6s; }
+
+        .bubble1 {
+            width: 25px;
+            height: 25px;
+            left: 15%;
+            animation-duration: 8s;
+            animation-delay: 1s;
+        }
+
+        .bubble2 {
+            width: 35px;
+            height: 35px;
+            left: 45%;
+            animation-duration: 12s;
+            animation-delay: 4s;
+        }
+
+        .bubble3 {
+            width: 20px;
+            height: 20px;
+            left: 75%;
+            animation-duration: 6s;
+            animation-delay: 2s;
+        }
+
+        .bubble4 {
+            width: 28px;
+            height: 28px;
+            left: 85%;
+            animation-duration: 10s;
+            animation-delay: 0s;
+        }
+
+        .bubble5 {
+            width: 45px;
+            height: 45px;
+            left: 30%;
+            animation-duration: 14s;
+            animation-delay: 6s;
+        }
 
         @keyframes floatUp {
-            0% { transform: translateY(0) translateX(0); opacity: 1; }
-            50% { transform: translateY(-400px) translateX(30px); }
-            100% { transform: translateY(-1000px) translateX(-30px); opacity: 0; }
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+
+            50% {
+                transform: translateY(-400px) translateX(30px);
+            }
+
+            100% {
+                transform: translateY(-1000px) translateX(-30px);
+                opacity: 0;
+            }
         }
 
         /* Sea Elements (Fishes & Starfish) */
@@ -118,24 +169,70 @@
             animation: swim linear infinite;
             z-index: 5;
         }
-        .fish1 { top: 30%; left: -100px; font-size: 3rem; color: rgba(255, 255, 255, 0.9); animation-duration: 15s; animation-delay: 1s; }
-        .fish2 { top: 60%; left: -100px; font-size: 4rem; color: rgba(255, 255, 255, 0.9); animation-duration: 20s; animation-delay: 5s; }
+
+        .fish1 {
+            top: 30%;
+            left: -100px;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.9);
+            animation-duration: 15s;
+            animation-delay: 1s;
+        }
+
+        .fish2 {
+            top: 60%;
+            left: -100px;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.9);
+            animation-duration: 20s;
+            animation-delay: 5s;
+        }
+
         .starfish {
-            position: absolute; bottom: 20px; right: 20px; font-size: 2.5rem; color: rgba(255, 255, 255, 0.9); transform: rotate(45deg); animation: pulse 3s infinite alternate; z-index: 5;
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            transform: rotate(45deg);
+            animation: pulse 3s infinite alternate;
+            z-index: 5;
         }
 
         @keyframes swim {
-            0% { transform: translateX(-100px) translateY(0) scaleX(-1); }
-            25% { transform: translateX(150px) translateY(-30px) scaleX(-1); }
-            50% { transform: translateX(450px) translateY(30px) scaleX(-1); }
-            50.1% { transform: translateX(450px) translateY(30px) scaleX(1); }
-            75% { transform: translateX(150px) translateY(-40px) scaleX(1); }
-            100% { transform: translateX(-100px) translateY(0) scaleX(1); }
+            0% {
+                transform: translateX(-100px) translateY(0) scaleX(-1);
+            }
+
+            25% {
+                transform: translateX(150px) translateY(-30px) scaleX(-1);
+            }
+
+            50% {
+                transform: translateX(450px) translateY(30px) scaleX(-1);
+            }
+
+            50.1% {
+                transform: translateX(450px) translateY(30px) scaleX(1);
+            }
+
+            75% {
+                transform: translateX(150px) translateY(-40px) scaleX(1);
+            }
+
+            100% {
+                transform: translateX(-100px) translateY(0) scaleX(1);
+            }
         }
 
         @keyframes pulse {
-            0% { transform: rotate(45deg) scale(1); }
-            100% { transform: rotate(55deg) scale(1.1); }
+            0% {
+                transform: rotate(45deg) scale(1);
+            }
+
+            100% {
+                transform: rotate(55deg) scale(1.1);
+            }
         }
 
         #sidebar .sidebar-header {
@@ -326,7 +423,8 @@
         }
 
         .login-card {
-            background: rgba(255, 255, 255, 0.15); /* Glassy transparent */
+            background: rgba(255, 255, 255, 0.15);
+            /* Glassy transparent */
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
             border-radius: 20px;
@@ -339,20 +437,21 @@
         }
 
         /* Teks lebih jelas */
-        .login-card .text-dark, 
+        .login-card .text-dark,
         .login-card .text-muted,
         .login-card h4 {
             color: #fff !important;
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
         }
-        
+
         .login-card .form-label {
             color: #fff !important;
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
         }
 
         /* Input transparan */
-        .login-card .form-control, .login-card .form-select {
+        .login-card .form-control,
+        .login-card .form-select {
             background-color: rgba(255, 255, 255, 0.2) !important;
             border: 1px solid rgba(255, 255, 255, 0.4);
             color: #fff !important;
@@ -364,7 +463,8 @@
         }
 
         .login-card .form-select option {
-            color: #000; /* Agar opsi dropdown tetap bisa dibaca saat dibuka (karena background defaultnya putih) */
+            color: #000;
+            /* Agar opsi dropdown tetap bisa dibaca saat dibuka (karena background defaultnya putih) */
         }
 
         .nav-pills .nav-link {
@@ -482,7 +582,8 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label text-muted small fw-semibold">Topik Kuesioner (Bulan Ini)</label>
-                            <input type="text" class="form-control form-control-lg bg-light text-primary fw-bold" id="login-santri-kategori" readonly value="Memuat...">
+                            <input type="text" class="form-control form-control-lg bg-light text-primary fw-bold"
+                                id="login-santri-kategori" readonly value="Memuat...">
                             <input type="hidden" id="login-santri-kategori-hidden">
                         </div>
                         <div class="mb-4">
@@ -562,7 +663,8 @@
     <div id="santri-wrapper" style="display: none;" class="w-100">
         <nav class="navbar navbar-expand-lg navbar-custom">
             <div class="container-fluid">
-                <h5 class="mb-0 fw-bold text-primary app-name-text"><i class="fa-solid fa-graduation-cap me-2 app-logo-icon"></i>Portal Santri PDPAT</h5>
+                <h5 class="mb-0 fw-bold text-primary app-name-text"><i
+                        class="fa-solid fa-graduation-cap me-2 app-logo-icon"></i>Portal Santri PDPAT</h5>
                 <div class="d-flex align-items-center">
                     <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-2"
                         style="width: 35px; height: 35px;">
@@ -585,7 +687,8 @@
                     <div class="card-table">
                         <h4 class="fw-bold mb-4 text-center">Formulir Kuesioner Bulanan</h4>
                         <div class="alert alert-warning text-center fw-bold shadow-sm" role="alert">
-                            <i class="fa-solid fa-triangle-exclamation me-2"></i> PERHATIAN: Anda sedang mengisi kuesioner untuk periode <span id="santri-active-period" class="text-danger">Memuat...</span>
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i> PERHATIAN: Anda sedang mengisi
+                            kuesioner untuk periode <span id="santri-active-period" class="text-danger">Memuat...</span>
                         </div>
 
                         <div class="mb-4">
@@ -620,7 +723,8 @@
     <div id="walas-wrapper" style="display: none;" class="w-100">
         <nav class="navbar navbar-expand-lg navbar-custom">
             <div class="container-fluid">
-                <h5 class="mb-0 fw-bold text-success app-name-text"><i class="fa-solid fa-chalkboard-user me-2 app-logo-icon"></i>Portal Wali Kelas
+                <h5 class="mb-0 fw-bold text-success app-name-text"><i
+                        class="fa-solid fa-chalkboard-user me-2 app-logo-icon"></i>Portal Wali Kelas
                 </h5>
                 <div class="d-flex align-items-center">
                     <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-2"
@@ -642,7 +746,11 @@
             <div class="row justify-content-center">
                 <div class="col-md-8">
                     <div class="card-table">
-                        <h4 class="fw-bold mb-4 text-center">Form Rekap Observasi (RO) Wali Kelas</h4>
+                        <h4 class="fw-bold mb-3 text-center">Form Rekap Observasi (RO) Wali Kelas</h4>
+                        <div class="alert alert-warning text-center fw-bold shadow-sm mb-4" role="alert">
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i> Periode Penilaian Aktif: <span
+                                id="walas-active-period" class="text-danger">Memuat...</span>
+                        </div>
                         <form id="formWalas" onsubmit="event.preventDefault(); submitFormWalas();">
                             <div class="mb-4">
                                 <label class="form-label fw-semibold">Kelas Santri</label>
@@ -655,12 +763,12 @@
                             <div class="mb-4">
                                 <label class="form-label fw-semibold">Pilih Santri yang Dinilai</label>
                                 <select class="form-select bg-light select-santri-all" id="walas-santri-select"
-                                    required>
+                                    onchange="renderWalasObservasi(this.value)" required>
                                     <option value="" selected disabled>-- Pilih Santri --</option>
                                 </select>
                             </div>
                             <div id="walas-observasi-container" class="mb-4">
-                                <!-- 10 Pertanyaan Observasi Walas di-render via JS -->
+                                <!-- Pertanyaan Observasi Walas di-render secara dinamis dari Bank Soal -->
                             </div>
                             <div class="mb-4">
                                 <label class="form-label fw-semibold">Catatan Wali Kelas</label>
@@ -680,7 +788,8 @@
     <div id="wasuh-wrapper" style="display: none;" class="w-100">
         <nav class="navbar navbar-expand-lg navbar-custom">
             <div class="container-fluid">
-                <h5 class="mb-0 fw-bold text-info app-name-text"><i class="fa-solid fa-house-user me-2 app-logo-icon"></i>Portal Musyrifah
+                <h5 class="mb-0 fw-bold text-info app-name-text"><i
+                        class="fa-solid fa-house-user me-2 app-logo-icon"></i>Portal Musyrifah
                 </h5>
                 <div class="d-flex align-items-center">
                     <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center me-2"
@@ -702,7 +811,11 @@
             <div class="row justify-content-center">
                 <div class="col-md-8">
                     <div class="card-table">
-                        <h4 class="fw-bold mb-4 text-center">Form Rekap Observasi (RO) Musyrifah</h4>
+                        <h4 class="fw-bold mb-3 text-center">Form Rekap Observasi (RO) Musyrifah</h4>
+                        <div class="alert alert-warning text-center fw-bold shadow-sm mb-4" role="alert">
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i> Periode Penilaian Aktif: <span
+                                id="wasuh-active-period" class="text-danger">Memuat...</span>
+                        </div>
                         <form id="formWasuh" onsubmit="event.preventDefault(); submitFormWasuh();">
                             <div class="mb-4">
                                 <label class="form-label fw-semibold">Kelas Santri</label>
@@ -715,12 +828,12 @@
                             <div class="mb-4">
                                 <label class="form-label fw-semibold">Pilih Santri yang Dinilai</label>
                                 <select class="form-select bg-light select-santri-all" id="wasuh-santri-select"
-                                    required>
+                                    onchange="renderWasuhObservasi(this.value)" required>
                                     <option value="" selected disabled>-- Pilih Santri --</option>
                                 </select>
                             </div>
                             <div id="wasuh-observasi-container" class="mb-4">
-                                <!-- 20 Pertanyaan Observasi Wasuh di-render via JS -->
+                                <!-- Pertanyaan Observasi Wasuh di-render secara dinamis dari Bank Soal -->
                             </div>
                             <div class="mb-4">
                                 <label class="form-label fw-semibold">Catatan Musyrifah</label>
@@ -738,7 +851,8 @@
 
     <!-- App Wrapper (Hidden by default until logged in) -->
     <div id="app-wrapper" style="display: none;">
-        <div class="d-flex w-100 min-vh-100" id="admin-dynamic-bg" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+        <div class="d-flex w-100 min-vh-100" id="admin-dynamic-bg"
+            style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
             <!-- Sidebar -->
             <nav id="sidebar">
                 <!-- Ocean Background Animations -->
@@ -758,9 +872,11 @@
                 <div class="sidebar-content-wrapper">
                     <div class="sidebar-header">
                         <h4 class="app-name-text">
-                            <span class="app-logo-container d-inline-block rounded me-2 overflow-hidden" style="width: 28px; height: 28px; vertical-align: middle;">
+                            <span class="app-logo-container d-inline-block rounded me-2 overflow-hidden"
+                                style="width: 28px; height: 28px; vertical-align: middle;">
                                 <i class="fa-solid fa-graduation-cap app-logo-icon" style="font-size: 24px;"></i>
-                                <img src="" class="app-logo-img d-none" style="width: 100%; height: 100%; object-fit: cover;">
+                                <img src="" class="app-logo-img d-none"
+                                    style="width: 100%; height: 100%; object-fit: cover;">
                             </span>
                             Portal PDPAT
                         </h4>
@@ -773,22 +889,27 @@
                                 Dashboard</a>
                         </li>
                         <li>
-                            <a href="#" onclick="navigate('penilaian-diri', this)"><i class="fa-solid fa-user-check"></i>
+                            <a href="#" onclick="navigate('penilaian-diri', this)"><i
+                                    class="fa-solid fa-user-check"></i>
                                 Penilaian Diri</a>
                         </li>
                         <li>
-                            <a href="#" onclick="navigate('penilaian-teman', this)"><i class="fa-solid fa-users"></i> Antar
+                            <a href="#" onclick="navigate('penilaian-teman', this)"><i class="fa-solid fa-users"></i>
+                                Antar
                                 Teman</a>
                         </li>
                         <li>
-                            <a href="#" onclick="navigate('hifdzul-lisan', this)"><i class="fa-solid fa-comments"></i> Hifdzul Lisan</a>
+                            <a href="#" onclick="navigate('hifdzul-lisan', this)"><i class="fa-solid fa-comments"></i>
+                                Hifdzul Lisan</a>
                         </li>
                         <li>
-                            <a href="#" onclick="navigate('ro-walas', this)"><i class="fa-solid fa-chalkboard-user"></i> RO
+                            <a href="#" onclick="navigate('ro-walas', this)"><i class="fa-solid fa-chalkboard-user"></i>
+                                RO
                                 Walas</a>
                         </li>
                         <li>
-                            <a href="#" onclick="navigate('ro-wasuh', this)"><i class="fa-solid fa-house-chimney-user"></i>
+                            <a href="#" onclick="navigate('ro-wasuh', this)"><i
+                                    class="fa-solid fa-house-chimney-user"></i>
                                 RO
                                 Wasuh</a>
                         </li>
@@ -802,10 +923,12 @@
                                 Akhir</a>
                         </li>
                         <li>
-                            <a href="#" onclick="navigate('raport-kumulatif', this)"><i class="fa-solid fa-file-invoice"></i> Raport Kumulatif</a>
+                            <a href="#" onclick="navigate('raport-kumulatif', this)"><i
+                                    class="fa-solid fa-file-invoice"></i> Raport Kumulatif</a>
                         </li>
                         <li>
-                            <a href="#" onclick="navigate('manajemen-soal', this)"><i class="fa-solid fa-list-check"></i>
+                            <a href="#" onclick="navigate('manajemen-soal', this)"><i
+                                    class="fa-solid fa-list-check"></i>
                                 Manajemen Soal</a>
                         </li>
                         <li class="mt-4 pt-3 border-top border-light border-opacity-25">
@@ -856,37 +979,69 @@
                             <p class="text-muted mb-0">Statistik dan Progress Evaluasi PDPAT</p>
                         </div>
                         <div>
-                            <select id="filter-bulan-dashboard" class="form-select shadow-sm border-0 bg-white fw-semibold text-primary" onchange="loadDashboardData()" style="min-width: 200px;">
+                            <select id="filter-bulan-dashboard"
+                                class="form-select shadow-sm border-0 bg-white fw-semibold text-primary"
+                                onchange="loadDashboardData()" style="min-width: 200px;">
                                 <option value="Juli - Disiplin">Juli - Disiplin</option>
                                 <option value="Agustus - Berani" selected>Agustus - Berani</option>
                                 <option value="September - Tangguh">September - Tangguh</option>
                                 <option value="Oktober - Ikhlas">Oktober - Ikhlas</option>
                                 <option value="November - Jujur">November - Jujur</option>
+                                <option value="Januari - Disiplin">Januari - Disiplin</option>
+                                <option value="Februari - Berani">Februari - Berani</option>
+                                <option value="Maret - Tangguh">Maret - Tangguh</option>
+                                <option value="April - Ikhlas">April - Ikhlas</option>
+                                <option value="Mei - Jujur">Mei - Jujur</option>
+                                <option value="Semester 1 - Kumulatif">Semester 1 - Kumulatif</option>
+                                <option value="Semester 2 - Kumulatif">Semester 2 - Kumulatif</option>
                             </select>
                         </div>
                     </div>
 
                     <div class="row mb-4">
                         <div class="col-12">
-                            <div class="card-table bg-primary bg-opacity-10 border-0 shadow-sm d-flex justify-content-between align-items-center p-3 rounded">
+                            <div
+                                class="card-table bg-primary bg-opacity-10 border-0 shadow-sm d-flex flex-wrap justify-content-between align-items-center gap-3 p-3 rounded">
                                 <div>
-                                    <h6 class="fw-bold mb-1 text-primary"><i class="fa-solid fa-gear me-2"></i>Pengaturan Periode Aktif Sistem</h6>
-                                    <p class="text-muted small mb-0">Ubah bulan yang sedang berjalan. Mengubah ini akan berdampak pada seluruh isian kuesioner.</p>
+                                    <h6 class="fw-bold mb-1 text-primary"><i
+                                            class="fa-solid fa-gear me-2"></i>Pengaturan Periode & Mode Penilaian Sistem
+                                    </h6>
+                                    <p class="text-muted small mb-0">Ubah periode dan mode penilaian berjalan (Bulanan
+                                        per tema atau Kumulatif seluruh soal aktif). Pengaturan ini berdampak langsung
+                                        pada seluruh kuesioner.</p>
                                 </div>
-                                <div class="d-flex gap-2 align-items-center">
-                                    <select id="admin-active-period" class="form-select form-select-sm fw-bold border-primary text-primary shadow-sm" style="min-width: 200px;">
-                                        <option value="Juli - Disiplin">Juli - Disiplin</option>
-                                        <option value="Agustus - Berani">Agustus - Berani</option>
-                                        <option value="September - Tangguh">September - Tangguh</option>
-                                        <option value="Oktober - Ikhlas">Oktober - Ikhlas</option>
-                                        <option value="November - Jujur">November - Jujur</option>
-                                        <option value="Januari - Disiplin">Januari - Disiplin</option>
-                                        <option value="Februari - Berani">Februari - Berani</option>
-                                        <option value="Maret - Tangguh">Maret - Tangguh</option>
-                                        <option value="April - Ikhlas">April - Ikhlas</option>
-                                        <option value="Mei - Jujur">Mei - Jujur</option>
-                                    </select>
-                                    <button class="btn btn-primary btn-sm fw-bold shadow-sm" onclick="saveActivePeriod()">Terapkan</button>
+                                <div class="d-flex flex-wrap gap-2 align-items-center">
+                                    <div class="d-flex align-items-center gap-1">
+                                        <label class="form-label small mb-0 fw-bold text-muted">Mode:</label>
+                                        <select id="admin-assessment-mode"
+                                            class="form-select form-select-sm fw-bold border-primary text-primary shadow-sm"
+                                            style="min-width: 170px;">
+                                            <option value="BULANAN">Bulanan (Per Tema)</option>
+                                            <option value="KUMULATIF">Kumulatif (Semua Soal Aktif)</option>
+                                        </select>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-1">
+                                        <label class="form-label small mb-0 fw-bold text-muted">Periode:</label>
+                                        <select id="admin-active-period"
+                                            class="form-select form-select-sm fw-bold border-primary text-primary shadow-sm"
+                                            style="min-width: 200px;">
+                                            <option value="Juli - Disiplin">Juli - Disiplin</option>
+                                            <option value="Agustus - Berani">Agustus - Berani</option>
+                                            <option value="September - Tangguh">September - Tangguh</option>
+                                            <option value="Oktober - Ikhlas">Oktober - Ikhlas</option>
+                                            <option value="November - Jujur">November - Jujur</option>
+                                            <option value="Januari - Disiplin">Januari - Disiplin</option>
+                                            <option value="Februari - Berani">Februari - Berani</option>
+                                            <option value="Maret - Tangguh">Maret - Tangguh</option>
+                                            <option value="April - Ikhlas">April - Ikhlas</option>
+                                            <option value="Mei - Jujur">Mei - Jujur</option>
+                                            <option value="Semester 1 - Kumulatif">Semester 1 - Kumulatif</option>
+                                            <option value="Semester 2 - Kumulatif">Semester 2 - Kumulatif</option>
+                                        </select>
+                                    </div>
+                                    <button class="btn btn-primary btn-sm fw-bold shadow-sm"
+                                        onclick="saveActivePeriod()"><i
+                                            class="fa-solid fa-check me-1"></i>Terapkan</button>
                                 </div>
                             </div>
                         </div>
@@ -955,7 +1110,9 @@
                                     <canvas id="chartProgressKelas"></canvas>
                                 </div>
                                 <div class="mt-4 pt-3 border-top">
-                                    <h6 class="fw-semibold mb-3"><i class="fa-brands fa-whatsapp text-success me-2"></i>Salin Laporan WA per Kelas</h6>
+                                    <h6 class="fw-semibold mb-3"><i
+                                            class="fa-brands fa-whatsapp text-success me-2"></i>Salin Laporan WA per
+                                        Kelas</h6>
                                     <div id="wa-button-container" class="d-flex flex-wrap gap-2">
                                         <!-- Tombol WA akan dirender via JS -->
                                     </div>
@@ -972,7 +1129,9 @@
                                     <canvas id="chartProgressWalas"></canvas>
                                 </div>
                                 <div class="mt-4 pt-3 border-top">
-                                    <h6 class="fw-semibold mb-3"><i class="fa-brands fa-whatsapp text-success me-2"></i>Salin Laporan WA RO Walas</h6>
+                                    <h6 class="fw-semibold mb-3"><i
+                                            class="fa-brands fa-whatsapp text-success me-2"></i>Salin Laporan WA RO
+                                        Walas</h6>
                                     <div id="wa-walas-button-container" class="d-flex flex-wrap gap-2">
                                     </div>
                                 </div>
@@ -985,7 +1144,9 @@
                                     <canvas id="chartProgressWasuh"></canvas>
                                 </div>
                                 <div class="mt-4 pt-3 border-top">
-                                    <h6 class="fw-semibold mb-3"><i class="fa-brands fa-whatsapp text-success me-2"></i>Salin Laporan WA RO Wasuh</h6>
+                                    <h6 class="fw-semibold mb-3"><i
+                                            class="fa-brands fa-whatsapp text-success me-2"></i>Salin Laporan WA RO
+                                        Wasuh</h6>
                                     <div id="wa-wasuh-button-container" class="d-flex flex-wrap gap-2">
                                     </div>
                                 </div>
@@ -1028,12 +1189,14 @@
                 <!-- HIFDZUL LISAN SECTION -->
                 <div id="hifdzul-lisan" class="page-section">
                     <div class="card-table">
-                        <h5 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-comments me-2"></i>Data Penilaian Hifdzul Lisan</h5>
+                        <h5 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-comments me-2"></i>Data Penilaian
+                            Hifdzul Lisan</h5>
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <select id="filter-kelas-hifdzul" class="form-select w-auto">
                                 <option value="">Semua Kelas</option>
                             </select>
-                            <button class="btn btn-danger btn-sm fw-bold shadow-sm me-2" onclick="exportToPDF_Hifdzul()">
+                            <button class="btn btn-danger btn-sm fw-bold shadow-sm me-2"
+                                onclick="exportToPDF_Hifdzul()">
                                 <i class="fa-solid fa-file-pdf me-2"></i>Export PDF
                             </button>
                             <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportHifdzul()">
@@ -1116,28 +1279,16 @@
                         </div>
                         <div class="table-responsive">
                             <table id="table-ro-walas" class="table table-hover align-middle w-100">
-                                <thead class="table-light text-center">
+                                <thead class="table-light">
                                     <tr>
-                                        <th rowspan="2" class="align-middle">No</th>
-                                        <th rowspan="2" class="align-middle text-start">Nama Siswa</th>
-                                        <th rowspan="2" class="align-middle">Kelas</th>
-                                        <th colspan="10" class="align-middle border-bottom">Observasi / Pengamatan ke-
-                                        </th>
-                                        <th rowspan="2" class="align-middle">Jumlah</th>
-                                        <th rowspan="2" class="align-middle">Rata-rata</th>
-                                        <th rowspan="2" class="align-middle">Keterangan</th>
-                                    </tr>
-                                    <tr>
-                                        <th>1</th>
-                                        <th>2</th>
-                                        <th>3</th>
-                                        <th>4</th>
-                                        <th>5</th>
-                                        <th>6</th>
-                                        <th>7</th>
-                                        <th>8</th>
-                                        <th>9</th>
-                                        <th>10</th>
+                                        <th class="text-center" style="width: 50px;">No</th>
+                                        <th>Nama Siswa</th>
+                                        <th class="text-center">Kelas</th>
+                                        <th class="text-center">Jumlah Skor</th>
+                                        <th class="text-center">Rata-rata</th>
+                                        <th class="text-center">Keterangan</th>
+                                        <th>Catatan Walas</th>
+                                        <th class="text-center" style="width: 100px;">Detail Soal</th>
                                     </tr>
                                 </thead>
                                 <tbody></tbody>
@@ -1164,22 +1315,16 @@
                         </div>
                         <div class="table-responsive">
                             <table id="table-ro-wasuh" class="table table-hover align-middle w-100">
-                                <thead class="table-light text-center">
+                                <thead class="table-light">
                                     <tr>
-                                        <th rowspan="2" class="align-middle">No</th>
-                                        <th rowspan="2" class="align-middle text-start">Nama Siswa</th>
-                                        <th rowspan="2" class="align-middle">Kelas</th>
-                                        <th colspan="20" class="align-middle border-bottom">Observasi / Pengamatan ke-
-                                        </th>
-                                        <th rowspan="2" class="align-middle">Jumlah</th>
-                                        <th rowspan="2" class="align-middle">Rata-rata</th>
-                                        <th rowspan="2" class="align-middle">Keterangan</th>
-                                    </tr>
-                                    <tr>
-                                        <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
-                                        <th>6</th><th>7</th><th>8</th><th>9</th><th>10</th>
-                                        <th>11</th><th>12</th><th>13</th><th>14</th><th>15</th>
-                                        <th>16</th><th>17</th><th>18</th><th>19</th><th>20</th>
+                                        <th class="text-center" style="width: 50px;">No</th>
+                                        <th>Nama Siswa</th>
+                                        <th class="text-center">Kelas</th>
+                                        <th class="text-center">Jumlah Skor</th>
+                                        <th class="text-center">Rata-rata</th>
+                                        <th class="text-center">Keterangan</th>
+                                        <th>Catatan Musyrifah</th>
+                                        <th class="text-center" style="width: 100px;">Detail Soal</th>
                                     </tr>
                                 </thead>
                                 <tbody></tbody>
@@ -1191,19 +1336,25 @@
                 <!-- JAWABAN SANTRI SECTION -->
                 <div id="jawaban-santri" class="page-section">
                     <div class="card-table">
-                        <h5 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-clipboard-list me-2"></i>Raw Data:
-                            Jawaban Santri</h5>
-                        <p class="text-muted">Tampilan data mentah dari form pengisian santri.</p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold text-primary mb-0"><i class="fa-solid fa-clipboard-list me-2"></i>Raw
+                                Data: Jawaban Santri</h5>
+                            <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportJawabanSantri()">
+                                <i class="fa-solid fa-file-excel me-2"></i>Export Excel
+                            </button>
+                        </div>
+                        <p class="text-muted">Tampilan data mentah kuesioner penilaian diri santri pada periode aktif.
+                        </p>
                         <div class="table-responsive">
                             <table id="table-jawaban-santri" class="table table-hover align-middle w-100">
                                 <thead class="table-light">
                                     <tr>
                                         <th>Timestamp</th>
-                                        <th>Tipe Form</th>
-                                        <th>Nama</th>
-                                        <th>Q1</th>
-                                        <th>Q2</th>
-                                        <th>Q3</th>
+                                        <th>NIS</th>
+                                        <th>Nama Santri</th>
+                                        <th>Kelas</th>
+                                        <th>Skor Total</th>
+                                        <th>Predikat</th>
                                     </tr>
                                 </thead>
                                 <tbody></tbody>
@@ -1222,10 +1373,12 @@
                                 <select id="filter-kelas-akhir" class="form-select form-select-sm" style="width: auto;">
                                     <option value="">Semua Kelas</option>
                                 </select>
-                                <button class="btn btn-warning btn-sm text-dark fw-bold shadow-sm" onclick="syncNilaiAkhir()">
+                                <button class="btn btn-warning btn-sm text-dark fw-bold shadow-sm"
+                                    onclick="syncNilaiAkhir()">
                                     <i class="fa-solid fa-rotate me-2"></i>Sync Spreadsheet
                                 </button>
-                                <button class="btn btn-danger btn-sm fw-bold shadow-sm" onclick="exportToPDF_NilaiAkhir()">
+                                <button class="btn btn-danger btn-sm fw-bold shadow-sm"
+                                    onclick="exportToPDF_NilaiAkhir()">
                                     <i class="fa-solid fa-file-pdf me-2"></i>Export PDF
                                 </button>
                                 <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportNilaiAkhir()">
@@ -1262,15 +1415,19 @@
                 <div id="raport-kumulatif" class="page-section">
                     <div class="card-table">
                         <div class="d-flex justify-content-between align-items-center mb-4">
-                            <h5 class="fw-bold text-primary mb-0"><i class="fa-solid fa-file-invoice me-2"></i>Raport Kumulatif (Semester)</h5>
+                            <h5 class="fw-bold text-primary mb-0"><i class="fa-solid fa-file-invoice me-2"></i>Raport
+                                Kumulatif (Semester)</h5>
                             <div class="d-flex gap-2">
-                                <select id="filter-kelas-raport" class="form-select form-select-sm" style="width: auto;">
+                                <select id="filter-kelas-raport" class="form-select form-select-sm"
+                                    style="width: auto;">
                                     <option value="">Semua Kelas</option>
                                 </select>
-                                <button class="btn btn-primary btn-sm fw-bold shadow-sm" onclick="loadRaportKumulatif()">
+                                <button class="btn btn-primary btn-sm fw-bold shadow-sm"
+                                    onclick="loadRaportKumulatif()">
                                     <i class="fa-solid fa-calculator me-2"></i>Kalkulasi Ulang
                                 </button>
-                                <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportRaportKumulatif()">
+                                <button class="btn btn-success btn-sm fw-bold shadow-sm"
+                                    onclick="exportRaportKumulatif()">
                                     <i class="fa-solid fa-file-excel me-2"></i>Export Excel
                                 </button>
                             </div>
@@ -1353,56 +1510,88 @@
                     <div class="row g-4">
                         <div class="col-md-6">
                             <div class="card-table h-100">
-                                <h6 class="fw-bold mb-3 text-primary"><i class="fa-solid fa-palette me-2"></i>Tampilan & Identitas</h6>
-                                <form id="form-pengaturan-tampilan" onsubmit="event.preventDefault(); saveSettingsBatch();">
+                                <h6 class="fw-bold mb-3 text-primary"><i class="fa-solid fa-palette me-2"></i>Tampilan &
+                                    Identitas</h6>
+                                <form id="form-pengaturan-tampilan"
+                                    onsubmit="event.preventDefault(); saveSettingsBatch();">
                                     <div class="mb-3">
                                         <label class="form-label fw-semibold small">Nama Aplikasi</label>
-                                        <input type="text" class="form-control bg-light" id="set-app-name" placeholder="Portal PDPAT">
+                                        <input type="text" class="form-control bg-light" id="set-app-name"
+                                            placeholder="Portal PDPAT">
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label fw-semibold small">Link Logo Aplikasi</label>
-                                        <input type="url" class="form-control bg-light" id="set-app-logo" placeholder="https://.../logo.png">
-                                        <small class="text-muted" style="font-size:0.75rem;">Kosongkan untuk menggunakan logo default</small>
+                                        <input type="url" class="form-control bg-light" id="set-app-logo"
+                                            placeholder="https://.../logo.png">
+                                        <small class="text-muted" style="font-size:0.75rem;">Kosongkan untuk menggunakan
+                                            logo default</small>
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label fw-semibold small">Link Wallpaper / Background</label>
-                                        <input type="url" class="form-control bg-light" id="set-app-bg" placeholder="https://.../bg.jpg">
-                                        <small class="text-muted" style="font-size:0.75rem;">Akan tampil di halaman Login & Admin Dashboard</small>
+                                        <input type="url" class="form-control bg-light" id="set-app-bg"
+                                            placeholder="https://.../bg.jpg">
+                                        <small class="text-muted" style="font-size:0.75rem;">Akan tampil di halaman
+                                            Login & Admin Dashboard</small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold small">Mode Penilaian Soal</label>
+                                        <select class="form-select bg-light" id="set-assessment-mode">
+                                            <option value="BULANAN">Bulanan (Sesuai Tema Bulan)</option>
+                                            <option value="KUMULATIF">Kumulatif (Semua Soal Aktif di Manajemen Soal)
+                                            </option>
+                                        </select>
+                                        <small class="text-muted" style="font-size:0.75rem;">Mode kumulatif menampilkan
+                                            seluruh pertanyaan aktif lintas tema kepada responden (Santri, Walas,
+                                            Wasuh).</small>
                                     </div>
                                 </form>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="card-table h-100">
-                                <h6 class="fw-bold mb-3 text-success"><i class="fa-solid fa-file-signature me-2"></i>Pengaturan Laporan</h6>
-                                <form id="form-pengaturan-laporan" onsubmit="event.preventDefault(); saveSettingsBatch();">
+                                <h6 class="fw-bold mb-3 text-success"><i
+                                        class="fa-solid fa-file-signature me-2"></i>Pengaturan Laporan</h6>
+                                <form id="form-pengaturan-laporan"
+                                    onsubmit="event.preventDefault(); saveSettingsBatch();">
                                     <div class="mb-3">
                                         <label class="form-label fw-semibold small">Link Kop Surat</label>
-                                        <input type="url" class="form-control bg-light" id="set-kop-surat" placeholder="https://.../kop.png">
+                                        <input type="url" class="form-control bg-light" id="set-kop-surat"
+                                            placeholder="https://.../kop.png">
                                     </div>
                                     <div class="mb-3">
-                                        <label class="form-label fw-semibold small">Link Tanda Tangan Kepala Sekolah</label>
-                                        <input type="url" class="form-control bg-light" id="set-ttd-kepsek" placeholder="https://.../ttd.png">
+                                        <label class="form-label fw-semibold small">Link Tanda Tangan Kepala
+                                            Sekolah</label>
+                                        <input type="url" class="form-control bg-light" id="set-ttd-kepsek"
+                                            placeholder="https://.../ttd.png">
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label fw-semibold small">Nama Waka Kesiswaan</label>
-                                        <input type="text" class="form-control bg-light" id="set-nama-waka" placeholder="Nama Lengkap">
+                                        <input type="text" class="form-control bg-light" id="set-nama-waka"
+                                            placeholder="Nama Lengkap">
                                     </div>
                                     <div class="mb-3">
-                                        <label class="form-label fw-semibold small">Link Tanda Tangan Waka Kesiswaan</label>
-                                        <input type="url" class="form-control bg-light" id="set-ttd-waka" placeholder="https://.../ttd_waka.png">
+                                        <label class="form-label fw-semibold small">Link Tanda Tangan Waka
+                                            Kesiswaan</label>
+                                        <input type="url" class="form-control bg-light" id="set-ttd-waka"
+                                            placeholder="https://.../ttd_waka.png">
                                     </div>
                                     <div class="mt-4 pt-3 border-top">
-                                        <button type="button" class="btn btn-primary w-100 fw-bold" onclick="saveSettingsBatch()"><i class="fa-solid fa-save me-2"></i>Simpan Semua Pengaturan Tampilan & Laporan</button>
+                                        <button type="button" class="btn btn-primary w-100 fw-bold"
+                                            onclick="saveSettingsBatch()"><i class="fa-solid fa-save me-2"></i>Simpan
+                                            Semua Pengaturan Tampilan & Laporan</button>
                                     </div>
                                 </form>
                             </div>
                         </div>
                         <div class="col-md-12">
                             <div class="card-table">
-                                <h6 class="fw-bold mb-3 text-danger"><i class="fa-solid fa-shield-halved me-2"></i>Manajemen Akses Admin</h6>
-                                <p class="text-muted small mb-4">Secara default, Admin utama memiliki username <code>admin</code> dengan password <code>Bismill4h</code>. Anda bisa menambahkan guru/wali kelas untuk memiliki akses Admin tambahan.</p>
-                                
+                                <h6 class="fw-bold mb-3 text-danger"><i
+                                        class="fa-solid fa-shield-halved me-2"></i>Manajemen Akses Admin</h6>
+                                <p class="text-muted small mb-4">Secara default, Admin utama memiliki username
+                                    <code>admin</code> dengan password <code>Bismill4h</code>. Anda bisa menambahkan
+                                    guru/wali kelas untuk memiliki akses Admin tambahan.
+                                </p>
+
                                 <div class="row">
                                     <div class="col-md-4 border-end pe-4">
                                         <h6 class="fw-semibold small mb-3">Tambah Akses Admin</h6>
@@ -1415,9 +1604,12 @@
                                             </div>
                                             <div class="mb-3">
                                                 <label class="form-label small">Password Baru</label>
-                                                <input type="password" class="form-control bg-light" id="new-admin-pass" required placeholder="Masukkan password">
+                                                <input type="password" class="form-control bg-light" id="new-admin-pass"
+                                                    required placeholder="Masukkan password">
                                             </div>
-                                            <button type="submit" class="btn btn-outline-danger w-100 fw-bold btn-sm">Tambahkan Akses</button>
+                                            <button type="submit"
+                                                class="btn btn-outline-danger w-100 fw-bold btn-sm">Tambahkan
+                                                Akses</button>
                                         </form>
                                     </div>
                                     <div class="col-md-8 ps-4">
@@ -1497,7 +1689,8 @@
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
         <!-- Konfigurasi & Penghubung GitHub Pages <-> Google Apps Script -->
@@ -1585,7 +1778,7 @@
 
         <script>
             // DataTables Instances
-            let dtDiri, dtTeman, dtWalas, dtWasuh, dtJawaban, dtAkhir, dtRaport;
+            let dtDiri, dtHifdzul, dtTeman, dtWalas, dtWasuh, dtJawaban, dtAkhir, dtRaport;
             let chartSantriInstance, chartObservasiInstance;
 
             // Navigation Logic
@@ -1670,31 +1863,51 @@
                     });
                 }
 
-                // Populate Kategori Soal for Santri
+                // Populate Kategori Soal for Santri & Assessment Mode
                 const kategoriInput = $('#login-santri-kategori');
                 const kategoriHidden = $('#login-santri-kategori-hidden');
-                
+
+                let mode = (options.appSettings && options.appSettings.ASSESSMENT_MODE) ? options.appSettings.ASSESSMENT_MODE : 'BULANAN';
+                if (options.activePeriod && options.activePeriod.toLowerCase().includes('kumulatif')) {
+                    mode = 'KUMULATIF';
+                }
+                window.assessmentMode = mode;
+                $('#admin-assessment-mode').val(mode);
+                $('#set-assessment-mode').val(mode);
+
+                if (options.availablePeriods && Array.isArray(options.availablePeriods)) {
+                    const periodSelects = $('#admin-active-period, #filter-bulan-dashboard');
+                    periodSelects.empty();
+                    options.availablePeriods.forEach(p => {
+                        periodSelects.append(`<option value="${p}">${p}</option>`);
+                    });
+                }
+
                 if (options.activePeriod) {
-                    kategoriInput.val(options.activePeriod);
-                    $('#santri-active-period').text(options.activePeriod);
+                    window.activePeriod = options.activePeriod;
+                    kategoriInput.val(options.activePeriod + (mode === 'KUMULATIF' ? ' (Kumulatif)' : ''));
+                    const modeBadge = mode === 'KUMULATIF' ? ' <span class="badge bg-danger ms-1">Kumulatif</span>' : '';
+                    $('#santri-active-period').html(options.activePeriod + modeBadge);
+                    $('#walas-active-period, #wasuh-active-period').html(options.activePeriod + modeBadge);
                     let parts = options.activePeriod.split('-');
                     let kat = parts.length > 1 ? parts[1].trim() : options.activePeriod;
                     kategoriHidden.val(kat);
-                    
+
                     // Update admin settings UI
                     $('#admin-active-period').val(options.activePeriod);
+                    $('#filter-bulan-dashboard').val(options.activePeriod);
                 } else {
                     kategoriInput.val('Tidak ada periode aktif');
-                    $('#santri-active-period').text('Tidak ada periode aktif');
+                    $('#santri-active-period, #walas-active-period, #wasuh-active-period').text('Tidak ada periode aktif');
                     kategoriHidden.val('');
                 }
 
                 // Apply Dynamic App Settings
                 if (options.appSettings) {
                     window.appSettings = options.appSettings;
-                    
+
                     if (options.appSettings.APP_NAME) {
-                        $('.app-name-text').each(function() {
+                        $('.app-name-text').each(function () {
                             // Preserve child elements like icons if present
                             let children = $(this).children();
                             $(this).text(' ' + options.appSettings.APP_NAME);
@@ -1718,7 +1931,11 @@
                     if (options.appSettings.TTD_KEPSEK) $('#set-ttd-kepsek').val(options.appSettings.TTD_KEPSEK);
                     if (options.appSettings.NAMA_WAKA) $('#set-nama-waka').val(options.appSettings.NAMA_WAKA);
                     if (options.appSettings.TTD_WAKA) $('#set-ttd-waka').val(options.appSettings.TTD_WAKA);
-                    
+                    if (options.appSettings.ASSESSMENT_MODE) {
+                        $('#set-assessment-mode').val(options.appSettings.ASSESSMENT_MODE);
+                        $('#admin-assessment-mode').val(options.appSettings.ASSESSMENT_MODE);
+                    }
+
                     renderAdminUsersTable();
                 }
 
@@ -1793,17 +2010,9 @@
                     $('#santri-wrapper').show();
                     loadSantriForm();
                 } else if (role === 'walas') {
-                    $('#walas-display-name').text(userName);
-                    populateSantriSelects();
-                    renderWalasObservasi();
-                    $('#walas-wrapper').show();
-                    $('#global-loader').fadeOut();
+                    loadWalasForm(userName);
                 } else if (role === 'wasuh') {
-                    $('#wasuh-display-name').text(userName);
-                    populateSantriSelects();
-                    renderWasuhObservasi();
-                    $('#wasuh-wrapper').show();
-                    $('#global-loader').fadeOut();
+                    loadWasuhForm(userName);
                 } else {
                     $('#user-display-name').text(userName);
                     $('#user-display-role').text(userRole);
@@ -1833,20 +2042,186 @@
                 }, 600);
             }
 
-            function renderWalasObservasi() {
-                const container = $('#walas-observasi-container');
-                container.empty();
-                for (let i = 1; i <= 10; i++) {
-                    container.append(createLikertHTML(`walas_obs_${i}`, `${i}. Observasi ${i}`));
+            function ensureQuestionsLoaded(callback) {
+                if (window.activeThemeQuestions && window.activeThemeQuestions.length > 0) {
+                    if (callback) callback();
+                    return;
+                }
+
+                if (typeof google !== 'undefined' && google.script && google.script.run) {
+                    google.script.run
+                        .withSuccessHandler(function (data) {
+                            processActiveQuestions(data);
+                            if (callback) callback();
+                        })
+                        .withFailureHandler(function (err) {
+                            console.error("Gagal memuat bank soal: ", err);
+                            if (callback) callback();
+                        })
+                        .getSoalAktif();
+                } else {
+                    // Mock data fallback
+                    setTimeout(() => {
+                        processActiveQuestions({
+                            all_soal: [
+                                { id: "DS-1", kategori: "Bulanan (Disiplin)", pertanyaan: "Melaksanakan ibadah tepat waktu", status: "Aktif" },
+                                { id: "DS-2", kategori: "Bulanan (Disiplin)", pertanyaan: "Istiqomah menutup aurat dengan syar’i", status: "Aktif" },
+                                { id: "DS-3", kategori: "Bulanan (Disiplin)", pertanyaan: "Disiplin menjaga BR3T", status: "Aktif" },
+                                { id: "DS-4", kategori: "Bulanan (Disiplin)", pertanyaan: "Disiplin Masuk KBM dan halaqoh tepat waktu", status: "Aktif" },
+                                { id: "DS-5", kategori: "Bulanan (Disiplin)", pertanyaan: "Disiplin Mengikuti semua kegiatan sekolah dan asrama", status: "Aktif" },
+                                { id: "HL-1", kategori: "Hifdzul Lisan", pertanyaan: "Menjaga lisan dari perkataan dusta (bohong)", status: "Aktif" }
+                            ]
+                        });
+                        if (callback) callback();
+                    }, 300);
                 }
             }
 
-            function renderWasuhObservasi() {
+            function isCumulativeMode() {
+                return (window.assessmentMode === 'KUMULATIF') ||
+                    (window.activePeriod && window.activePeriod.toLowerCase().includes('kumulatif')) ||
+                    (window.currentUserKategori && window.currentUserKategori.toLowerCase().includes('kumulatif'));
+            }
+
+            function processActiveQuestions(data) {
+                window.allSoalRaw = data.all_soal || [];
+                const activeSoal = window.allSoalRaw.filter(s => s.status && s.status.toString().toLowerCase() === 'aktif');
+
+                let themeQuestions = [];
+                if (isCumulativeMode()) {
+                    // Mode Kumulatif: Ambil SEMUA soal aktif di Bank Soal (kecuali Hifdzul Lisan)
+                    themeQuestions = activeSoal.filter(s => {
+                        let kat = s.kategori ? s.kategori.toString().toLowerCase() : '';
+                        return !kat.includes('hifdzul') && !kat.includes('jaga lisan');
+                    });
+                } else {
+                    // Mode Bulanan: Filter berdasarkan tema bulan aktif
+                    let activeTheme = "";
+                    if (window.activePeriod) {
+                        let parts = window.activePeriod.split('-');
+                        activeTheme = parts.length > 1 ? parts[1].trim().toLowerCase() : window.activePeriod.toLowerCase();
+                    }
+
+                    themeQuestions = activeSoal.filter(s => {
+                        let kat = s.kategori ? s.kategori.toString().toLowerCase() : '';
+                        return !kat.includes('hifdzul') && !kat.includes('jaga lisan') && (kat.includes(activeTheme) || activeTheme.includes(kat));
+                    });
+
+                    if (themeQuestions.length === 0) {
+                        themeQuestions = activeSoal.filter(s => {
+                            let kat = s.kategori ? s.kategori.toString().toLowerCase() : '';
+                            return !kat.includes('hifdzul') && !kat.includes('jaga lisan');
+                        });
+                    }
+                }
+
+                window.activeThemeQuestions = themeQuestions;
+            }
+
+            function loadWalasForm(userName) {
+                $('#walas-display-name').text(userName);
+                $('#walas-active-period').text(window.activePeriod || 'Memuat...');
+                populateSantriSelects();
+                ensureQuestionsLoaded(function () {
+                    renderWalasObservasi();
+                    $('#walas-wrapper').show();
+                    $('#global-loader').fadeOut();
+                });
+            }
+
+            function loadWasuhForm(userName) {
+                $('#wasuh-display-name').text(userName);
+                $('#wasuh-active-period').text(window.activePeriod || 'Memuat...');
+                populateSantriSelects();
+                ensureQuestionsLoaded(function () {
+                    renderWasuhObservasi();
+                    $('#wasuh-wrapper').show();
+                    $('#global-loader').fadeOut();
+                });
+            }
+
+            function renderWalasObservasi(selectedSantri) {
+                const container = $('#walas-observasi-container');
+                container.empty();
+                const questions = window.activeThemeQuestions || [];
+                const santriName = selectedSantri || $('#walas-santri-select').val();
+                const isCumul = isCumulativeMode();
+                const modeLabel = isCumul ? 'Kumulatif (Semua Soal Aktif)' : 'Bulanan';
+
+                if (!questions || questions.length === 0) {
+                    container.append(`
+                        <div class="alert alert-warning text-center">
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i>Belum ada soal aktif untuk periode ini. Silakan hubungi Administrator.
+                        </div>
+                    `);
+                    return;
+                }
+
+                if (!santriName) {
+                    container.append(`
+                        <div class="alert alert-secondary text-center py-3">
+                            <i class="fa-solid fa-user-clock me-2"></i>Silakan pilih santri yang dinilai pada dropdown di atas untuk memunculkan butir observasi.
+                        </div>
+                    `);
+                    return;
+                }
+
+                container.append(`
+                    <div class="alert alert-success fw-semibold mb-3">
+                        <i class="fa-solid fa-clipboard-check me-2"></i>Menilai Observasi untuk: <b>${santriName}</b>
+                        <br><small class="text-muted">Periode: <b>${window.activePeriod || 'Bulanan'}</b> | Mode: <b>${modeLabel}</b></small>
+                    </div>
+                `);
+
+                questions.forEach((soal, idx) => {
+                    let cleanId = (soal.id ? String(soal.id).replace(/[^a-zA-Z0-9_-]/g, '_') : (idx + 1));
+                    let name = `walas_soal_${idx + 1}_${cleanId}`;
+                    let badge = isCumul && soal.kategori ? `<span class="badge bg-primary-subtle text-primary border border-primary me-2">${soal.kategori}</span>` : '';
+                    let label = `${idx + 1}. ${badge}Apakah ${santriName} ${soal.pertanyaan.toLowerCase()}?`;
+                    container.append(createLikertHTML(name, label));
+                });
+            }
+
+            function renderWasuhObservasi(selectedSantri) {
                 const container = $('#wasuh-observasi-container');
                 container.empty();
-                for (let i = 1; i <= 20; i++) {
-                    container.append(createLikertHTML(`wasuh_obs_${i}`, `${i}. Observasi ${i}`));
+                const questions = window.activeThemeQuestions || [];
+                const santriName = selectedSantri || $('#wasuh-santri-select').val();
+                const isCumul = isCumulativeMode();
+                const modeLabel = isCumul ? 'Kumulatif (Semua Soal Aktif)' : 'Bulanan';
+
+                if (!questions || questions.length === 0) {
+                    container.append(`
+                        <div class="alert alert-warning text-center">
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i>Belum ada soal aktif untuk periode ini. Silakan hubungi Administrator.
+                        </div>
+                    `);
+                    return;
                 }
+
+                if (!santriName) {
+                    container.append(`
+                        <div class="alert alert-secondary text-center py-3">
+                            <i class="fa-solid fa-user-clock me-2"></i>Silakan pilih santri yang dinilai pada dropdown di atas untuk memunculkan butir observasi.
+                        </div>
+                    `);
+                    return;
+                }
+
+                container.append(`
+                    <div class="alert alert-info fw-semibold mb-3">
+                        <i class="fa-solid fa-clipboard-check me-2"></i>Menilai Observasi untuk: <b>${santriName}</b>
+                        <br><small class="text-muted">Periode: <b>${window.activePeriod || 'Bulanan'}</b> | Mode: <b>${modeLabel}</b></small>
+                    </div>
+                `);
+
+                questions.forEach((soal, idx) => {
+                    let cleanId = (soal.id ? String(soal.id).replace(/[^a-zA-Z0-9_-]/g, '_') : (idx + 1));
+                    let name = `wasuh_soal_${idx + 1}_${cleanId}`;
+                    let badge = isCumul && soal.kategori ? `<span class="badge bg-info-subtle text-info-emphasis border border-info me-2">${soal.kategori}</span>` : '';
+                    let label = `${idx + 1}. ${badge}Apakah ${santriName} ${soal.pertanyaan.toLowerCase()}?`;
+                    container.append(createLikertHTML(name, label));
+                });
             }
 
             // Fungsi Helper memuat dropdown Kelas di Form Walas/Wasuh
@@ -1925,20 +2300,31 @@
             }
 
             function initSantriWizard(data) {
+                processActiveQuestions(data);
                 // Filter questions based on selected category and Hifdzul Lisan
                 const activeSoal = (data.all_soal || []).filter(s => s.status && s.status.toString().toLowerCase() === 'aktif');
 
-                const selectedKat = window.currentUserKategori ? window.currentUserKategori.toString().toLowerCase() : '';
-
-                const soalDiriDanTeman = activeSoal.filter(s => s.kategori.toString().toLowerCase() === selectedKat);
+                let soalDiriDanTeman = [];
+                if (isCumulativeMode()) {
+                    soalDiriDanTeman = window.activeThemeQuestions || [];
+                } else {
+                    const selectedKat = window.currentUserKategori ? window.currentUserKategori.toString().toLowerCase() : '';
+                    soalDiriDanTeman = activeSoal.filter(s => {
+                        const k = s.kategori ? s.kategori.toString().toLowerCase() : '';
+                        return !k.includes('hifdzul') && !k.includes('jaga lisan') && (k === selectedKat || k.includes(selectedKat) || (selectedKat && selectedKat.includes(k)));
+                    });
+                    if (soalDiriDanTeman.length === 0) {
+                        soalDiriDanTeman = window.activeThemeQuestions || [];
+                    }
+                }
                 const soalHifdzul = activeSoal.filter(s => {
-                    const k = s.kategori.toString().toLowerCase();
+                    const k = s.kategori ? s.kategori.toString().toLowerCase() : '';
                     return k.includes('hifdzul') || k.includes('jaga lisan');
                 });
 
                 currentSoalData = {
                     diri: soalDiriDanTeman,
-                    teman: soalDiriDanTeman, // Teman menggunakan pertanyaan yang sama dengan diri (sesuai kategori yang dipilih)
+                    teman: soalDiriDanTeman, // Teman menggunakan pertanyaan yang sama dengan diri
                     hifdzul: soalHifdzul,
                     all_soal: data.all_soal
                 };
@@ -2016,6 +2402,8 @@
                 $('#santri-progress-bar').css('width', `${percent}%`).attr('aria-valuenow', percent);
                 $('#santri-step-indicator').text(`Langkah ${step} dari ${santriWizard.totalSteps}`);
 
+                const isCumul = isCumulativeMode();
+
                 if (step === 1) {
                     $('#btn-santri-prev').hide();
                     $('#btn-santri-next').html('Lanjut <i class="fa-solid fa-arrow-right ms-2"></i>');
@@ -2023,9 +2411,11 @@
                     const namaSaya = $('#santri-display-name').text();
                     container.append(`<h5 class="fw-bold text-primary border-bottom pb-2 mb-4">Bagian 1: Penilaian Diri Sendiri</h5>`);
                     currentSoalData.diri.forEach((soal, idx) => {
-                        let name = `diri_${idx}_${soal.id}`;
+                        let cleanId = (soal.id ? String(soal.id).replace(/[^a-zA-Z0-9_-]/g, '_') : (idx + 1));
+                        let name = `diri_${idx}_${cleanId}`;
                         let savedVal = santriWizard.answers.diri.detail[name] || null;
-                        container.append(createLikertHTML(name, `${idx + 1}. Apakah ${namaSaya} ${soal.pertanyaan.toLowerCase()}?`, savedVal));
+                        let badge = isCumul && soal.kategori ? `<span class="badge bg-primary-subtle text-primary border border-primary me-2">${soal.kategori}</span>` : '';
+                        container.append(createLikertHTML(name, `${idx + 1}. ${badge}Apakah ${namaSaya} ${soal.pertanyaan.toLowerCase()}?`, savedVal));
                     });
                 } else if (step > 1 && step <= (1 + santriWizard.randomFriends.length)) {
                     $('#btn-santri-prev').show();
@@ -2042,9 +2432,11 @@
                     container.append(`<div class="alert alert-info fw-semibold mb-4"><i class="fa-solid fa-user-check me-2"></i>Anda sedang menilai: <b>${namaTeman}</b></div>`);
 
                     currentSoalData.teman.forEach((soal, idx) => {
-                        let name = `teman_${friendIndex}_${idx}_${soal.id}`;
+                        let cleanId = (soal.id ? String(soal.id).replace(/[^a-zA-Z0-9_-]/g, '_') : (idx + 1));
+                        let name = `teman_${friendIndex}_${idx}_${cleanId}`;
                         let savedVal = savedDetail[name] || null;
-                        container.append(createLikertHTML(name, `${idx + 1}. Apakah ${namaTeman} ${soal.pertanyaan.toLowerCase()}?`, savedVal));
+                        let badge = isCumul && soal.kategori ? `<span class="badge bg-primary-subtle text-primary border border-primary me-2">${soal.kategori}</span>` : '';
+                        container.append(createLikertHTML(name, `${idx + 1}. ${badge}Apakah ${namaTeman} ${soal.pertanyaan.toLowerCase()}?`, savedVal));
                     });
 
                     container.append(`
@@ -2066,7 +2458,8 @@
                     const namaSaya = $('#santri-display-name').text();
                     container.append(`<h5 class="fw-bold text-primary border-bottom pb-2 mb-4">Bagian 3: Penilaian Hifdzul Lisan</h5>`);
                     currentSoalData.hifdzul.forEach((soal, idx) => {
-                        let name = `hifdzul_${idx}_${soal.id}`;
+                        let cleanId = (soal.id ? String(soal.id).replace(/[^a-zA-Z0-9_-]/g, '_') : (idx + 1));
+                        let name = `hifdzul_${idx}_${cleanId}`;
                         let savedVal = santriWizard.answers.hifdzul.detail[name] || null;
                         container.append(createLikertHTML(name, `${idx + 1}. Apakah ${namaSaya} ${soal.pertanyaan.toLowerCase()}?`, savedVal));
                     });
@@ -2238,17 +2631,26 @@
 
                 let total = 0;
                 let detail = {};
+                let count = 0;
                 $('#walas-observasi-container').find('input[type="radio"]:checked').each(function () {
                     const val = parseInt($(this).val());
-                    const name = $(this).attr('name');
+                    const name = $(this).attr('name').replace('walas_soal_', '');
                     total += val;
                     detail[name] = val;
+                    count++;
                 });
+
+                if (count === 0) {
+                    Swal.fire('Perhatian', 'Mohon pilih santri dan jawab seluruh butir pertanyaan observasi.', 'warning');
+                    return;
+                }
 
                 const dataToSubmit = {
                     santri: $('#walas-santri-select').val(),
+                    kelas: $('#walas-kelas-select').val(),
                     walas: $('#walas-display-name').text(),
                     total_observasi: total,
+                    jumlah_soal: count,
                     detail_observasi: detail,
                     catatan: $('#walas-catatan').val()
                 };
@@ -2260,6 +2662,7 @@
                             $('#global-loader').fadeOut();
                             Swal.fire('Berhasil!', 'Data Observasi Wali Kelas berhasil disimpan!', 'success');
                             $('#formWalas')[0].reset();
+                            renderWalasObservasi();
                         })
                         .withFailureHandler(function (err) {
                             $('#global-loader').fadeOut();
@@ -2269,6 +2672,8 @@
                 } else {
                     $('#global-loader').fadeOut();
                     Swal.fire('Berhasil!', 'Mock UI: Berhasil disimulasikan (Spreadsheet tidak terhubung).', 'info');
+                    $('#formWalas')[0].reset();
+                    renderWalasObservasi();
                 }
             }
 
@@ -2280,17 +2685,26 @@
 
                 let total = 0;
                 let detail = {};
+                let count = 0;
                 $('#wasuh-observasi-container').find('input[type="radio"]:checked').each(function () {
                     const val = parseInt($(this).val());
-                    const name = $(this).attr('name');
+                    const name = $(this).attr('name').replace('wasuh_soal_', '');
                     total += val;
                     detail[name] = val;
+                    count++;
                 });
+
+                if (count === 0) {
+                    Swal.fire('Perhatian', 'Mohon pilih santri dan jawab seluruh butir pertanyaan observasi.', 'warning');
+                    return;
+                }
 
                 const dataToSubmit = {
                     santri: $('#wasuh-santri-select').val(),
+                    kelas: $('#wasuh-kelas-select').val(),
                     wasuh: $('#wasuh-display-name').text(),
                     total_observasi: total,
+                    jumlah_soal: count,
                     detail_observasi: detail,
                     catatan: $('#wasuh-catatan').val()
                 };
@@ -2302,6 +2716,7 @@
                             $('#global-loader').fadeOut();
                             Swal.fire('Berhasil!', 'Data Observasi Musyrifah berhasil disimpan!', 'success');
                             $('#formWasuh')[0].reset();
+                            renderWasuhObservasi();
                         })
                         .withFailureHandler(function (err) {
                             $('#global-loader').fadeOut();
@@ -2311,6 +2726,8 @@
                 } else {
                     $('#global-loader').fadeOut();
                     Swal.fire('Berhasil!', 'Mock UI: Berhasil disimulasikan (Spreadsheet tidak terhubung).', 'info');
+                    $('#formWasuh')[0].reset();
+                    renderWasuhObservasi();
                 }
             }
 
@@ -2504,19 +2921,19 @@
 
             function loadDashboardData() {
                 const selectedPeriod = $('#filter-bulan-dashboard').val() || 'Agustus - Berani';
-                
+
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     $('#global-loader').fadeIn();
                     google.script.run
-                        .withFailureHandler(function(err) {
+                        .withFailureHandler(function (err) {
                             console.error(err);
                             Swal.fire('Error', 'Gagal memuat data: ' + err.message, 'error');
                             $('#global-loader').fadeOut();
                         })
                         .withSuccessHandler(initData).getAppData(selectedPeriod);
-                    
+
                     google.script.run
-                        .withFailureHandler(function(err) {
+                        .withFailureHandler(function (err) {
                             console.error(err);
                         })
                         .withSuccessHandler(renderManajemenSoal).getSoalAktif();
@@ -2535,6 +2952,7 @@
             }
 
             function renderManajemenSoal(data) {
+                processActiveQuestions(data);
                 const tbody = $('#tbody-manajemen-soal');
                 tbody.empty();
 
@@ -2575,6 +2993,9 @@
             let windowUnfilledWasuhList = {};
 
             function initData(data) {
+                // Save Questions Globally for Tables and Exports
+                window.cachedQuestions = data.questions || {};
+
                 // 1. Populate Dashboard Stats
                 $('#stat-total-santri').text(data.stats.totalSantri);
                 $('#stat-progress').text(data.stats.progress + '%');
@@ -2605,7 +3026,7 @@
                 });
 
                 // 6. Initialize Tables
-                initTables(data.tables);
+                initTables(data.tables, data.questions);
 
                 // Hide Loader
                 $('#global-loader').fadeOut();
@@ -2614,7 +3035,7 @@
             function renderWAButtons(labels, containerId, tipe) {
                 const container = $(containerId);
                 container.empty();
-                
+
                 labels.forEach(kelas => {
                     if (kelas && kelas !== 'Belum Ada Data') {
                         container.append(`
@@ -2736,14 +3157,75 @@
                     'Sangat Baik': 'bg-success',
                     'Baik': 'bg-primary',
                     'Cukup': 'bg-warning text-dark',
-                    'Kurang': 'bg-danger'
+                    'Kurang': 'bg-danger',
+                    'Konsisten': 'bg-success',
+                    'Terlihat': 'bg-primary',
+                    'Mulai Terlihat': 'bg-warning text-dark',
+                    'Kurang Terlihat': 'bg-danger'
                 };
                 const cls = colorMap[kategori] || 'bg-secondary';
                 return `<span class="badge ${cls} badge-premium">${kategori}</span>`;
             }
 
-            function initTables(tablesData) {
-                // Helper function to format data for DataTables
+            function escapeHtmlAttr(str) {
+                if (!str) return '';
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+            }
+
+            function getAnswerValue(detail, idx, soal, prefix) {
+                if (!detail || typeof detail !== 'object') return '-';
+                const cleanId = (soal && soal.id) ? String(soal.id).replace(/[^a-zA-Z0-9_-]/g, '_') : String(idx + 1);
+                const rawId = (soal && soal.id) ? String(soal.id) : '';
+
+                const candidates = [
+                    prefix ? `${prefix}_${idx}_${cleanId}` : null,
+                    `${idx + 1}_${cleanId}`,
+                    cleanId,
+                    rawId,
+                    `${idx}_${cleanId}`,
+                    prefix ? `${prefix}_${idx + 1}_${cleanId}` : null,
+                    prefix ? `${prefix}${idx + 1}` : null,
+                    prefix ? `${prefix}${idx}` : null,
+                    `soal_${idx + 1}`,
+                    `soal_${idx}`,
+                    String(idx + 1),
+                    String(idx)
+                ].filter(Boolean);
+
+                for (let i = 0; i < candidates.length; i++) {
+                    const k = candidates[i];
+                    if (detail[k] !== undefined && detail[k] !== null && detail[k] !== '') {
+                        return detail[k];
+                    }
+                }
+
+                for (const [k, v] of Object.entries(detail)) {
+                    if (k.toLowerCase() === cleanId.toLowerCase() || (rawId && k.toLowerCase() === rawId.toLowerCase())) {
+                        return v;
+                    }
+                }
+
+                if (detail[idx] !== undefined) return detail[idx];
+                if (detail[idx + 1] !== undefined) return detail[idx + 1];
+
+                return '-';
+            }
+
+            function initTables(tablesData, questionsData) {
+                tablesData = tablesData || {};
+                questionsData = questionsData || window.cachedQuestions || {};
+
+                const qDiri = questionsData.diri || [];
+                const qHifdzul = questionsData.hifdzul || [];
+                const qWalas = questionsData.walas || [];
+                const qWasuh = questionsData.wasuh || [];
+
+                // Common options for DataTables
                 const commonOptions = {
                     pageLength: 10,
                     language: { search: "Cari:", lengthMenu: "Tampil _MENU_ data", info: "Menampilkan _START_ sd _END_ dari _TOTAL_ data" }
@@ -2757,20 +3239,40 @@
                     }
                 });
 
-                // Diri
+                // 1. DIRI
+                let theadDiri = '<tr><th>NIS</th><th>Nama Santri</th><th>Kelas</th>';
+                qDiri.forEach((q, idx) => {
+                    let tooltipText = q.kategori ? `[${q.kategori}] ${q.pertanyaan}` : q.pertanyaan;
+                    theadDiri += `<th class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="${escapeHtmlAttr(tooltipText)}">${idx + 1}</th>`;
+                });
+                theadDiri += '<th>Skor Total</th><th>Predikat</th></tr>';
+                $('#table-penilaian-diri').empty().append(`<thead class="table-light">${theadDiri}</thead><tbody></tbody>`);
+
+                const colsDiri = [
+                    { data: 'nis' },
+                    { data: 'nama' },
+                    { data: 'kelas' }
+                ];
+                qDiri.forEach((q, idx) => {
+                    colsDiri.push({
+                        data: null,
+                        className: 'text-center',
+                        render: (data, type, row) => getAnswerValue(row.detail, idx, q, 'diri')
+                    });
+                });
+                colsDiri.push({ data: 'skor', render: data => `<span class="fw-bold">${data}</span>` });
+                colsDiri.push({ data: 'predikat', render: data => getBadge(data) });
+
                 dtDiri = $('#table-penilaian-diri').DataTable({
                     ...commonOptions,
-                    data: tablesData.diri,
-                    columns: [
-                        { data: 'nis' }, { data: 'nama' }, { data: 'kelas' },
-                        { data: 'skor', render: data => `<span class="fw-bold">${data}</span>` },
-                        { data: 'predikat', render: data => getBadge(data) }
-                    ]
+                    data: tablesData.diri || [],
+                    columns: colsDiri
                 });
-                $('#filter-kelas-diri').on('change', function () {
+                $('#filter-kelas-diri').off('change').on('change', function () {
                     var val = $.fn.dataTable.util.escapeRegex(this.value);
                     dtDiri.column(2).search(val ? '^' + val + '$' : '', true, false).draw();
                 });
+
                 function renderNilai(data, row, index) {
                     if (!data || data === '-') return data;
                     let f = row.feedbacks && row.feedbacks[index] ? row.feedbacks[index] : null;
@@ -2781,25 +3283,44 @@
                     return `<a href="javascript:void(0)" class="feedback-link text-decoration-none fw-bold text-primary" style="border-bottom: 1px dashed #0d6efd;" data-siswa="${encodeURIComponent(row.nama)}" data-nilai="${data}" data-penilai="${encodeURIComponent(p)}" data-baik="${encodeURIComponent(b)}" data-perbaiki="${encodeURIComponent(pb)}" title="Dinilai oleh: ${p}"> ${data} </a>`;
                 }
 
-                // Hifdzul Lisan
+                // 2. HIFDZUL LISAN
+                let theadHifdzul = '<tr><th>NIS</th><th>Nama Santri</th><th>Kelas</th>';
+                qHifdzul.forEach((q, idx) => {
+                    let tooltipText = q.kategori ? `[${q.kategori}] ${q.pertanyaan}` : q.pertanyaan;
+                    theadHifdzul += `<th class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="${escapeHtmlAttr(tooltipText)}">${idx + 1}</th>`;
+                });
+                theadHifdzul += '<th>Skor Total</th><th>Predikat</th></tr>';
+                $('#table-hifdzul-lisan').empty().append(`<thead class="table-light">${theadHifdzul}</thead><tbody></tbody>`);
+
+                const colsHifdzul = [
+                    { data: 'nis' },
+                    { data: 'nama' },
+                    { data: 'kelas' }
+                ];
+                qHifdzul.forEach((q, idx) => {
+                    colsHifdzul.push({
+                        data: null,
+                        className: 'text-center',
+                        render: (data, type, row) => getAnswerValue(row.detail, idx, q, 'hifdzul')
+                    });
+                });
+                colsHifdzul.push({ data: 'skor', render: data => `<span class="fw-bold">${data}</span>` });
+                colsHifdzul.push({ data: 'predikat', render: data => getBadge(data) });
+
                 dtHifdzul = $('#table-hifdzul-lisan').DataTable({
                     ...commonOptions,
-                    data: tablesData.hifdzul,
-                    columns: [
-                        { data: 'nis' }, { data: 'nama' }, { data: 'kelas' },
-                        { data: 'skor', render: data => `<span class="fw-bold">${data}</span>` },
-                        { data: 'predikat', render: data => getBadge(data) }
-                    ]
+                    data: tablesData.hifdzul || [],
+                    columns: colsHifdzul
                 });
-                $('#filter-kelas-hifdzul').on('change', function () {
+                $('#filter-kelas-hifdzul').off('change').on('change', function () {
                     var val = $.fn.dataTable.util.escapeRegex(this.value);
                     dtHifdzul.column(2).search(val ? '^' + val + '$' : '', true, false).draw();
                 });
 
-                // Teman
+                // 3. TEMAN
                 dtTeman = $('#table-penilaian-teman').DataTable({
                     ...commonOptions,
-                    data: tablesData.teman,
+                    data: tablesData.teman || [],
                     columns: [
                         {
                             data: null,
@@ -2826,12 +3347,12 @@
                     });
                 }).draw();
 
-                $('#filter-kelas-teman').on('change', function () {
+                $('#filter-kelas-teman').off('change').on('change', function () {
                     var val = $.fn.dataTable.util.escapeRegex(this.value);
                     dtTeman.column(2).search(val ? '^' + val + '$' : '', true, false).draw();
                 });
 
-                $('#table-penilaian-teman').on('click', '.feedback-link', function (e) {
+                $('#table-penilaian-teman').off('click', '.feedback-link').on('click', '.feedback-link', function (e) {
                     e.preventDefault();
                     let siswa = decodeURIComponent($(this).data('siswa'));
                     let nilai = $(this).data('nilai');
@@ -2864,34 +3385,52 @@
                     });
                 });
 
-                // Walas
+                // 4. RO WALAS
+                let theadWalas = '<tr><th class="text-center" style="width: 50px;">No</th><th>Nama Siswa</th><th class="text-center">Kelas</th>';
+                qWalas.forEach((q, idx) => {
+                    let tooltipText = q.kategori ? `[${q.kategori}] ${q.pertanyaan}` : q.pertanyaan;
+                    theadWalas += `<th class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="${escapeHtmlAttr(tooltipText)}">${idx + 1}</th>`;
+                });
+                theadWalas += '<th class="text-center">Jumlah Skor</th><th class="text-center">Rata-rata</th><th class="text-center">Keterangan</th><th>Catatan Walas</th><th class="text-center" style="width: 100px;">Detail Soal</th></tr>';
+                $('#table-ro-walas').empty().append(`<thead class="table-light">${theadWalas}</thead><tbody></tbody>`);
+
+                const colsWalas = [
+                    {
+                        data: null,
+                        orderable: false,
+                        searchable: false,
+                        className: 'text-center',
+                        defaultContent: ''
+                    },
+                    { data: 'nama', className: 'fw-semibold' },
+                    { data: 'kelas', className: 'text-center' }
+                ];
+                qWalas.forEach((q, idx) => {
+                    colsWalas.push({
+                        data: null,
+                        className: 'text-center',
+                        render: (data, type, row) => getAnswerValue(row.detail, idx, q, 'walas')
+                    });
+                });
+                colsWalas.push({ data: 'jumlah', className: 'text-center' });
+                colsWalas.push({ data: 'rata', className: 'text-center', render: data => `<span class="fw-bold text-primary">${data}</span>` });
+                colsWalas.push({ data: 'predikat', className: 'text-center', render: data => getBadge(data) });
+                colsWalas.push({ data: 'catatan', render: data => data ? `<span class="small text-muted fst-italic">"${data}"</span>` : '-' });
+                colsWalas.push({
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: 'text-center',
+                    render: function (data, type, row) {
+                        if (!row.detail || Object.keys(row.detail).length === 0) return '<span class="text-muted">-</span>';
+                        return `<button class="btn btn-sm btn-outline-success py-0 px-2 fw-semibold" onclick="showRoDetail('Walas', '${encodeURIComponent(JSON.stringify(row))}')"><i class="fa-solid fa-eye me-1"></i>Detail</button>`;
+                    }
+                });
+
                 dtWalas = $('#table-ro-walas').DataTable({
                     ...commonOptions,
-                    data: tablesData.walas,
-                    columns: [
-                        {
-                            data: null,
-                            orderable: false,
-                            searchable: false,
-                            className: 'text-center',
-                            defaultContent: ''
-                        },
-                        { data: 'nama' },
-                        { data: 'kelas', className: 'text-center' },
-                        { data: 'q1', className: 'text-center' },
-                        { data: 'q2', className: 'text-center' },
-                        { data: 'q3', className: 'text-center' },
-                        { data: 'q4', className: 'text-center' },
-                        { data: 'q5', className: 'text-center' },
-                        { data: 'q6', className: 'text-center' },
-                        { data: 'q7', className: 'text-center' },
-                        { data: 'q8', className: 'text-center' },
-                        { data: 'q9', className: 'text-center' },
-                        { data: 'q10', className: 'text-center' },
-                        { data: 'jumlah', className: 'text-center' },
-                        { data: 'rata', className: 'text-center', render: data => `<span class="fw-bold">${data}</span>` },
-                        { data: 'predikat', className: 'text-center', render: data => getBadge(data) }
-                    ]
+                    data: tablesData.walas || [],
+                    columns: colsWalas
                 });
                 dtWalas.on('order.dt search.dt', function () {
                     let i = 1;
@@ -2900,49 +3439,57 @@
                     });
                 }).draw();
 
-                $('#filter-kelas-walas').on('change', function () {
+                $('#filter-kelas-walas').off('change').on('change', function () {
                     var val = $.fn.dataTable.util.escapeRegex(this.value);
                     dtWalas.column(2).search(val ? '^' + val + '$' : '', true, false).draw();
                 });
 
-                // Wasuh
+                // 5. RO WASUH
+                let theadWasuh = '<tr><th class="text-center" style="width: 50px;">No</th><th>Nama Siswa</th><th class="text-center">Kelas</th>';
+                qWasuh.forEach((q, idx) => {
+                    let tooltipText = q.kategori ? `[${q.kategori}] ${q.pertanyaan}` : q.pertanyaan;
+                    theadWasuh += `<th class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="${escapeHtmlAttr(tooltipText)}">${idx + 1}</th>`;
+                });
+                theadWasuh += '<th class="text-center">Jumlah Skor</th><th class="text-center">Rata-rata</th><th class="text-center">Keterangan</th><th>Catatan Musyrifah</th><th class="text-center" style="width: 100px;">Detail Soal</th></tr>';
+                $('#table-ro-wasuh').empty().append(`<thead class="table-light">${theadWasuh}</thead><tbody></tbody>`);
+
+                const colsWasuh = [
+                    {
+                        data: null,
+                        orderable: false,
+                        searchable: false,
+                        className: 'text-center',
+                        defaultContent: ''
+                    },
+                    { data: 'nama', className: 'fw-semibold' },
+                    { data: 'kelas', className: 'text-center' }
+                ];
+                qWasuh.forEach((q, idx) => {
+                    colsWasuh.push({
+                        data: null,
+                        className: 'text-center',
+                        render: (data, type, row) => getAnswerValue(row.detail, idx, q, 'wasuh')
+                    });
+                });
+                colsWasuh.push({ data: 'jumlah', className: 'text-center' });
+                colsWasuh.push({ data: 'rata', className: 'text-center', render: data => `<span class="fw-bold text-primary">${data}</span>` });
+                colsWasuh.push({ data: 'predikat', className: 'text-center', render: data => getBadge(data) });
+                colsWasuh.push({ data: 'catatan', render: data => data ? `<span class="small text-muted fst-italic">"${data}"</span>` : '-' });
+                colsWasuh.push({
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: 'text-center',
+                    render: function (data, type, row) {
+                        if (!row.detail || Object.keys(row.detail).length === 0) return '<span class="text-muted">-</span>';
+                        return `<button class="btn btn-sm btn-outline-info text-dark py-0 px-2 fw-semibold" onclick="showRoDetail('Wasuh', '${encodeURIComponent(JSON.stringify(row))}')"><i class="fa-solid fa-eye me-1"></i>Detail</button>`;
+                    }
+                });
+
                 dtWasuh = $('#table-ro-wasuh').DataTable({
                     ...commonOptions,
-                    data: tablesData.wasuh,
-                    columns: [
-                        {
-                            data: null,
-                            orderable: false,
-                            searchable: false,
-                            className: 'text-center',
-                            defaultContent: ''
-                        },
-                        { data: 'nama' },
-                        { data: 'kelas', className: 'text-center' },
-                        { data: 'q1', className: 'text-center' },
-                        { data: 'q2', className: 'text-center' },
-                        { data: 'q3', className: 'text-center' },
-                        { data: 'q4', className: 'text-center' },
-                        { data: 'q5', className: 'text-center' },
-                        { data: 'q6', className: 'text-center' },
-                        { data: 'q7', className: 'text-center' },
-                        { data: 'q8', className: 'text-center' },
-                        { data: 'q9', className: 'text-center' },
-                        { data: 'q10', className: 'text-center' },
-                        { data: 'q11', className: 'text-center' },
-                        { data: 'q12', className: 'text-center' },
-                        { data: 'q13', className: 'text-center' },
-                        { data: 'q14', className: 'text-center' },
-                        { data: 'q15', className: 'text-center' },
-                        { data: 'q16', className: 'text-center' },
-                        { data: 'q17', className: 'text-center' },
-                        { data: 'q18', className: 'text-center' },
-                        { data: 'q19', className: 'text-center' },
-                        { data: 'q20', className: 'text-center' },
-                        { data: 'jumlah', className: 'text-center' },
-                        { data: 'rata', className: 'text-center', render: data => `<span class="fw-bold">${data}</span>` },
-                        { data: 'predikat', className: 'text-center', render: data => getBadge(data) }
-                    ]
+                    data: tablesData.wasuh || [],
+                    columns: colsWasuh
                 });
                 dtWasuh.on('order.dt search.dt', function () {
                     let i = 1;
@@ -2951,25 +3498,46 @@
                     });
                 }).draw();
 
-                $('#filter-kelas-wasuh').on('change', function () {
+                $('#filter-kelas-wasuh').off('change').on('change', function () {
                     var val = $.fn.dataTable.util.escapeRegex(this.value);
                     dtWasuh.column(2).search(val ? '^' + val + '$' : '', true, false).draw();
                 });
 
-                // Jawaban Santri (Raw)
-                $('#table-jawaban-santri').DataTable({
+                // 6. JAWABAN SANTRI (RAW)
+                let theadJawaban = '<tr><th>Timestamp</th><th>NIS</th><th>Nama Santri</th><th>Kelas</th>';
+                qDiri.forEach((q, idx) => {
+                    let tooltipText = q.kategori ? `[${q.kategori}] ${q.pertanyaan}` : q.pertanyaan;
+                    theadJawaban += `<th class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="${escapeHtmlAttr(tooltipText)}">${idx + 1}</th>`;
+                });
+                theadJawaban += '<th>Skor Total</th><th>Predikat</th></tr>';
+                $('#table-jawaban-santri').empty().append(`<thead class="table-light">${theadJawaban}</thead><tbody></tbody>`);
+
+                const colsJawaban = [
+                    { data: 'timestamp' },
+                    { data: 'nis' },
+                    { data: 'nama' },
+                    { data: 'kelas' }
+                ];
+                qDiri.forEach((q, idx) => {
+                    colsJawaban.push({
+                        data: null,
+                        className: 'text-center',
+                        render: (data, type, row) => getAnswerValue(row.detail, idx, q, 'diri')
+                    });
+                });
+                colsJawaban.push({ data: 'skor', render: data => `<span class="fw-bold">${data || 0}</span>` });
+                colsJawaban.push({ data: 'predikat', render: data => getBadge(data) });
+
+                dtJawaban = $('#table-jawaban-santri').DataTable({
                     ...commonOptions,
-                    data: tablesData.jawaban,
-                    columns: [
-                        { data: 'timestamp' }, { data: 'tipe' }, { data: 'nama' },
-                        { data: 'q1' }, { data: 'q2' }, { data: 'q3' }
-                    ]
+                    data: tablesData.jawaban || [],
+                    columns: colsJawaban
                 });
 
-                // Nilai Akhir
+                // 7. NILAI AKHIR
                 dtAkhir = $('#table-nilai-akhir').DataTable({
                     ...commonOptions,
-                    data: tablesData.akhir,
+                    data: tablesData.akhir || [],
                     columns: [
                         {
                             data: null,
@@ -2989,7 +3557,7 @@
                         { data: 'kelas', visible: false } // Hidden column for filtering
                     ]
                 });
-                
+
                 dtAkhir.on('order.dt search.dt', function () {
                     let i = 1;
                     dtAkhir.cells(null, 0, { search: 'applied', order: 'applied' }).every(function (cell) {
@@ -2997,22 +3565,34 @@
                     });
                 }).draw();
 
-                $('#filter-kelas-akhir').on('change', function () {
+                $('#filter-kelas-akhir').off('change').on('change', function () {
                     var val = $.fn.dataTable.util.escapeRegex(this.value);
                     dtAkhir.column(9).search(val ? '^' + val + '$' : '', true, false).draw();
                 });
+
+                // Initialize Bootstrap tooltips on question number headers
+                setTimeout(function () {
+                    if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+                        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+                        tooltipTriggerList.map(function (tooltipTriggerEl) {
+                            return new bootstrap.Tooltip(tooltipTriggerEl);
+                        });
+                    } else if ($.fn.tooltip) {
+                        $('[data-bs-toggle="tooltip"]').tooltip();
+                    }
+                }, 150);
             }
 
             function loadRaportKumulatif() {
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     $('#global-loader').fadeIn();
                     google.script.run
-                        .withFailureHandler(function(err) {
+                        .withFailureHandler(function (err) {
                             console.error(err);
                             Swal.fire('Error', 'Gagal memuat Raport: ' + err.message, 'error');
                             $('#global-loader').fadeOut();
                         })
-                        .withSuccessHandler(function(res) {
+                        .withSuccessHandler(function (res) {
                             initRaportTable(res.raport);
                             $('#global-loader').fadeOut();
                         }).getKumulatifData();
@@ -3072,27 +3652,27 @@
 
                 $('#filter-kelas-raport').on('change', function () {
                     var val = $.fn.dataTable.util.escapeRegex(this.value);
-                    dtRaport.column(10).search(val ? '^' + val + '$' : '', true, false).draw();
+                    dtRaport.column(15).search(val ? '^' + val + '$' : '', true, false).draw();
                 });
             }
 
             function exportRaportKumulatif() {
                 if (!dtRaport) return;
-                
+
                 // Ambil data yang tersaring
                 let filteredData = dtRaport.rows({ search: 'applied' }).data().toArray();
                 if (filteredData.length === 0) {
                     Swal.fire('Info', 'Tidak ada data untuk diekspor.', 'info');
                     return;
                 }
-                
+
                 let wsData = [
                     ['LAPORAN RAPORT KUMULATIF SIKAP (PDPAT)'],
                     ['Tanggal Cetak:', new Date().toLocaleString('id-ID')],
                     [],
                     ['No', 'Nama Siswa', 'Kelas', 'Juli (Disiplin)', 'Agustus (Berani)', 'September (Tangguh)', 'Oktober (Ikhlas)', 'November (Jujur)', 'Januari (Disiplin)', 'Februari (Berani)', 'Maret (Tangguh)', 'April (Ikhlas)', 'Mei (Jujur)', 'Nilai Total', 'Rata-rata Semester', 'Predikat Akhir']
                 ];
-                
+
                 filteredData.forEach((row, i) => {
                     wsData.push([
                         i + 1,
@@ -3113,7 +3693,7 @@
                         row.predikat
                     ]);
                 });
-                
+
                 const wb = XLSX.utils.book_new();
                 const ws = XLSX.utils.aoa_to_sheet(wsData);
                 XLSX.utils.book_append_sheet(wb, ws, "Raport Kumulatif");
@@ -3122,42 +3702,72 @@
 
             function saveActivePeriod() {
                 const newPeriod = $('#admin-active-period').val();
+                const newMode = $('#admin-assessment-mode').val() || 'BULANAN';
                 if (!newPeriod) return;
 
+                const modeLabel = newMode === 'KUMULATIF' ? 'Kumulatif (Semua Soal Aktif di Manajemen Soal)' : 'Bulanan (Sesuai Tema Bulan)';
                 Swal.fire({
-                    title: 'Ubah Periode Aktif?',
-                    text: `Apakah Anda yakin ingin mengubah periode aktif sistem menjadi "${newPeriod}"? Semua isian kuesioner form santri dan guru akan dialihkan ke bulan ini.`,
+                    title: 'Terapkan Pengaturan?',
+                    text: `Apakah Anda yakin ingin mengubah periode aktif menjadi "${newPeriod}" dengan mode "${modeLabel}"? Semua kuesioner form santri dan guru akan mengikuti pengaturan ini.`,
                     icon: 'warning',
                     showCancelButton: true,
-                    confirmButtonText: 'Ya, Ubah Sekarang',
+                    confirmButtonText: 'Ya, Terapkan Sekarang',
                     cancelButtonText: 'Batal'
                 }).then((result) => {
                     if (result.isConfirmed) {
                         $('#global-loader').fadeIn();
                         google.script.run
-                            .withFailureHandler(function(err) {
+                            .withFailureHandler(function (err) {
                                 console.error(err);
                                 Swal.fire('Error', 'Gagal mengubah periode: ' + err.message, 'error');
                                 $('#global-loader').fadeOut();
                             })
-                            .withSuccessHandler(function(res) {
+                            .withSuccessHandler(function (res) {
                                 $('#global-loader').fadeOut();
                                 if (res.success) {
                                     Swal.fire('Berhasil!', res.message, 'success').then(() => {
-                                        // Update UI elements silently without fully reloading
-                                        $('#santri-active-period').text(newPeriod);
-                                        $('#login-santri-kategori').val(newPeriod);
+                                        window.activePeriod = newPeriod;
+                                        window.assessmentMode = newMode;
+                                        $('#set-assessment-mode').val(newMode);
+                                        const modeBadge = newMode === 'KUMULATIF' ? ' <span class="badge bg-danger ms-1">Kumulatif</span>' : '';
+                                        $('#santri-active-period').html(newPeriod + modeBadge);
+                                        $('#walas-active-period, #wasuh-active-period').html(newPeriod + modeBadge);
+                                        $('#login-santri-kategori').val(newPeriod + (newMode === 'KUMULATIF' ? ' (Kumulatif)' : ''));
                                         let parts = newPeriod.split('-');
                                         $('#login-santri-kategori-hidden').val(parts.length > 1 ? parts[1].trim() : newPeriod);
+                                        // Refresh active questions in memory
+                                        if (window.allSoalRaw && window.allSoalRaw.length > 0) {
+                                            processActiveQuestions({ all_soal: window.allSoalRaw });
+                                        }
                                     });
                                 } else {
                                     Swal.fire('Gagal', res.message, 'error');
                                 }
                             })
-                            .setActivePeriod(newPeriod);
+                            .setActivePeriod(newPeriod, newMode);
                     }
                 });
             }
+
+            // Interactive Auto-Sync between Period and Assessment Mode
+            $(document).on('change', '#admin-active-period', function () {
+                const val = $(this).val();
+                if (val && val.toLowerCase().includes('kumulatif')) {
+                    $('#admin-assessment-mode').val('KUMULATIF');
+                } else {
+                    $('#admin-assessment-mode').val('BULANAN');
+                }
+            });
+
+            $(document).on('change', '#admin-assessment-mode', function () {
+                const mode = $(this).val();
+                const currPeriod = $('#admin-active-period').val() || '';
+                if (mode === 'KUMULATIF' && !currPeriod.toLowerCase().includes('kumulatif')) {
+                    $('#admin-active-period').val('Semester 1 - Kumulatif');
+                } else if (mode === 'BULANAN' && currPeriod.toLowerCase().includes('kumulatif')) {
+                    $('#admin-active-period').val('Juli - Disiplin');
+                }
+            });
 
             /* --- BAGIAN PENGATURAN APP (TAMPILAN & AKSES) --- */
 
@@ -3169,7 +3779,8 @@
                     KOP_SURAT: $('#set-kop-surat').val(),
                     TTD_KEPSEK: $('#set-ttd-kepsek').val(),
                     NAMA_WAKA: $('#set-nama-waka').val(),
-                    TTD_WAKA: $('#set-ttd-waka').val()
+                    TTD_WAKA: $('#set-ttd-waka').val(),
+                    ASSESSMENT_MODE: $('#set-assessment-mode').val() || 'BULANAN'
                 };
 
                 $('#global-loader').fadeIn();
@@ -3180,7 +3791,7 @@
                     })
                     .withSuccessHandler(res => {
                         $('#global-loader').fadeOut();
-                        if(res.success) {
+                        if (res.success) {
                             Swal.fire('Berhasil', res.message, 'success').then(() => {
                                 location.reload(); // Reload to apply visual changes cleanly
                             });
@@ -3194,26 +3805,26 @@
             function renderAdminUsersTable() {
                 const tbody = $('#table-admin-users');
                 tbody.empty();
-                
+
                 // Populate dropdown form tambah admin
                 const selectAdmin = $('#new-admin-user');
                 selectAdmin.empty().append('<option value="" selected disabled>-- Pilih Guru --</option>');
-                if(window.santriByKelasData) {
-                    let gurus = [...($('#login-walas-nama option').map((i,el) => $(el).val()).get()), ...($('#login-wasuh-nama option').map((i,el) => $(el).val()).get())];
+                if (window.santriByKelasData) {
+                    let gurus = [...($('#login-walas-nama option').map((i, el) => $(el).val()).get()), ...($('#login-wasuh-nama option').map((i, el) => $(el).val()).get())];
                     gurus = [...new Set(gurus)].filter(g => g !== "");
                     gurus.sort().forEach(g => {
                         selectAdmin.append(`<option value="${g}">${g}</option>`);
                     });
                 }
-                
+
                 if (window.appSettings && window.appSettings.ADMIN_USERS) {
                     try {
                         let admins = JSON.parse(window.appSettings.ADMIN_USERS);
                         admins.forEach((admin, idx) => {
-                            let delBtn = admin.username === 'admin' ? 
-                                '<span class="badge bg-secondary">Bawaan</span>' : 
+                            let delBtn = admin.username === 'admin' ?
+                                '<span class="badge bg-secondary">Bawaan</span>' :
                                 `<button class="btn btn-sm btn-danger" onclick="hapusAdmin(${idx})"><i class="fa-solid fa-trash"></i></button>`;
-                            
+
                             tbody.append(`
                                 <tr>
                                     <td class="fw-semibold">${admin.username}</td>
@@ -3222,44 +3833,44 @@
                                 </tr>
                             `);
                         });
-                    } catch(e) {}
+                    } catch (e) { }
                 }
             }
 
             function tambahAdmin() {
                 const uname = $('#new-admin-user').val();
                 const pass = $('#new-admin-pass').val();
-                if(!uname || !pass) return;
+                if (!uname || !pass) return;
 
                 let admins = [];
-                try { admins = JSON.parse(window.appSettings.ADMIN_USERS); } catch(e) {}
-                
-                if(admins.find(a => a.username === uname)) {
+                try { admins = JSON.parse(window.appSettings.ADMIN_USERS); } catch (e) { }
+
+                if (admins.find(a => a.username === uname)) {
                     Swal.fire('Info', 'Guru tersebut sudah memiliki akses Admin.', 'info');
                     return;
                 }
-                
-                admins.push({username: uname, password: pass});
+
+                admins.push({ username: uname, password: pass });
                 window.appSettings.ADMIN_USERS = JSON.stringify(admins);
-                
+
                 $('#global-loader').fadeIn();
                 google.script.run
                     .withSuccessHandler(res => {
                         $('#global-loader').fadeOut();
-                        if(res.success) {
+                        if (res.success) {
                             Swal.fire('Berhasil', 'Akses admin berhasil ditambahkan', 'success');
                             renderAdminUsersTable();
                             $('#new-admin-user').val('');
                             $('#new-admin-pass').val('');
                         } else Swal.fire('Error', res.message, 'error');
                     })
-                    .saveAppSettings({ADMIN_USERS: window.appSettings.ADMIN_USERS});
+                    .saveAppSettings({ ADMIN_USERS: window.appSettings.ADMIN_USERS });
             }
 
             function hapusAdmin(index) {
                 let admins = [];
-                try { admins = JSON.parse(window.appSettings.ADMIN_USERS); } catch(e) {}
-                
+                try { admins = JSON.parse(window.appSettings.ADMIN_USERS); } catch (e) { }
+
                 if (index > -1 && index < admins.length && admins[index].username !== 'admin') {
                     Swal.fire({
                         title: 'Hapus Akses?',
@@ -3267,17 +3878,17 @@
                         icon: 'warning',
                         showCancelButton: true
                     }).then(res => {
-                        if(res.isConfirmed) {
+                        if (res.isConfirmed) {
                             admins.splice(index, 1);
                             window.appSettings.ADMIN_USERS = JSON.stringify(admins);
-                            
+
                             $('#global-loader').fadeIn();
                             google.script.run
                                 .withSuccessHandler(res => {
                                     $('#global-loader').fadeOut();
                                     renderAdminUsersTable();
                                 })
-                                .saveAppSettings({ADMIN_USERS: window.appSettings.ADMIN_USERS});
+                                .saveAppSettings({ ADMIN_USERS: window.appSettings.ADMIN_USERS });
                         }
                     });
                 }
@@ -3285,6 +3896,28 @@
 
             // Dummy Data Provider for preview outside GAS
             function getMockData() {
+                const mockQuestions = {
+                    diri: [
+                        { id: "DS-1", kategori: "Disiplin", pertanyaan: "Disiplin Melaksanakan ibadah tepat waktu" },
+                        { id: "DS-2", kategori: "Disiplin", pertanyaan: "Istiqomah menutup aurat dengan syar’i" },
+                        { id: "DS-3", kategori: "Disiplin", pertanyaan: "Disiplin menjaga BR3T" }
+                    ],
+                    hifdzul: [
+                        { id: "HL-1", kategori: "Jaga Lisan", pertanyaan: "Senantiasa menyampaikan perkataan sesuai kenyataan" },
+                        { id: "HL-2", kategori: "Jaga Lisan", pertanyaan: "Senantiasa berbahasa sopan santun" }
+                    ],
+                    walas: [
+                        { id: "DS-1", kategori: "Disiplin", pertanyaan: "Disiplin Melaksanakan ibadah tepat waktu" },
+                        { id: "DS-2", kategori: "Disiplin", pertanyaan: "Istiqomah menutup aurat dengan syar’i" },
+                        { id: "DS-3", kategori: "Disiplin", pertanyaan: "Disiplin menjaga BR3T" }
+                    ],
+                    wasuh: [
+                        { id: "DS-1", kategori: "Disiplin", pertanyaan: "Disiplin Melaksanakan ibadah tepat waktu" },
+                        { id: "DS-2", kategori: "Disiplin", pertanyaan: "Istiqomah menutup aurat dengan syar’i" },
+                        { id: "DS-3", kategori: "Disiplin", pertanyaan: "Disiplin menjaga BR3T" }
+                    ]
+                };
+
                 return {
                     stats: { totalSantri: 450, progress: 85, avgScore: 88.5 },
                     charts: {
@@ -3292,27 +3925,32 @@
                         santriValues: [82, 85, 88, 90, 87],
                         observasiValues: [45, 30, 15, 10]
                     },
+                    questions: mockQuestions,
                     tables: {
                         diri: [
-                            { nis: '1001', nama: 'Ahmad Fauzi', kelas: '10A', skor: 90, predikat: 'Sangat Baik' },
-                            { nis: '1002', nama: 'Budi Santoso', kelas: '10A', skor: 75, predikat: 'Baik' },
-                            { nis: '1003', nama: 'Citra Kirana', kelas: '10B', skor: 65, predikat: 'Cukup' }
+                            { nis: '1001', nama: 'Ahmad Fauzi', kelas: '10A', skor: 12, predikat: 'Sangat Baik', detail: { 'diri_0_DS_1': 4, 'diri_1_DS_2': 4, 'diri_2_DS_3': 4 } },
+                            { nis: '1002', nama: 'Budi Santoso', kelas: '10A', skor: 9, predikat: 'Baik', detail: { 'diri_0_DS_1': 3, 'diri_1_DS_2': 3, 'diri_2_DS_3': 3 } },
+                            { nis: '1003', nama: 'Citra Kirana', kelas: '10B', skor: 6, predikat: 'Cukup', detail: { 'diri_0_DS_1': 2, 'diri_1_DS_2': 2, 'diri_2_DS_3': 2 } }
+                        ],
+                        hifdzul: [
+                            { nis: '1001', nama: 'Ahmad Fauzi', kelas: '10A', skor: 8, predikat: 'Sangat Baik', detail: { 'hifdzul_0_HL_1': 4, 'hifdzul_1_HL_2': 4 } },
+                            { nis: '1002', nama: 'Budi Santoso', kelas: '10A', skor: 6, predikat: 'Baik', detail: { 'hifdzul_0_HL_1': 3, 'hifdzul_1_HL_2': 3 } }
                         ],
                         teman: [
                             { penilai: 'Ahmad Fauzi', dinilai: 'Budi Santoso', kelas: '10A', skor: 80, predikat: 'Baik' },
                             { penilai: 'Citra Kirana', dinilai: 'Dewi Lestari', kelas: '10B', skor: 95, predikat: 'Sangat Baik' }
                         ],
                         walas: [
-                            { nis: '1001', nama: 'Ahmad Fauzi', walas: 'Ust. Haris', skor: 88, catatan: 'Sangat aktif di kelas.' },
-                            { nis: '1002', nama: 'Budi Santoso', walas: 'Ust. Haris', skor: 70, catatan: 'Perlu peningkatan fokus.' }
+                            { nama: 'Ahmad Fauzi', kelas: '10A', jumlah: 12, rata: '4.00', predikat: 'Sangat Baik', catatan: 'Sangat aktif di kelas.', detail: { '1_DS_1': 4, '2_DS_2': 4, '3_DS_3': 4 } },
+                            { nama: 'Budi Santoso', kelas: '10A', jumlah: 9, rata: '3.00', predikat: 'Baik', catatan: 'Perlu peningkatan fokus.', detail: { '1_DS_1': 3, '2_DS_2': 3, '3_DS_3': 3 } }
                         ],
                         wasuh: [
-                            { nis: '1001', nama: 'Ahmad Fauzi', asrama: 'Ibnu Sina', skor: 92, catatan: 'Disiplin shalat berjamaah.' },
-                            { nis: '1003', nama: 'Citra Kirana', asrama: 'Fatimah', skor: 85, catatan: 'Rapih dan bersih.' }
+                            { nama: 'Ahmad Fauzi', kelas: '10A', jumlah: 12, rata: '4.00', predikat: 'Sangat Baik', catatan: 'Disiplin ibadah.', detail: { '1_DS_1': 4, '2_DS_2': 4, '3_DS_3': 4 } },
+                            { nama: 'Citra Kirana', kelas: '10B', jumlah: 9, rata: '3.00', predikat: 'Baik', catatan: 'Rapih dan bersih.', detail: { '1_DS_1': 3, '2_DS_2': 3, '3_DS_3': 3 } }
                         ],
                         jawaban: [
-                            { timestamp: '2026-07-29 08:00', tipe: 'Diri', nama: 'Ahmad Fauzi', q1: 'Selalu', q2: 'Sering', q3: 'Selalu' },
-                            { timestamp: '2026-07-29 08:05', tipe: 'Teman', nama: 'Ahmad Fauzi', q1: 'Sering', q2: 'Sering', q3: 'Kadang' }
+                            { timestamp: '16/11/2026 08:00', nis: '1001', nama: 'Ahmad Fauzi', kelas: '10A', skor: 12, predikat: 'Sangat Baik', detail: { 'diri_0_DS_1': 4, 'diri_1_DS_2': 4, 'diri_2_DS_3': 4 } },
+                            { timestamp: '16/11/2026 08:05', nis: '1002', nama: 'Budi Santoso', kelas: '10A', skor: 9, predikat: 'Baik', detail: { 'diri_0_DS_1': 3, 'diri_1_DS_2': 3, 'diri_2_DS_3': 3 } }
                         ],
                         akhir: [
                             { nis: '1001', nama: 'Ahmad Fauzi', s_diri: 90, s_teman: 80, s_walas: 88, s_wasuh: 92, total: 88.1, kategori: 'Sangat Baik' },
@@ -3323,7 +3961,7 @@
             }
             function exportNilaiAkhir() {
                 if (!dtAkhir) return;
-                
+
                 // Get all filtered/sorted data from the DataTable
                 const rows = dtAkhir.rows({ search: 'applied' }).data().toArray();
                 if (rows.length === 0) {
@@ -3354,7 +3992,7 @@
 
             function syncNilaiAkhir() {
                 if (!dtAkhir) return;
-                
+
                 // Get ALL data from the table regardless of current filter
                 const rows = dtAkhir.rows().data().toArray();
                 if (rows.length === 0) {
@@ -3396,7 +4034,24 @@
                 if (!dtDiri) return;
                 const rows = dtDiri.rows({ search: 'applied' }).data().toArray();
                 if (rows.length === 0) { Swal.fire('Info', 'Tidak ada data.', 'info'); return; }
-                const excelData = rows.map((row, index) => ({ 'No': index + 1, 'NIS': row.nis, 'Nama Santri': row.nama, 'Kelas': row.kelas, 'Skor Total': row.skor, 'Predikat': row.predikat }));
+                const questions = (window.cachedQuestions && window.cachedQuestions.diri) ? window.cachedQuestions.diri : [];
+
+                const excelData = rows.map((row, index) => {
+                    const item = {
+                        'No': index + 1,
+                        'NIS': row.nis,
+                        'Nama Santri': row.nama,
+                        'Kelas': row.kelas
+                    };
+                    questions.forEach((q, idx) => {
+                        const colName = `Soal ${idx + 1}`;
+                        item[colName] = getAnswerValue(row.detail, idx, q, 'diri');
+                    });
+                    item['Skor Total'] = row.skor;
+                    item['Predikat'] = row.predikat;
+                    return item;
+                });
+
                 const worksheet = XLSX.utils.json_to_sheet(excelData);
                 const workbook = XLSX.utils.book_new();
                 XLSX.utils.book_append_sheet(workbook, worksheet, "Penilaian Diri");
@@ -3418,18 +4073,124 @@
                 if (!dtHifdzul) return;
                 const rows = dtHifdzul.rows({ search: 'applied' }).data().toArray();
                 if (rows.length === 0) { Swal.fire('Info', 'Tidak ada data.', 'info'); return; }
-                const excelData = rows.map((row, index) => ({ 'No': index + 1, 'NIS': row.nis, 'Nama Santri': row.nama, 'Kelas': row.kelas, 'Skor Total': row.skor, 'Predikat': row.predikat }));
+                const questions = (window.cachedQuestions && window.cachedQuestions.hifdzul) ? window.cachedQuestions.hifdzul : [];
+
+                const excelData = rows.map((row, index) => {
+                    const item = {
+                        'No': index + 1,
+                        'NIS': row.nis,
+                        'Nama Santri': row.nama,
+                        'Kelas': row.kelas
+                    };
+                    questions.forEach((q, idx) => {
+                        const colName = `Soal ${idx + 1}`;
+                        item[colName] = getAnswerValue(row.detail, idx, q, 'hifdzul');
+                    });
+                    item['Skor Total'] = row.skor;
+                    item['Predikat'] = row.predikat;
+                    return item;
+                });
+
                 const worksheet = XLSX.utils.json_to_sheet(excelData);
                 const workbook = XLSX.utils.book_new();
                 XLSX.utils.book_append_sheet(workbook, worksheet, "Penilaian Hifdzul Lisan");
                 XLSX.writeFile(workbook, "Rekap_Penilaian_Hifdzul_Lisan.xlsx");
             }
 
+            function showRoDetail(tipe, encodedRow) {
+                try {
+                    const row = JSON.parse(decodeURIComponent(encodedRow));
+                    const title = tipe === 'Walas' ? 'Detail Observasi Wali Kelas' : 'Detail Observasi Musyrifah';
+                    const detail = row.detail || {};
+                    const questions = (window.cachedQuestions && (tipe === 'Walas' ? window.cachedQuestions.walas : window.cachedQuestions.wasuh)) || [];
+                    const allSoal = window.allSoalRaw || [];
+
+                    let questionsHtml = '';
+
+                    if (questions.length > 0) {
+                        questions.forEach((q, idx) => {
+                            const val = getAnswerValue(detail, idx, q, tipe.toLowerCase());
+                            let scoreLabel = 'Tidak Pernah (1)';
+                            let badgeColor = 'bg-danger';
+                            if (val == 4) { scoreLabel = 'Selalu (4)'; badgeColor = 'bg-success'; }
+                            else if (val == 3) { scoreLabel = 'Sering (3)'; badgeColor = 'bg-primary'; }
+                            else if (val == 2) { scoreLabel = 'Kadang (2)'; badgeColor = 'bg-warning text-dark'; }
+                            else if (val == '-') { scoreLabel = '-'; badgeColor = 'bg-secondary'; }
+
+                            let katBadge = q.kategori ? `<span class="badge bg-secondary-subtle text-dark border me-1">${q.kategori}</span>` : '';
+                            questionsHtml += `
+                                <div class="mb-2 p-2 bg-light rounded d-flex justify-content-between align-items-center">
+                                    <span class="small fw-semibold text-start me-2">${idx + 1}. ${katBadge}${q.pertanyaan}</span>
+                                    <span class="badge ${badgeColor}">${scoreLabel}</span>
+                                </div>
+                            `;
+                        });
+                    } else {
+                        let qIndex = 1;
+                        for (const [id, score] of Object.entries(detail)) {
+                            const foundSoal = allSoal.find(s => s.id === id);
+                            const text = foundSoal ? foundSoal.pertanyaan : id;
+                            let scoreLabel = 'Tidak Pernah (1)';
+                            let badgeColor = 'bg-danger';
+                            if (score == 4) { scoreLabel = 'Selalu (4)'; badgeColor = 'bg-success'; }
+                            else if (score == 3) { scoreLabel = 'Sering (3)'; badgeColor = 'bg-primary'; }
+                            else if (score == 2) { scoreLabel = 'Kadang (2)'; badgeColor = 'bg-warning text-dark'; }
+
+                            questionsHtml += `
+                                <div class="mb-2 p-2 bg-light rounded d-flex justify-content-between align-items-center">
+                                    <span class="small fw-semibold text-start me-2">${qIndex++}. ${text}</span>
+                                    <span class="badge ${badgeColor}">${scoreLabel}</span>
+                                </div>
+                            `;
+                        }
+                    }
+
+                    Swal.fire({
+                        title: `<h5 class="fw-bold mb-0">${title}</h5>`,
+                        html: `
+                            <div class="text-start mt-3">
+                                <div class="mb-3 p-3 bg-light rounded border-start border-4 ${tipe === 'Walas' ? 'border-success' : 'border-info'}">
+                                    <p class="mb-1"><strong>Nama Santri:</strong> ${row.nama} (${row.kelas})</p>
+                                    <p class="mb-1"><strong>Rata-rata:</strong> <span class="badge bg-primary fs-6">${row.rata}</span> (${row.predikat})</p>
+                                    <p class="mb-0"><strong>Catatan:</strong> <i>"${row.catatan || '-'}"</i></p>
+                                </div>
+                                <h6 class="fw-bold mb-2">Rincian Nilai per Indikator:</h6>
+                                <div style="max-height: 250px; overflow-y: auto;">
+                                    ${questionsHtml || '<p class="text-muted small">Tidak ada detail butir soal.</p>'}
+                                </div>
+                            </div>
+                        `,
+                        confirmButtonText: 'Tutup',
+                        confirmButtonColor: '#4f46e5'
+                    });
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
             function exportWalas() {
                 if (!dtWalas) return;
                 const rows = dtWalas.rows({ search: 'applied' }).data().toArray();
                 if (rows.length === 0) { Swal.fire('Info', 'Tidak ada data.', 'info'); return; }
-                const excelData = rows.map((row, index) => ({ 'No': index + 1, 'Nama Siswa': row.nama, 'Kelas': row.kelas, '1': row.q1, '2': row.q2, '3': row.q3, '4': row.q4, '5': row.q5, '6': row.q6, '7': row.q7, '8': row.q8, '9': row.q9, '10': row.q10, 'Jumlah': row.jumlah, 'Rata-rata': row.rata, 'Keterangan': row.predikat }));
+                const questions = (window.cachedQuestions && window.cachedQuestions.walas) ? window.cachedQuestions.walas : [];
+
+                const excelData = rows.map((row, index) => {
+                    const item = {
+                        'No': index + 1,
+                        'Nama Siswa': row.nama,
+                        'Kelas': row.kelas
+                    };
+                    questions.forEach((q, idx) => {
+                        const colName = `Soal ${idx + 1}`;
+                        item[colName] = getAnswerValue(row.detail, idx, q, 'walas');
+                    });
+                    item['Jumlah'] = row.jumlah;
+                    item['Rata-rata'] = row.rata;
+                    item['Keterangan'] = row.predikat;
+                    item['Catatan'] = row.catatan || '';
+                    return item;
+                });
+
                 const worksheet = XLSX.utils.json_to_sheet(excelData);
                 const workbook = XLSX.utils.book_new();
                 XLSX.utils.book_append_sheet(workbook, worksheet, "RO Walas");
@@ -3440,11 +4201,58 @@
                 if (!dtWasuh) return;
                 const rows = dtWasuh.rows({ search: 'applied' }).data().toArray();
                 if (rows.length === 0) { Swal.fire('Info', 'Tidak ada data.', 'info'); return; }
-                const excelData = rows.map((row, index) => ({ 'No': index + 1, 'Nama Siswa': row.nama, 'Kelas': row.kelas, '1': row.q1, '2': row.q2, '3': row.q3, '4': row.q4, '5': row.q5, '6': row.q6, '7': row.q7, '8': row.q8, '9': row.q9, '10': row.q10, '11': row.q11, '12': row.q12, '13': row.q13, '14': row.q14, '15': row.q15, '16': row.q16, '17': row.q17, '18': row.q18, '19': row.q19, '20': row.q20, 'Jumlah': row.jumlah, 'Rata-rata': row.rata, 'Keterangan': row.predikat }));
+                const questions = (window.cachedQuestions && window.cachedQuestions.wasuh) ? window.cachedQuestions.wasuh : [];
+
+                const excelData = rows.map((row, index) => {
+                    const item = {
+                        'No': index + 1,
+                        'Nama Siswa': row.nama,
+                        'Kelas': row.kelas
+                    };
+                    questions.forEach((q, idx) => {
+                        const colName = `Soal ${idx + 1}`;
+                        item[colName] = getAnswerValue(row.detail, idx, q, 'wasuh');
+                    });
+                    item['Jumlah'] = row.jumlah;
+                    item['Rata-rata'] = row.rata;
+                    item['Keterangan'] = row.predikat;
+                    item['Catatan'] = row.catatan || '';
+                    return item;
+                });
+
                 const worksheet = XLSX.utils.json_to_sheet(excelData);
                 const workbook = XLSX.utils.book_new();
                 XLSX.utils.book_append_sheet(workbook, worksheet, "RO Wasuh");
                 XLSX.writeFile(workbook, "Rekap_RO_Wasuh.xlsx");
+            }
+
+            function exportJawabanSantri() {
+                if (!dtJawaban) return;
+                const rows = dtJawaban.rows({ search: 'applied' }).data().toArray();
+                if (rows.length === 0) { Swal.fire('Info', 'Tidak ada data.', 'info'); return; }
+                const questions = (window.cachedQuestions && window.cachedQuestions.diri) ? window.cachedQuestions.diri : [];
+
+                const excelData = rows.map((row, index) => {
+                    const item = {
+                        'No': index + 1,
+                        'Timestamp': row.timestamp,
+                        'NIS': row.nis,
+                        'Nama Santri': row.nama,
+                        'Kelas': row.kelas
+                    };
+                    questions.forEach((q, idx) => {
+                        const colName = `Soal ${idx + 1}`;
+                        item[colName] = getAnswerValue(row.detail, idx, q, 'diri');
+                    });
+                    item['Skor Total'] = row.skor;
+                    item['Predikat'] = row.predikat;
+                    return item;
+                });
+
+                const worksheet = XLSX.utils.json_to_sheet(excelData);
+                const workbook = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(workbook, worksheet, "Jawaban Santri");
+                XLSX.writeFile(workbook, "Rekap_Jawaban_Santri.xlsx");
             }
 
             function copyToWA(kelas, tipe) {
@@ -3489,7 +4297,7 @@
                 }
 
                 // Copy to clipboard
-                navigator.clipboard.writeText(text).then(function() {
+                navigator.clipboard.writeText(text).then(function () {
                     Swal.fire({
                         icon: 'success',
                         title: 'Disalin!',
@@ -3497,7 +4305,7 @@
                         timer: 2000,
                         showConfirmButton: false
                     });
-                }).catch(function(err) {
+                }).catch(function (err) {
                     Swal.fire('Gagal!', 'Gagal menyalin teks.', 'error');
                 });
             }
@@ -3530,10 +4338,10 @@
 
                 doc.setFontSize(10);
                 doc.setFont("helvetica", "normal");
-                
+
                 // Mengetahui / Tempat Tanggal (Right side)
                 doc.text(dateText, pageWidth - 60, startY + 10);
-                
+
                 // Titles
                 doc.text("Wali Kelas", 40, startY + 20);
                 doc.text("Waka Kesiswaan", pageWidth - 60, startY + 20);
@@ -3548,7 +4356,7 @@
                 doc.setFontSize(9);
                 doc.setFont("helvetica", "bold");
                 doc.text("Keterangan:", 15, startY + 5);
-                
+
                 doc.setFont("helvetica", "normal");
                 if (type === 'sikap') {
                     // example for antar teman
@@ -3571,13 +4379,13 @@
                 else if (numRows <= 35) { fSize = 8; pad = 1; }
                 else if (numRows <= 45) { fSize = 7; pad = 0.8; }
                 else { fSize = 6; pad = 0.5; }
-                
+
                 // Batasi ukuran font untuk tabel yang sangat lebar (seperti RO Wasuh)
                 if (isWide && fSize > 7) {
-                    fSize = 7; 
+                    fSize = 7;
                     pad = 0.8;
                 }
-                
+
                 return { fontSize: fSize, cellPadding: pad };
             }
 
@@ -3618,13 +4426,18 @@
                     ];
 
                     const body = rows.map((r, i) => [
-                        i + 1, r.nama, r.diri, r.teman, r.walas, r.wasuh, r.akhir, r.predikat, r.keterangan
+                        i + 1, r.nama, r.s_diri, r.s_teman, r.s_walas, r.s_wasuh, r.total, r.nilaiSikap, r.keterangan
                     ]);
 
-                    const sumFields = ['diri', 'teman', 'walas', 'wasuh', 'akhir'];
-                    let sums = { diri: 0, teman: 0, walas: 0, wasuh: 0, akhir: 0 };
-                    rows.forEach(r => { sumFields.forEach(f => sums[f] += parseFloat(r[f] || 0)); });
-                    const avgs = sumFields.map(f => (sums[f] / rows.length).toFixed(2).replace('.', ','));
+                    const sumFields = ['s_diri', 's_teman', 's_walas', 's_wasuh', 'total'];
+                    let sums = { s_diri: 0, s_teman: 0, s_walas: 0, s_wasuh: 0, total: 0 };
+                    rows.forEach(r => {
+                        sumFields.forEach(f => {
+                            let val = parseFloat(String(r[f] || 0).replace(',', '.'));
+                            if (!isNaN(val)) sums[f] += val;
+                        });
+                    });
+                    const avgs = sumFields.map(f => rows.length > 0 ? (sums[f] / rows.length).toFixed(2).replace('.', ',') : '0,00');
 
                     doc.autoTable({
                         startY: 35, head: head, body: body, theme: 'grid',
@@ -3723,17 +4536,18 @@
 
                     const head = [
                         [
-                            { content: 'No', rowSpan: 2, styles: { halign: 'center', valign: 'middle' } },
-                            { content: 'Nama Siswa', rowSpan: 2, styles: { halign: 'center', valign: 'middle' } },
-                            { content: 'Observasi / Pengamatan ke-', colSpan: 10, styles: { halign: 'center' } },
-                            { content: 'Jumlah', rowSpan: 2, styles: { halign: 'center', valign: 'middle' } },
-                            { content: 'Rata-rata', rowSpan: 2, styles: { halign: 'center', valign: 'middle' } }
-                        ],
-                        ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+                            { content: 'No', styles: { halign: 'center', valign: 'middle' } },
+                            { content: 'Nama Siswa', styles: { halign: 'left', valign: 'middle' } },
+                            { content: 'Kelas', styles: { halign: 'center', valign: 'middle' } },
+                            { content: 'Jumlah Skor', styles: { halign: 'center', valign: 'middle' } },
+                            { content: 'Rata-rata', styles: { halign: 'center', valign: 'middle' } },
+                            { content: 'Keterangan', styles: { halign: 'center', valign: 'middle' } },
+                            { content: 'Catatan Wali Kelas', styles: { halign: 'left', valign: 'middle' } }
+                        ]
                     ];
 
                     const body = rows.map((r, i) => [
-                        i + 1, r.nama, r.q1, r.q2, r.q3, r.q4, r.q5, r.q6, r.q7, r.q8, r.q9, r.q10, r.jumlah, r.rata
+                        i + 1, r.nama, r.kelas, r.jumlah, r.rata, r.predikat, r.catatan || '-'
                     ]);
 
                     doc.autoTable({
@@ -3773,30 +4587,27 @@
                 classKeys.forEach((cls, idx) => {
                     if (idx > 0) doc.addPage();
                     const rows = groups[cls];
-                    drawPDFHeaderAndFooter(doc, "REKAPITULASI NILAI OBSERVASI WALI ASUH", cls);
+                    drawPDFHeaderAndFooter(doc, "REKAPITULASI NILAI OBSERVASI MUSYRIFAH (ASRAMA)", cls);
 
                     const head = [
                         [
-                            { content: 'No', rowSpan: 2, styles: { halign: 'center', valign: 'middle' } },
-                            { content: 'Nama Siswa', rowSpan: 2, styles: { halign: 'center', valign: 'middle' } },
-                            { content: 'Observasi / Pengamatan ke-', colSpan: 20, styles: { halign: 'center' } },
-                            { content: 'Jumlah', rowSpan: 2, styles: { halign: 'center', valign: 'middle' } },
-                            { content: 'Rata-rata', rowSpan: 2, styles: { halign: 'center', valign: 'middle' } },
-                            { content: 'Keterangan', rowSpan: 2, styles: { halign: 'center', valign: 'middle' } }
-                        ],
-                        Array.from({ length: 20 }, (_, i) => (i + 1).toString())
+                            { content: 'No', styles: { halign: 'center', valign: 'middle' } },
+                            { content: 'Nama Siswa', styles: { halign: 'left', valign: 'middle' } },
+                            { content: 'Kelas', styles: { halign: 'center', valign: 'middle' } },
+                            { content: 'Jumlah Skor', styles: { halign: 'center', valign: 'middle' } },
+                            { content: 'Rata-rata', styles: { halign: 'center', valign: 'middle' } },
+                            { content: 'Keterangan', styles: { halign: 'center', valign: 'middle' } },
+                            { content: 'Catatan Musyrifah', styles: { halign: 'left', valign: 'middle' } }
+                        ]
                     ];
 
                     const body = rows.map((r, i) => [
-                        i + 1, r.nama,
-                        r.q1, r.q2, r.q3, r.q4, r.q5, r.q6, r.q7, r.q8, r.q9, r.q10,
-                        r.q11, r.q12, r.q13, r.q14, r.q15, r.q16, r.q17, r.q18, r.q19, r.q20,
-                        r.jumlah, r.rata, r.predikat
+                        i + 1, r.nama, r.kelas, r.jumlah, r.rata, r.predikat, r.catatan || '-'
                     ]);
 
                     doc.autoTable({
                         startY: 35, head: head, body: body, theme: 'grid',
-                        styles: getDynamicTableStyles(rows.length, true),
+                        styles: getDynamicTableStyles(rows.length),
                         headStyles: { fillColor: [180, 180, 180], textColor: 20, fontStyle: 'bold', halign: 'center', lineColor: [0, 0, 0], lineWidth: 0.1 },
                         bodyStyles: { lineColor: [0, 0, 0], lineWidth: 0.1 }
                     });
