@@ -1,0 +1,59 @@
+# WORKFLOW PENGEMBANGAN APLIKASI PDPAT (Penilaian Diri dan Penilaian Antar Teman)
+Oleh: Lead Developer / Arsitek Perangkat Lunak Pendidikan
+
+## 1. TAHAP PERSIAPAN & ARSITEKTUR DATABASE (Google Spreadsheet)
+Fase ini fokus pada perancangan database menggunakan Google Spreadsheet yang akan bertindak sebagai pusat data (backend database).
+*   **Sheet `Data Santri`**: Berisi master data santri (NIS, Nama, Kelas, Asrama).
+*   **Sheet `Jawaban_Diri`**: Menampung respons form Penilaian Diri.
+*   **Sheet `Jawaban_Teman`**: Menampung respons form Penilaian Antar Teman.
+*   **Sheet `RO_Walas`**: Menampung data Rekap Observasi Wali Kelas.
+*   **Sheet `RO_Wasuh`**: Menampung data Rekap Observasi Wali Asuh.
+*   **Sheet `Nilai_Akhir`**: Menampung hasil kalkulasi dari seluruh instrumen penilaian.
+
+## 2. TAHAP PENGEMBANGAN FRONTEND SISWA (Form Pengisian)
+Siswa membutuhkan antarmuka yang user-friendly untuk mengisi penilaian.
+*   **Opsi 1**: Menggunakan **Google Forms** yang terhubung langsung ke Spreadsheet (cepat dan stabil).
+*   **Opsi 2**: Menggunakan **Custom HTML Web App** (melalui `index.html` dan `code.gs`) agar UI/UX lebih elegan dan terintegrasi sistem login NIS.
+*   **Alur Pengisian**: Siswa login/masukkan identitas -> Pilih jenis penilaian (Diri/Teman) -> Isi Rubrik -> Submit -> Data masuk ke Spreadsheet secara realtime.
+
+## 3. TAHAP PENGEMBANGAN BACKEND & API (Google Apps Script - `code.gs`)
+Mengembangkan logika backend menggunakan Google Apps Script (GAS) untuk menjembatani Frontend Admin dengan Spreadsheet.
+*   `doGet()`: Fungsi utama untuk merender halaman `index.html` sebagai Web App.
+*   `getData(sheetName)`: Fungsi untuk mengambil data (Read) dari Spreadsheet untuk ditampilkan di tabel/grafik Admin.
+*   `kalkulasiNilaiAkhir()`: Fungsi untuk menghitung bobot nilai dari Penilaian Diri, Antar Teman, RO Walas, dan RO Wasuh menjadi satu Nilai Akhir.
+
+## 4. TAHAP PENGEMBANGAN FRONTEND ADMIN (Halaman Web - `index.html`)
+Membangun antarmuka Admin (Guru/Manajemen) yang modern, responsif, dan interaktif menggunakan HTML, CSS (Bootstrap/Tailwind), dan JavaScript.
+Sistem navigasi akan menggunakan konsep *Single Page Application* (SPA) atau Tab.
+
+### Detail Halaman Admin:
+1.  **Dashboard Utama**:
+    *   Menampilkan *summary cards* (Total Santri, Persentase Pengisian, Rata-rata Nilai Global).
+    *   Menampilkan ringkasan informasi secara sekilas.
+2.  **Penilaian Diri**: Tabel interaktif (DataTables) yang menampilkan skor dan jawaban penilaian diri masing-masing santri.
+3.  **Penilaian Antar Teman**: Tabel matriks yang menunjukkan siapa menilai siapa dan skor yang diberikan.
+4.  **Rekap Observasi Walas (RO Walas)**: Tabel data observasi dari Wali Kelas.
+5.  **Rekap Observasi Wasuh (RO Wasuh)**: Tabel data observasi dari Wali Asuh.
+6.  **Jawaban Santri**: Database mentah/raw viewer untuk melihat rincian jawaban per butir soal.
+7.  **Nilai Akhir**: Tabel hasil kompilasi akhir (akumulasi seluruh penilaian) lengkap dengan predikat (Sangat Baik, Baik, Cukup, Kurang).
+8.  **Menu Grafik & Analitik**:
+    *   Menggunakan library **Chart.js** atau **ApexCharts**.
+    *   *Grafik Jawaban Santri*: Menampilkan distribusi tren jawaban/skor santri.
+    *   *Grafik RO Walas*: Bar chart untuk membandingkan rata-rata nilai observasi walas antar kelas.
+    *   *Grafik RO Wasuh*: Pie/Doughnut chart untuk sebaran observasi perilaku di asrama.
+
+## 5. TAHAP INTEGRASI & VISUALISASI DATA
+*   Menghubungkan data JSON dari `code.gs` ke tabel di frontend menggunakan JavaScript (fetch/Promises).
+*   Melakukan inisialisasi Grafik berdasarkan array data agregasi dari Spreadsheet.
+
+## 6. TAHAP TESTING (UAT) & DEPLOYMENT
+*   **Unit Testing**: Mengisi form simulasi sebanyak 10-20 data fiktif.
+*   **UI/UX Testing**: Memastikan tabel bisa di-sort/search dan grafik responsif di layar laptop maupun mobile.
+*   **Deployment**: Mempublikasikan skrip (Publish as Web App) di Google Apps Script dengan akses *"Execute as Me"* dan Who has access *"Anyone" / "Anyone with Google Account"*.
+
+---
+**Rekomendasi Stack Teknologi untuk File `index.html`:**
+- **Framework CSS**: Bootstrap 5 (untuk kemudahan tabel dan layout).
+- **Icons**: FontAwesome atau Bootstrap Icons.
+- **Tabel**: DataTables.net (agar fitur Search & Pagination otomatis).
+- **Grafik**: Chart.js (ringan, open-source, dan elegan).

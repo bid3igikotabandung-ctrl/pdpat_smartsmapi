@@ -1,0 +1,17 @@
+# Script Apps Script lokal (mengandung ID Spreadsheet & kredensial)
+code.gs
+
+# File sementara & eksperimen
+temp.js
+test.js
+
+# Ekspor PDF & data contoh (.txt)
+*.pdf
+antarteman.txt
+pertanyaan.txt
+rowalas.txt
+rowasuh.txt
+
+# File sistem
+.DS_Store
+Thumbs.db
