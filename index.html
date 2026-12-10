@@ -1920,6 +1920,7 @@
                                         <th>Ikhlas</th>
                                         <th>Jujur</th>
                                         <th>Tawadhu</th>
+                                        <th>Hifdzul Lisan</th>
                                         <th>Aksi</th>
                                     </tr>
                                 </thead>
@@ -4604,6 +4605,7 @@
                 const namaKey = String(namaSantri || '').trim();
 
                 const diriRow = (tables.diri || []).find(r => String(r.nama || '').trim() === namaKey) || {};
+                const hifdzulRow = (tables.hifdzul || []).find(r => String(r.nama || '').trim() === namaKey) || {};
                 const walasRow = (tables.walas || []).find(r => String(r.nama || '').trim() === namaKey) || {};
                 const wasuhRow = (tables.wasuh || []).find(r => String(r.nama || '').trim() === namaKey) || {};
                 const akhirRow = (tables.akhir || []).find(r => String(r.nama || '').trim() === namaKey) || {};
@@ -4645,6 +4647,19 @@
                     }
                 });
 
+                let hSum = 0;
+                let hCount = 0;
+                if (hifdzulRow.detail && typeof hifdzulRow.detail === 'object') {
+                    for (const [k, v] of Object.entries(hifdzulRow.detail)) {
+                        if (String(k).toLowerCase().startsWith('hifdzul_')) {
+                            const num = parseFloat(v);
+                            if (!isNaN(num) && num > 0) {
+                                hSum += num;
+                                hCount++;
+                            }
+                        }
+                    }
+                }
                 qHifdzul.forEach((q, idx) => {
                     const vH = parseFloat(getAnswerValue(diriRow.detail, idx, q, 'hifdzul')) || 0;
                     if (vH > 0) {
@@ -4656,6 +4671,21 @@
                         });
                     }
                 });
+                if (hCount === 0 && hifdzulRow.skor !== undefined && hifdzulRow.skor !== '-' && !isNaN(parseFloat(hifdzulRow.skor))) {
+                    const skorNum = parseFloat(hifdzulRow.skor);
+                    if (skorNum > 0) {
+                        hSum = skorNum;
+                        hCount = qHifdzul.length > 0 ? qHifdzul.length : 4;
+                    }
+                }
+                let hAvg = hCount > 0 ? (hSum / hCount) : 0;
+                if (hAvg <= 0 && hifdzulRow.predikat) {
+                    const p = String(hifdzulRow.predikat).toLowerCase();
+                    if (p === 'sangat baik') hAvg = 3.75;
+                    else if (p === 'baik') hAvg = 3.00;
+                    else if (p === 'cukup') hAvg = 2.00;
+                    else if (p === 'kurang') hAvg = 1.25;
+                }
 
                 const overallFallback = parseFloat(String(akhirRow.total || '').replace(',', '.')) || 0;
                 const manualMap = window.semesterManualOverrides[namaKey] || {};
@@ -4700,12 +4730,27 @@
                     });
                 });
 
+                ratings['hifdzul_0'] = (manualMap['hifdzul_0'] !== undefined) ? manualMap['hifdzul_0'] : scoreToKodeRaport(hAvg);
+
                 return {
                     nis: akhirRow.nis || diriRow.nis || '-',
                     nama: namaKey,
                     kelas: akhirRow.kelas || diriRow.kelas || '-',
-                    ratings: ratings
+                    ratings: ratings,
+                    hifdzul: {
+                        kode: ratings['hifdzul_0'],
+                        skor: hifdzulRow.skor !== undefined && hifdzulRow.skor !== '' ? hifdzulRow.skor : '-',
+                        max: hCount > 0 ? (hCount * 4) : (qHifdzul.length > 0 ? qHifdzul.length * 4 : '-'),
+                        rata: hAvg > 0 ? hAvg.toFixed(2).replace('.', ',') : '-',
+                        predikat: hifdzulRow.predikat || 'Belum'
+                    }
                 };
+            }
+
+            function getSingleKodeBadge(kode) {
+                if (!kode) return '<span class="badge bg-secondary">-</span>';
+                const clsMap = { K: 'bg-primary', T: 'bg-success', MT: 'bg-warning text-dark', KT: 'bg-danger' };
+                return `<span class="badge ${clsMap[kode] || 'bg-secondary'}">${kode}</span>`;
             }
 
             function getCategorySummaryBadge(ratings, key) {
@@ -4751,6 +4796,7 @@
                         { data: null, className: 'text-center', render: (d, t, row) => getCategorySummaryBadge(row.ratings, 'ikhlas') },
                         { data: null, className: 'text-center', render: (d, t, row) => getCategorySummaryBadge(row.ratings, 'jujur') },
                         { data: null, className: 'text-center', render: (d, t, row) => getCategorySummaryBadge(row.ratings, 'tawadhu') },
+                        { data: null, className: 'text-center', render: (d, t, row) => getSingleKodeBadge(row.ratings.hifdzul_0) },
                         {
                             data: null,
                             orderable: false,
@@ -4881,7 +4927,7 @@
                             </tr>
                         </table>
 
-                        <table class="raport-grid-table">
+                        <table class="raport-grid-table" style="margin-bottom: 6px;">
                             <thead>
                                 <tr>
                                     <th rowspan="2" style="width: 24%;">KARAKTER BAKU</th>
@@ -4900,7 +4946,28 @@
                             </tbody>
                         </table>
 
-                        <div class="raport-legend-box">
+                        <table class="raport-grid-table" style="margin-bottom: 8px;">
+                            <tbody>
+                                <tr>
+                                    <td class="raport-karakter-cell">
+                                        <div>HIFDZUL LISAN</div>
+                                        <div class="raport-karakter-tagline">(Menjaga Lisan)</div>
+                                    </td>
+                                    <td style="width: 50%;">
+                                        <div>Menjaga lisan dari perkataan dusta, ucapan kotor/celaan, panggilan buruk, dan tutur kata yang baik</div>
+                                        <div style="font-size: 9.5px; margin-top: 2px;"><strong>Skor:</strong> ${escapeHtmlAttr(String(data.hifdzul.skor))}${data.hifdzul.max !== '-' ? ' / ' + data.hifdzul.max : ''} &nbsp;|&nbsp; <strong>Rata-rata:</strong> ${escapeHtmlAttr(data.hifdzul.rata)} &nbsp;|&nbsp; <strong>Predikat:</strong> ${escapeHtmlAttr(data.hifdzul.predikat)}</div>
+                                    </td>
+                                    ${['KT', 'MT', 'T', 'K'].map(kode => {
+                                        const clsMap = { KT: 'cell-kt', MT: 'cell-mt', T: 'cell-t', K: 'cell-k' };
+                                        const active = (data.hifdzul.kode === kode);
+                                        const clickAttr = interactive ? `onclick="toggleSemesterCell('${encodeURIComponent(data.nama)}', 'hifdzul_0', '${kode}')"` : '';
+                                        return `<td class="raport-check-cell ${active ? clsMap[kode] : ''}" ${clickAttr}>${active ? '&#10003;' : ''}</td>`;
+                                    }).join('')}
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="raport-legend-box" style="margin-bottom: 8px;">
                             <div>Keterangan:</div>
                             <table style="width: 100%; border-collapse: collapse; font-size: 10px;">
                                 <tr><td style="width: 34px;">KT</td><td>: Kurang Terlihat</td></tr>
@@ -4920,7 +4987,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td style="height: 48px;"></td>
+                                <td style="height: 38px;"></td>
                                 <td></td>
                                 <td></td>
                             </tr>
