@@ -1528,11 +1528,15 @@
 
                             return function () {
                                 const args = Array.prototype.slice.call(arguments);
+                                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                                const timerId = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
+
                                 fetch(apiUrl, {
                                     method: 'POST',
                                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                                     body: JSON.stringify({ action: prop, args: args }),
-                                    redirect: 'follow'
+                                    redirect: 'follow',
+                                    signal: controller ? controller.signal : undefined
                                 })
                                     .then(function (resp) {
                                         if (!resp.ok) {
@@ -1556,11 +1560,17 @@
                                         }
                                     })
                                     .catch(function (err) {
+                                        if (err && err.name === 'AbortError') {
+                                            err = new Error('Koneksi ke Google Apps Script timeout (> 20 detik).');
+                                        }
                                         if (typeof failureHandler === 'function') {
                                             failureHandler(err, userObject);
                                         } else {
                                             console.error('GAS API Error (' + prop + '):', err);
                                         }
+                                    })
+                                    .finally(function () {
+                                        if (timerId) clearTimeout(timerId);
                                     });
                             };
                         }
@@ -1608,7 +1618,14 @@
 
                 // Load Login Options first
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
-                    google.script.run.withSuccessHandler(populateLoginOptions).getLoginOptions();
+                    google.script.run
+                        .withFailureHandler(function (err) {
+                            console.error(err);
+                            $('#global-loader').fadeOut();
+                            Swal.fire('Gagal Memuat Data', err && err.message ? err.message : 'Tidak dapat terhubung ke server Apps Script.', 'error');
+                        })
+                        .withSuccessHandler(populateLoginOptions)
+                        .getLoginOptions();
                 } else {
                     // Mock Fetching Login Options
                     setTimeout(() => {
@@ -1881,7 +1898,14 @@
 
             function loadSantriForm() {
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
-                    google.script.run.withSuccessHandler(initSantriWizard).getSoalAktif();
+                    google.script.run
+                        .withFailureHandler(function (err) {
+                            console.error(err);
+                            $('#global-loader').fadeOut();
+                            Swal.fire('Gagal Memuat Soal', err && err.message ? err.message : 'Tidak dapat mengambil soal dari Apps Script.', 'error');
+                        })
+                        .withSuccessHandler(initSantriWizard)
+                        .getSoalAktif();
                 } else {
                     setTimeout(() => {
                         initSantriWizard({
