@@ -3636,9 +3636,25 @@
                 colsJawaban.push({ data: 'skor', render: data => `<span class="fw-bold">${data || 0}</span>` });
                 colsJawaban.push({ data: 'predikat', render: data => getBadge(data) });
 
+                const jawabanRows = (Array.isArray(tablesData.jawaban) && tablesData.jawaban.length > 0)
+                    ? tablesData.jawaban
+                    : (Array.isArray(tablesData.diri)
+                        ? tablesData.diri
+                            .filter(r => r && r.skor !== undefined && r.skor !== null && String(r.skor).trim() !== '' && String(r.skor).trim() !== '-' && String(r.predikat || '').toLowerCase() !== 'belum')
+                            .map(r => ({
+                                timestamp: r.timestamp || '-',
+                                nis: r.nis || '-',
+                                nama: r.nama || '-',
+                                kelas: r.kelas || '-',
+                                detail: r.detail || {},
+                                skor: r.skor,
+                                predikat: r.predikat
+                            }))
+                        : []);
+
                 dtJawaban = $('#table-jawaban-santri').DataTable({
                     ...commonOptions,
-                    data: tablesData.jawaban || [],
+                    data: jawabanRows,
                     columns: colsJawaban
                 });
 
