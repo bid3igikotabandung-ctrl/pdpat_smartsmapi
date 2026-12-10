@@ -640,6 +640,69 @@
             #semester-raport-preview-container .raport-print-sheet {
                 min-width: 680px;
             }
+
+            #content {
+                padding-bottom: 76px;
+            }
+
+            #mobile-bottom-nav {
+                display: flex !important;
+            }
+        }
+
+        /* Mobile Bottom Navigation Bar (Auto-hide on scroll down) */
+        #mobile-bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid #e2e8f0;
+            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+            z-index: 1030;
+            justify-content: space-around;
+            align-items: center;
+            padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px)) 6px;
+            transition: transform 0.28s ease, opacity 0.28s ease;
+        }
+
+        #mobile-bottom-nav.nav-hidden {
+            transform: translateY(115%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .bottom-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #64748b;
+            text-decoration: none;
+            padding: 6px 2px;
+            border: none;
+            background: transparent;
+            transition: color 0.2s ease, transform 0.15s ease;
+        }
+
+        .bottom-nav-item i {
+            font-size: 1.08rem;
+        }
+
+        .bottom-nav-item.active {
+            color: var(--primary);
+        }
+
+        .bottom-nav-item:active {
+            transform: scale(0.95);
         }
 
         /* Raport Karakter Semester (A4 Print & Preview) */
@@ -2135,6 +2198,30 @@
             </div>
         </div>
 
+        <!-- Mobile Bottom Navigation Bar (Auto-hide on scroll down) -->
+        <nav id="mobile-bottom-nav" aria-label="Menu Cepat Mobile">
+            <button type="button" class="bottom-nav-item active" data-section="dashboard" onclick="navigateFromBottomBar('dashboard', 'Dashboard')">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </button>
+            <button type="button" class="bottom-nav-item" data-section="nilai-akhir" onclick="navigateFromBottomBar('nilai-akhir', 'Nilai Akhir')">
+                <i class="fa-solid fa-award"></i>
+                <span>Nilai Akhir</span>
+            </button>
+            <button type="button" class="bottom-nav-item" data-section="raport-semester" onclick="navigateFromBottomBar('raport-semester', 'Raport Kumulatif Semester'); ensureSemesterRaportLoaded();">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Raport</span>
+            </button>
+            <button type="button" class="bottom-nav-item" data-section="pengaturan-admin" onclick="navigateFromBottomBar('pengaturan-admin', 'Pengaturan Admin')">
+                <i class="fa-solid fa-gear"></i>
+                <span>Pengaturan</span>
+            </button>
+            <button type="button" class="bottom-nav-item" data-section="_menu" onclick="toggleMobileSidebarDrawer()">
+                <i class="fa-solid fa-bars"></i>
+                <span>Menu</span>
+            </button>
+        </nav>
+
         <!-- Scripts -->
         <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -2240,22 +2327,56 @@
                 $('#sidebar-backdrop').removeClass('show');
             }
 
+            function toggleMobileSidebarDrawer() {
+                $('#sidebar').toggleClass('mobile-open');
+                $('#sidebar-backdrop').toggleClass('show');
+            }
+
+            function navigateFromBottomBar(sectionId, fallbackTitle) {
+                const targetLink = $(`#sidebar a[onclick*="'${sectionId}'"]`).first();
+                if (targetLink.length) {
+                    navigate(sectionId, targetLink[0]);
+                } else {
+                    $('.page-section').removeClass('active');
+                    $('#' + sectionId).addClass('active');
+                    $('#page-title').text(fallbackTitle || sectionId);
+                    updateBottomNavActive(sectionId);
+                }
+            }
+
+            function updateBottomNavActive(sectionId) {
+                const items = $('#mobile-bottom-nav .bottom-nav-item');
+                items.removeClass('active');
+                const matched = items.filter(`[data-section="${sectionId}"]`);
+                if (matched.length) {
+                    matched.addClass('active');
+                } else {
+                    items.filter('[data-section="_menu"]').addClass('active');
+                }
+            }
+
             // Navigation Logic
             function navigate(sectionId, element) {
                 // Update active state in sidebar
                 $('#sidebar li').removeClass('active');
-                $(element).parent().addClass('active');
+                if (element) {
+                    $(element).parent().addClass('active');
+                }
 
                 // Update page title
-                const title = $(element).text().trim();
+                const title = element ? $(element).text().trim() : sectionId;
                 $('#page-title').text(title);
 
                 // Hide all sections, show target
                 $('.page-section').removeClass('active');
                 $('#' + sectionId).addClass('active');
 
+                updateBottomNavActive(sectionId);
+                $('#mobile-bottom-nav').removeClass('nav-hidden');
+
                 if (window.innerWidth < 992) {
                     closeMobileSidebar();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
 
                 setTimeout(function () {
@@ -2264,6 +2385,26 @@
                     }
                 }, 150);
             }
+
+            // Auto-hide bottom nav on scroll down (Smartphone mode)
+            (function () {
+                let lastScrollY = window.scrollY || 0;
+                window.addEventListener('scroll', function () {
+                    if (window.innerWidth >= 768) return;
+                    const navEl = document.getElementById('mobile-bottom-nav');
+                    if (!navEl) return;
+
+                    const currentY = window.scrollY || window.pageYOffset || 0;
+                    if (currentY <= 40) {
+                        navEl.classList.remove('nav-hidden');
+                    } else if (currentY > lastScrollY + 8 && currentY > 60) {
+                        navEl.classList.add('nav-hidden');
+                    } else if (currentY < lastScrollY - 4) {
+                        navEl.classList.remove('nav-hidden');
+                    }
+                    lastScrollY = currentY;
+                }, { passive: true });
+            })();
 
             // Initialize App
             $(document).ready(function () {
