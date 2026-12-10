@@ -676,9 +676,18 @@
 
             #raport-print-root {
                 display: block !important;
-                width: 100%;
-                margin: 0;
-                padding: 0;
+                position: static !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            html, body {
+                background: #ffffff !important;
+                height: auto !important;
+                overflow: visible !important;
+                margin: 0 !important;
+                padding: 0 !important;
             }
 
             .raport-print-sheet {
@@ -1986,9 +1995,6 @@
 
             </div>
         </div>
-
-        <!-- Container Khusus Print A4 -->
-        <div id="raport-print-root"></div>
 
         <!-- Scripts -->
         <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
@@ -4654,10 +4660,22 @@
                 }
             }
 
+            function printRaportHtml(html) {
+                let printRoot = document.getElementById('raport-print-root');
+                if (!printRoot) {
+                    printRoot = document.createElement('div');
+                    printRoot.id = 'raport-print-root';
+                }
+                if (printRoot.parentElement !== document.body) {
+                    document.body.appendChild(printRoot);
+                }
+                printRoot.innerHTML = html;
+                setTimeout(() => { window.print(); }, 200);
+            }
+
             function printCurrentPreviewRaport() {
                 if (!window.currentPreviewStudent) return;
-                $('#raport-print-root').html(buildSemesterRaportSheetHtml(window.currentPreviewStudent, false));
-                setTimeout(() => { window.print(); }, 150);
+                printRaportHtml(buildSemesterRaportSheetHtml(window.currentPreviewStudent, false));
             }
 
             function printSemesterBatch() {
@@ -4671,8 +4689,7 @@
                     return;
                 }
                 const htmlBatch = rows.map(r => buildSemesterRaportSheetHtml(r.nama, false)).join('');
-                $('#raport-print-root').html(htmlBatch);
-                setTimeout(() => { window.print(); }, 200);
+                printRaportHtml(htmlBatch);
             }
 
             function saveActivePeriod() {
@@ -5639,6 +5656,7 @@
                 doc.save(`Rekap_Hifdzul_${kelasFilter || 'Semua_Kelas'}_${new Date().getTime()}.pdf`);
             }
         </script>
+        <div id="raport-print-root"></div>
 </body>
 
 </html>
