@@ -2446,6 +2446,27 @@
                 }, { passive: true });
             })();
 
+            // Developer Protection: Anti Klik Kanan & Shortcut View Source / DevTools
+            (function () {
+                document.addEventListener('contextmenu', function (e) {
+                    e.preventDefault();
+                });
+
+                document.addEventListener('keydown', function (e) {
+                    const key = (e.key || '').toUpperCase();
+                    const isMod = e.ctrlKey || e.metaKey;
+                    if (
+                        e.key === 'F12' || e.keyCode === 123 ||
+                        (isMod && (key === 'U' || key === 'S')) ||
+                        (isMod && e.shiftKey && (key === 'I' || key === 'J' || key === 'C')) ||
+                        (e.metaKey && e.altKey && (key === 'U' || key === 'I' || key === 'J' || key === 'C'))
+                    ) {
+                        e.preventDefault();
+                        return false;
+                    }
+                });
+            })();
+
             // Initialize App
             $(document).ready(function () {
                 // Toggle Sidebar (Desktop & Mobile Drawer)
