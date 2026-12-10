@@ -1809,21 +1809,59 @@
                 <!-- RAPORT PER BULAN SECTION -->
                 <div id="raport-kumulatif" class="page-section">
                     <div class="card-table">
-                        <div class="d-flex justify-content-between align-items-center mb-4">
-                            <h5 class="fw-bold text-primary mb-0"><i class="fa-solid fa-file-invoice me-2"></i>Raport per Bulan</h5>
-                            <div class="d-flex gap-2">
-                                <select id="filter-kelas-raport" class="form-select form-select-sm"
-                                    style="width: auto;">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                            <div>
+                                <h5 class="fw-bold text-primary mb-1"><i class="fa-solid fa-file-invoice me-2"></i>Raport per Bulan</h5>
+                                <p class="text-muted small mb-0">Rekap nilai akhir bulanan sekaligus preview &amp; cetak Raport Karakter per bulan.</p>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2 align-items-center">
+                                <select id="bulan-raport-select" class="form-select form-select-sm fw-semibold text-primary" style="width: auto;" onchange="syncBulanLabelAndCache()">
+                                    <option value="Juli - Disiplin">Juli - Disiplin</option>
+                                    <option value="Agustus - Berani">Agustus - Berani</option>
+                                    <option value="September - Tangguh">September - Tangguh</option>
+                                    <option value="Oktober - Ikhlas">Oktober - Ikhlas</option>
+                                    <option value="November - Jujur">November - Jujur</option>
+                                    <option value="Januari - Disiplin">Januari - Disiplin</option>
+                                    <option value="Februari - Berani">Februari - Berani</option>
+                                    <option value="Maret - Tangguh">Maret - Tangguh</option>
+                                    <option value="April - Ikhlas">April - Ikhlas</option>
+                                    <option value="Mei - Jujur">Mei - Jujur</option>
+                                </select>
+                                <select id="filter-kelas-raport" class="form-select form-select-sm" style="width: auto;">
                                     <option value="">Semua Kelas</option>
                                 </select>
-                                <button class="btn btn-primary btn-sm fw-bold shadow-sm"
-                                    onclick="loadRaportKumulatif()">
-                                    <i class="fa-solid fa-calculator me-2"></i>Kalkulasi Ulang
+                                <button class="btn btn-primary btn-sm fw-bold shadow-sm" onclick="loadRaportKumulatif(true)">
+                                    <i class="fa-solid fa-calculator me-1"></i> Kalkulasi Ulang
                                 </button>
-                                <button class="btn btn-success btn-sm fw-bold shadow-sm"
-                                    onclick="exportRaportKumulatif()">
-                                    <i class="fa-solid fa-file-excel me-2"></i>Export Excel
+                                <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportRaportKumulatif()">
+                                    <i class="fa-solid fa-file-excel me-1"></i> Export Excel
                                 </button>
+                                <button class="btn btn-dark btn-sm fw-bold shadow-sm" onclick="printBulanBatch()">
+                                    <i class="fa-solid fa-print me-1"></i> Cetak PDF 1 Kelas
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="row g-2 p-3 bg-light rounded border mb-3">
+                            <div class="col-md-2">
+                                <label class="form-label small fw-semibold mb-1">Bulan / Periode</label>
+                                <input type="text" id="bul-meta-bulan" class="form-control form-control-sm" value="Juli - Disiplin">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label small fw-semibold mb-1">Tahun Pelajaran</label>
+                                <input type="text" id="bul-meta-tapel" class="form-control form-control-sm" value="2025/2026">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small fw-semibold mb-1">Tempat &amp; Tanggal Cetak</label>
+                                <input type="text" id="bul-meta-tanggal" class="form-control form-control-sm" value="Bandung, 4 Mei 2026">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small fw-semibold mb-1">Kepala Sekolah</label>
+                                <input type="text" id="bul-meta-kepsek" class="form-control form-control-sm" value="Dewi Puspita, S.Si">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label small fw-semibold mb-1">NIK DT. Kepsek</label>
+                                <input type="text" id="bul-meta-nik-kepsek" class="form-control form-control-sm" value="220712.2.053">
                             </div>
                         </div>
                         <div class="table-responsive">
@@ -1837,6 +1875,7 @@
                                         <th rowspan="2" class="align-middle">Rata-rata Semester</th>
                                         <th rowspan="2" class="align-middle">Predikat Akhir</th>
                                         <th rowspan="2" class="d-none">Kelas</th>
+                                        <th rowspan="2" class="align-middle">Aksi</th>
                                     </tr>
                                     <tr>
                                         <th>Juli (Disiplin)</th>
@@ -4333,7 +4372,54 @@
                 }, 150);
             }
 
-            function loadRaportKumulatif() {
+            function syncBulanLabelAndCache() {
+                const selectedMonth = $('#bulan-raport-select').val() || 'Juli - Disiplin';
+                $('#bul-meta-bulan').val(selectedMonth);
+                window.bulanRaportData = (window.lastAppDataByPeriod && window.lastAppDataByPeriod[selectedMonth]) ? window.lastAppDataByPeriod[selectedMonth] : null;
+            }
+
+            function ensureBulanRaportData(callback) {
+                const selectedMonth = $('#bulan-raport-select').val() || 'Juli - Disiplin';
+                if (window.lastAppDataByPeriod && window.lastAppDataByPeriod[selectedMonth]) {
+                    window.bulanRaportData = window.lastAppDataByPeriod[selectedMonth];
+                    if (callback) callback(window.bulanRaportData);
+                    return;
+                }
+                if (typeof google !== 'undefined' && google.script && google.script.run) {
+                    $('#global-loader').fadeIn();
+                    google.script.run
+                        .withFailureHandler(function (err) {
+                            console.error(err);
+                            $('#global-loader').fadeOut();
+                            Swal.fire('Error', 'Gagal memuat data Raport Bulan: ' + err.message, 'error');
+                        })
+                        .withSuccessHandler(function (res) {
+                            window.lastAppDataByPeriod = window.lastAppDataByPeriod || {};
+                            window.lastAppDataByPeriod[selectedMonth] = res;
+                            window.bulanRaportData = res;
+                            $('#global-loader').fadeOut();
+                            if (callback) callback(res);
+                        })
+                        .getAppData(selectedMonth);
+                } else {
+                    const mock = getMockData();
+                    window.bulanRaportData = mock;
+                    if (callback) callback(mock);
+                }
+            }
+
+            function loadRaportKumulatif(forceMonthReload) {
+                if (forceMonthReload) {
+                    const selectedMonth = $('#bulan-raport-select').val() || 'Juli - Disiplin';
+                    if (window.lastAppDataByPeriod) {
+                        delete window.lastAppDataByPeriod[selectedMonth];
+                    }
+                    window.bulanRaportData = null;
+                }
+                if (window.activePeriod && !window.activePeriod.toLowerCase().includes('kumulatif')) {
+                    $('#bulan-raport-select').val(window.activePeriod);
+                    $('#bul-meta-bulan').val(window.activePeriod);
+                }
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     $('#global-loader').fadeIn();
                     google.script.run
@@ -4380,7 +4466,14 @@
                         { data: 'total', className: 'text-center fw-bold text-primary' },
                         { data: 'rata', className: 'text-center fw-bold text-success' },
                         { data: 'predikat', className: 'text-center', render: data => getBadge(data) },
-                        { data: 'kelas', visible: false } // Hidden column untuk filter
+                        { data: 'kelas', visible: false }, // Hidden column untuk filter
+                        {
+                            data: null,
+                            orderable: false,
+                            searchable: false,
+                            className: 'text-center',
+                            render: (d, t, row) => `<button class="btn btn-sm btn-outline-primary fw-semibold" onclick="openBulanRaportModal('${encodeURIComponent(row.nama)}')"><i class="fa-solid fa-eye me-1"></i>Lihat / Cetak</button>`
+                        }
                     ]
                 });
 
@@ -4520,9 +4613,12 @@
             const DEFAULT_SMAPI_LOGO = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKjDC1R_H1g_bbG59unqtaA_5PxgjAugx_nAOdixuQSXwrS4jqLVewOV7BoHZoQhfpGVV2kWkNG10paY9TC2MGmCLrNFz0-_0AQT5_QJZUT4WAUWllLEVYzhSW3lgikc3EXcH2ZGoBMIHAVoVeFzf2pSsSFbjr0C8qVeUoLeQm55wtYCqxcfeVk-bHe7L2/w400-h400/Logo%20SMAPI%20Remaker%20Vertikal.png';
             let dtRaportSemester = null;
             window.semesterRaportData = null;
+            window.bulanRaportData = null;
             window.semesterManualOverrides = {};
+            window.bulanManualOverrides = {};
             window.semesterWaliAsuhOverrides = {};
             window.currentPreviewStudent = null;
+            window.currentPreviewMode = 'SEMESTER';
 
             function ensureSemesterRaportLoaded() {
                 if (window.activePeriod && window.activePeriod.toLowerCase().includes('semester 2')) {
@@ -4599,7 +4695,7 @@
                 return { nama: '........................................', nik: '-' };
             }
 
-            function computeStudentSemesterRatings(namaSantri, appData) {
+            function computeStudentSemesterRatings(namaSantri, appData, overridesMap) {
                 const tables = (appData && appData.tables) ? appData.tables : {};
                 const questions = (appData && appData.questions) ? appData.questions : (window.cachedQuestions || {});
                 const namaKey = String(namaSantri || '').trim();
@@ -4688,7 +4784,8 @@
                 }
 
                 const overallFallback = parseFloat(String(akhirRow.total || '').replace(',', '.')) || 0;
-                const manualMap = window.semesterManualOverrides[namaKey] || {};
+                const activeStore = overridesMap || window.semesterManualOverrides;
+                const manualMap = activeStore[namaKey] || {};
                 const ratings = {};
 
                 SEMESTER_RAPORT_SCHEMA.forEach(group => {
@@ -4827,16 +4924,21 @@
                 });
             }
 
-            function buildSemesterRaportSheetHtml(namaSantri, interactive) {
-                const appData = window.semesterRaportData;
-                const data = computeStudentSemesterRatings(namaSantri, appData);
+            function buildSemesterRaportSheetHtml(namaSantri, interactive, mode) {
+                const activeMode = mode || window.currentPreviewMode || 'SEMESTER';
+                const isBulanMode = activeMode === 'BULAN';
+                const appData = isBulanMode ? window.bulanRaportData : window.semesterRaportData;
+                const overridesStore = isBulanMode ? window.bulanManualOverrides : window.semesterManualOverrides;
+                const data = computeStudentSemesterRatings(namaSantri, appData, overridesStore);
                 const wasuhInfo = getWaliAsuhInfoForStudent(namaSantri, appData);
 
-                const semesterText = $('#sem-meta-semester').val() || 'I (Satu)';
-                const tapelText = $('#sem-meta-tapel').val() || '2025/2026';
-                const tanggalText = $('#sem-meta-tanggal').val() || 'Bandung, 4 Mei 2026';
-                const kepsekText = $('#sem-meta-kepsek').val() || 'Dewi Puspita, S.Si';
-                const nikKepsekText = $('#sem-meta-nik-kepsek').val() || '220712.2.053';
+                const semesterText = isBulanMode ? ($('#bul-meta-bulan').val() || $('#bulan-raport-select').val() || 'Juli - Disiplin') : ($('#sem-meta-semester').val() || 'I (Satu)');
+                const tapelText = isBulanMode ? ($('#bul-meta-tapel').val() || '2025/2026') : ($('#sem-meta-tapel').val() || '2025/2026');
+                const tanggalText = isBulanMode ? ($('#bul-meta-tanggal').val() || 'Bandung, 4 Mei 2026') : ($('#sem-meta-tanggal').val() || 'Bandung, 4 Mei 2026');
+                const kepsekText = isBulanMode ? ($('#bul-meta-kepsek').val() || 'Dewi Puspita, S.Si') : ($('#sem-meta-kepsek').val() || 'Dewi Puspita, S.Si');
+                const nikKepsekText = isBulanMode ? ($('#bul-meta-nik-kepsek').val() || '220712.2.053') : ($('#sem-meta-nik-kepsek').val() || '220712.2.053');
+                const periodMetaLabel = isBulanMode ? 'Kelas / Bulan' : 'Kelas / Semester';
+                const docTitleText = isBulanMode ? 'LAPORAN PERKEMBANGAN KARAKTER BULANAN' : 'LAPORAN PERKEMBANGAN KARAKTER';
                 const leftLogoUrl = ($('#set-raport-logo-kiri').val() || '').trim()
                     || (window.appSettings && window.appSettings.RAPORT_LOGO_KIRI)
                     || localStorage.getItem('pdpat_raport_logo_kiri')
@@ -4910,13 +5012,13 @@
                             </tr>
                         </table>
 
-                        <div class="raport-doc-title">LAPORAN PERKEMBANGAN KARAKTER</div>
+                        <div class="raport-doc-title">${docTitleText}</div>
 
                         <table class="raport-meta-table">
                             <tr>
                                 <td style="width: 17%;"><strong>Nama Santri</strong></td>
                                 <td style="width: 39%;">: ${escapeHtmlAttr(data.nama)}</td>
-                                <td style="width: 19%;"><strong>Kelas / Semester</strong></td>
+                                <td style="width: 19%;"><strong>${periodMetaLabel}</strong></td>
                                 <td style="width: 25%;">: ${escapeHtmlAttr(data.kelas)} / ${escapeHtmlAttr(semesterText)}</td>
                             </tr>
                             <tr>
@@ -5010,21 +5112,39 @@
             function openSemesterRaportModal(encodedNama) {
                 const nama = decodeURIComponent(encodedNama);
                 window.currentPreviewStudent = nama;
+                window.currentPreviewMode = 'SEMESTER';
                 const wasuhInfo = getWaliAsuhInfoForStudent(nama, window.semesterRaportData);
                 $('#preview-waliasuh-nama').val(wasuhInfo.nama.startsWith('...') ? '' : wasuhInfo.nama);
                 $('#preview-waliasuh-nik').val(wasuhInfo.nik || '-');
-                $('#semester-raport-preview-container').html(buildSemesterRaportSheetHtml(nama, true));
+                $('#semester-raport-preview-container').html(buildSemesterRaportSheetHtml(nama, true, 'SEMESTER'));
                 const modalEl = document.getElementById('modalPreviewRaportSemester');
                 const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
                 modal.show();
             }
 
+            function openBulanRaportModal(encodedNama) {
+                const nama = decodeURIComponent(encodedNama);
+                ensureBulanRaportData(function (appData) {
+                    window.currentPreviewStudent = nama;
+                    window.currentPreviewMode = 'BULAN';
+                    const wasuhInfo = getWaliAsuhInfoForStudent(nama, appData);
+                    $('#preview-waliasuh-nama').val(wasuhInfo.nama.startsWith('...') ? '' : wasuhInfo.nama);
+                    $('#preview-waliasuh-nik').val(wasuhInfo.nik || '-');
+                    $('#semester-raport-preview-container').html(buildSemesterRaportSheetHtml(nama, true, 'BULAN'));
+                    const modalEl = document.getElementById('modalPreviewRaportSemester');
+                    const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                    modal.show();
+                });
+            }
+
             function toggleSemesterCell(encodedNama, cellId, kode) {
                 const nama = decodeURIComponent(encodedNama);
-                window.semesterManualOverrides[nama] = window.semesterManualOverrides[nama] || {};
-                window.semesterManualOverrides[nama][cellId] = kode;
-                $('#semester-raport-preview-container').html(buildSemesterRaportSheetHtml(nama, true));
-                if (window.semesterRaportData) {
+                const mode = window.currentPreviewMode || 'SEMESTER';
+                const store = (mode === 'BULAN') ? window.bulanManualOverrides : window.semesterManualOverrides;
+                store[nama] = store[nama] || {};
+                store[nama][cellId] = kode;
+                $('#semester-raport-preview-container').html(buildSemesterRaportSheetHtml(nama, true, mode));
+                if (mode === 'SEMESTER' && window.semesterRaportData) {
                     renderSemesterRaportTable(window.semesterRaportData);
                 }
             }
@@ -5032,22 +5152,26 @@
             function updatePreviewSignature() {
                 if (!window.currentPreviewStudent) return;
                 const nama = window.currentPreviewStudent;
+                const mode = window.currentPreviewMode || 'SEMESTER';
                 window.semesterWaliAsuhOverrides[nama] = {
                     nama: $('#preview-waliasuh-nama').val().trim() || '........................................',
                     nik: $('#preview-waliasuh-nik').val().trim() || '-'
                 };
-                $('#semester-raport-preview-container').html(buildSemesterRaportSheetHtml(nama, true));
+                $('#semester-raport-preview-container').html(buildSemesterRaportSheetHtml(nama, true, mode));
             }
 
             function resetCurrentSemesterOverrides() {
                 if (!window.currentPreviewStudent) return;
-                delete window.semesterManualOverrides[window.currentPreviewStudent];
+                const mode = window.currentPreviewMode || 'SEMESTER';
+                const store = (mode === 'BULAN') ? window.bulanManualOverrides : window.semesterManualOverrides;
+                const appData = (mode === 'BULAN') ? window.bulanRaportData : window.semesterRaportData;
+                delete store[window.currentPreviewStudent];
                 delete window.semesterWaliAsuhOverrides[window.currentPreviewStudent];
-                const wasuhInfo = getWaliAsuhInfoForStudent(window.currentPreviewStudent, window.semesterRaportData);
+                const wasuhInfo = getWaliAsuhInfoForStudent(window.currentPreviewStudent, appData);
                 $('#preview-waliasuh-nama').val(wasuhInfo.nama.startsWith('...') ? '' : wasuhInfo.nama);
                 $('#preview-waliasuh-nik').val(wasuhInfo.nik || '-');
-                $('#semester-raport-preview-container').html(buildSemesterRaportSheetHtml(window.currentPreviewStudent, true));
-                if (window.semesterRaportData) {
+                $('#semester-raport-preview-container').html(buildSemesterRaportSheetHtml(window.currentPreviewStudent, true, mode));
+                if (mode === 'SEMESTER' && window.semesterRaportData) {
                     renderSemesterRaportTable(window.semesterRaportData);
                 }
             }
@@ -5067,7 +5191,8 @@
 
             function printCurrentPreviewRaport() {
                 if (!window.currentPreviewStudent) return;
-                printRaportHtml(buildSemesterRaportSheetHtml(window.currentPreviewStudent, false));
+                const mode = window.currentPreviewMode || 'SEMESTER';
+                printRaportHtml(buildSemesterRaportSheetHtml(window.currentPreviewStudent, false, mode));
             }
 
             function printSemesterBatch() {
@@ -5080,8 +5205,24 @@
                     Swal.fire('Info', 'Tidak ada santri yang tampil pada filter kelas saat ini.', 'info');
                     return;
                 }
-                const htmlBatch = rows.map(r => buildSemesterRaportSheetHtml(r.nama, false)).join('');
+                const htmlBatch = rows.map(r => buildSemesterRaportSheetHtml(r.nama, false, 'SEMESTER')).join('');
                 printRaportHtml(htmlBatch);
+            }
+
+            function printBulanBatch() {
+                if (!dtRaport) {
+                    Swal.fire('Info', 'Silakan muat data Raport per Bulan terlebih dahulu.', 'info');
+                    return;
+                }
+                const rows = dtRaport.rows({ search: 'applied' }).data().toArray();
+                if (!rows || rows.length === 0) {
+                    Swal.fire('Info', 'Tidak ada santri yang tampil pada filter kelas saat ini.', 'info');
+                    return;
+                }
+                ensureBulanRaportData(function () {
+                    const htmlBatch = rows.map(r => buildSemesterRaportSheetHtml(r.nama, false, 'BULAN')).join('');
+                    printRaportHtml(htmlBatch);
+                });
             }
 
             function saveActivePeriod() {
