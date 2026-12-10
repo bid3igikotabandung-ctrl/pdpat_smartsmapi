@@ -1500,6 +1500,79 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+        <!-- Konfigurasi & Penghubung GitHub Pages <-> Google Apps Script -->
+        <script src="config.js"></script>
+        <script>
+            (function () {
+                const hasNativeGas = typeof google !== 'undefined' && google.script && google.script.run;
+                const apiUrl = (typeof window !== 'undefined' && window.PDPAT_GAS_API_URL) ? String(window.PDPAT_GAS_API_URL).trim() : '';
+                if (hasNativeGas || !apiUrl) return;
+
+                function createRunner(successHandler, failureHandler, userObject) {
+                    const runner = {
+                        withSuccessHandler: function (fn) {
+                            return createRunner(fn, failureHandler, userObject);
+                        },
+                        withFailureHandler: function (fn) {
+                            return createRunner(successHandler, fn, userObject);
+                        },
+                        withUserObject: function (obj) {
+                            return createRunner(successHandler, failureHandler, obj);
+                        }
+                    };
+
+                    return new Proxy(runner, {
+                        get: function (target, prop) {
+                            if (prop in target) return target[prop];
+                            if (typeof prop !== 'string') return undefined;
+
+                            return function () {
+                                const args = Array.prototype.slice.call(arguments);
+                                fetch(apiUrl, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                    body: JSON.stringify({ action: prop, args: args }),
+                                    redirect: 'follow'
+                                })
+                                    .then(function (resp) {
+                                        if (!resp.ok) {
+                                            throw new Error('HTTP ' + resp.status + ' ' + resp.statusText);
+                                        }
+                                        return resp.text();
+                                    })
+                                    .then(function (text) {
+                                        let parsed;
+                                        try {
+                                            parsed = JSON.parse(text);
+                                        } catch (e) {
+                                            throw new Error('Respons server bukan JSON valid. Pastikan code.gs terbaru sudah di-deploy ulang sebagai Web App (Anyone).');
+                                        }
+                                        if (parsed && parsed.ok === false) {
+                                            throw new Error(parsed.error || 'Terjadi kesalahan pada server Apps Script.');
+                                        }
+                                        const data = (parsed && Object.prototype.hasOwnProperty.call(parsed, 'data')) ? parsed.data : parsed;
+                                        if (typeof successHandler === 'function') {
+                                            successHandler(data, userObject);
+                                        }
+                                    })
+                                    .catch(function (err) {
+                                        if (typeof failureHandler === 'function') {
+                                            failureHandler(err, userObject);
+                                        } else {
+                                            console.error('GAS API Error (' + prop + '):', err);
+                                        }
+                                    });
+                            };
+                        }
+                    });
+                }
+
+                window.google = window.google || {};
+                window.google.script = window.google.script || {};
+                window.google.script.run = createRunner(null, null, undefined);
+            })();
+        </script>
+
         <script>
             // DataTables Instances
             let dtDiri, dtTeman, dtWalas, dtWasuh, dtJawaban, dtAkhir, dtRaport;
