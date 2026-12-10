@@ -1127,7 +1127,10 @@
                     <div class="row mb-4">
                         <div class="col-md-6 mb-4 mb-md-0">
                             <div class="card-table h-100 d-flex flex-column">
-                                <h6 class="fw-bold mb-4">Progress RO Walas per Kelas</h6>
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                                    <h6 class="fw-bold mb-0">Progress RO Walas per Kelas</h6>
+                                    <span id="progress-walas-period-badge" class="badge bg-primary bg-opacity-10 text-primary border fw-semibold px-2 py-1"></span>
+                                </div>
                                 <div style="position: relative; height: 350px; width: 100%;">
                                     <canvas id="chartProgressWalas"></canvas>
                                 </div>
@@ -1142,7 +1145,10 @@
                         </div>
                         <div class="col-md-6">
                             <div class="card-table h-100 d-flex flex-column">
-                                <h6 class="fw-bold mb-4">Progress RO Wasuh per Kelas</h6>
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                                    <h6 class="fw-bold mb-0">Progress RO Wasuh per Kelas</h6>
+                                    <span id="progress-wasuh-period-badge" class="badge bg-warning bg-opacity-10 text-dark border fw-semibold px-2 py-1"></span>
+                                </div>
                                 <div style="position: relative; height: 350px; width: 100%;">
                                     <canvas id="chartProgressWasuh"></canvas>
                                 </div>
@@ -2926,6 +2932,7 @@
                 const selectedPeriod = $('#filter-bulan-dashboard').val() || window.activePeriod || 'Agustus - Berani';
                 const modeText = selectedPeriod.toLowerCase().includes('kumulatif') ? 'Kumulatif' : (window.assessmentMode === 'KUMULATIF' && selectedPeriod === window.activePeriod ? 'Kumulatif' : 'Bulanan');
                 $('#progress-period-badge').text(`Periode: ${selectedPeriod} • Mode: ${modeText}`);
+                $('#progress-walas-period-badge, #progress-wasuh-period-badge').text(`${selectedPeriod} (${modeText})`);
 
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     $('#global-loader').fadeIn();
@@ -2997,59 +3004,96 @@
             let windowUnfilledWalasList = {};
             let windowUnfilledWasuhList = {};
 
+            function computeProgressByClass(rows, existingLabels, isFilledFn) {
+                const kelasStats = {};
+                let totalSantri = 0;
+                let totalFilled = 0;
+
+                rows.forEach(r => {
+                    const kelas = r.kelas || '-';
+                    if (!kelasStats[kelas]) {
+                        kelasStats[kelas] = { total: 0, filled: 0, belum: [] };
+                    }
+                    kelasStats[kelas].total++;
+                    totalSantri++;
+
+                    if (isFilledFn(r)) {
+                        kelasStats[kelas].filled++;
+                        totalFilled++;
+                    } else {
+                        kelasStats[kelas].belum.push(r.nama);
+                    }
+                });
+
+                const labels = (existingLabels && existingLabels.length > 0 && existingLabels[0] !== 'Belum Ada Data')
+                    ? existingLabels
+                    : Object.keys(kelasStats).sort();
+
+                const values = [];
+                const counts = [];
+                const unfilled = {};
+
+                labels.forEach(k => {
+                    const st = kelasStats[k] || { total: 0, filled: 0, belum: [] };
+                    values.push(st.total > 0 ? Math.round((st.filled / st.total) * 100) : 0);
+                    counts.push({ filled: st.filled, total: st.total });
+                    unfilled[k] = st.belum;
+                });
+
+                return {
+                    labels: labels,
+                    values: values,
+                    counts: counts,
+                    unfilled: unfilled,
+                    globalProgress: totalSantri > 0 ? Math.round((totalFilled / totalSantri) * 100) : 0
+                };
+            }
+
             function initData(data) {
                 // Save Questions Globally for Tables and Exports
                 window.cachedQuestions = data.questions || {};
 
-                // Hitung ulang progress pengisian PDPAT (Penilaian Diri) per kelas secara akurat dari tables.diri
-                const diriRows = (data.tables && Array.isArray(data.tables.diri)) ? data.tables.diri : [];
+                // Hitung ulang progress pengisian per kelas secara akurat dari tables (diri, walas, wasuh)
+                const tables = data.tables || {};
+                const diriRows = Array.isArray(tables.diri) ? tables.diri : [];
+                const walasRows = Array.isArray(tables.walas) ? tables.walas : [];
+                const wasuhRows = Array.isArray(tables.wasuh) ? tables.wasuh : [];
+
                 let computedProgress = data.stats.progress;
                 let computedUnfilled = data.unfilledList || {};
+                let computedUnfilledWalas = data.unfilledWalasList || {};
+                let computedUnfilledWasuh = data.unfilledWasuhList || {};
                 let computedCharts = Object.assign({}, data.charts || {});
 
+                const hasFilledScore = (val) => val !== undefined && val !== null && String(val).trim() !== '' && String(val).trim() !== '-';
+
                 if (diriRows.some(r => r && r.kelas)) {
-                    const kelasStats = {};
-                    let totalSantriDiri = 0;
-                    let totalFilledDiri = 0;
+                    const resDiri = computeProgressByClass(diriRows, computedCharts.progressLabels, r =>
+                        hasFilledScore(r.skor) && String(r.predikat || '').toLowerCase() !== 'belum'
+                    );
+                    computedCharts.progressLabels = resDiri.labels;
+                    computedCharts.progressValues = resDiri.values;
+                    computedCharts.progressCounts = resDiri.counts;
+                    computedUnfilled = resDiri.unfilled;
+                    computedProgress = resDiri.globalProgress;
+                }
 
-                    diriRows.forEach(r => {
-                        const kelas = r.kelas || '-';
-                        if (!kelasStats[kelas]) {
-                            kelasStats[kelas] = { total: 0, filled: 0, belum: [] };
-                        }
-                        kelasStats[kelas].total++;
-                        totalSantriDiri++;
+                if (walasRows.some(r => r && r.kelas)) {
+                    const resWalas = computeProgressByClass(walasRows, computedCharts.progressLabels, r =>
+                        hasFilledScore(r.rata) || (r.predikat && String(r.predikat).toLowerCase() !== 'belum')
+                    );
+                    computedCharts.progressWalasValues = resWalas.values;
+                    computedCharts.progressWalasCounts = resWalas.counts;
+                    computedUnfilledWalas = resWalas.unfilled;
+                }
 
-                        const sudahIsi = r.skor !== undefined && r.skor !== null && String(r.skor).trim() !== '' && String(r.skor).trim() !== '-' && String(r.predikat || '').toLowerCase() !== 'belum';
-                        if (sudahIsi) {
-                            kelasStats[kelas].filled++;
-                            totalFilledDiri++;
-                        } else {
-                            kelasStats[kelas].belum.push(r.nama);
-                        }
-                    });
-
-                    const labels = (computedCharts.progressLabels && computedCharts.progressLabels.length > 0 && computedCharts.progressLabels[0] !== 'Belum Ada Data')
-                        ? computedCharts.progressLabels
-                        : Object.keys(kelasStats).sort();
-
-                    const newValues = [];
-                    const newCounts = [];
-                    const newUnfilled = {};
-
-                    labels.forEach(k => {
-                        const st = kelasStats[k] || { total: 0, filled: 0, belum: [] };
-                        const pct = st.total > 0 ? Math.round((st.filled / st.total) * 100) : 0;
-                        newValues.push(pct);
-                        newCounts.push({ filled: st.filled, total: st.total });
-                        newUnfilled[k] = st.belum;
-                    });
-
-                    computedCharts.progressLabels = labels;
-                    computedCharts.progressValues = newValues;
-                    computedCharts.progressCounts = newCounts;
-                    computedUnfilled = newUnfilled;
-                    computedProgress = totalSantriDiri > 0 ? Math.round((totalFilledDiri / totalSantriDiri) * 100) : 0;
+                if (wasuhRows.some(r => r && r.kelas)) {
+                    const resWasuh = computeProgressByClass(wasuhRows, computedCharts.progressLabels, r =>
+                        hasFilledScore(r.rata) || (r.predikat && String(r.predikat).toLowerCase() !== 'belum')
+                    );
+                    computedCharts.progressWasuhValues = resWasuh.values;
+                    computedCharts.progressWasuhCounts = resWasuh.counts;
+                    computedUnfilledWasuh = resWasuh.unfilled;
                 }
 
                 // 1. Populate Dashboard Stats
@@ -3059,8 +3103,8 @@
 
                 // 2. Save Unfilled List Globally
                 windowUnfilledList = computedUnfilled;
-                windowUnfilledWalasList = data.unfilledWalasList || {};
-                windowUnfilledWasuhList = data.unfilledWasuhList || {};
+                windowUnfilledWalasList = computedUnfilledWalas;
+                windowUnfilledWasuhList = computedUnfilledWasuh;
 
                 // 3. Initialize Charts
                 initCharts(computedCharts);
@@ -3099,6 +3143,49 @@
                                 <i class="fa-brands fa-whatsapp me-1"></i> ${kelas}
                             </button>
                         `);
+                    }
+                });
+            }
+
+            function renderProgressBarChart(canvasId, existingInstance, labels, values, counts, labelText, colorHex) {
+                if (existingInstance) existingInstance.destroy();
+                const ctx = document.getElementById(canvasId).getContext('2d');
+                const safeCounts = counts || [];
+                return new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels || [],
+                        datasets: [{
+                            label: labelText,
+                            data: values || [],
+                            backgroundColor: colorHex,
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            tooltip: {
+                                callbacks: {
+                                    label: function (context) {
+                                        const val = context.parsed.y;
+                                        const c = safeCounts[context.dataIndex];
+                                        const baseLabel = labelText.replace(/\s*\(%\)$/, '');
+                                        if (c && c.total > 0) {
+                                            return `${baseLabel}: ${val}% (${c.filled}/${c.total} santri)`;
+                                        }
+                                        return `${baseLabel}: ${val}%`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100
+                            }
+                        }
                     }
                 });
             }
@@ -3142,85 +3229,35 @@
                     }
                 });
 
-                if (chartProgressInstance) chartProgressInstance.destroy();
-                const ctxProg = document.getElementById('chartProgressKelas').getContext('2d');
-                const progCounts = chartData.progressCounts || [];
-                chartProgressInstance = new Chart(ctxProg, {
-                    type: 'bar',
-                    data: {
-                        labels: chartData.progressLabels || [],
-                        datasets: [{
-                            label: 'Progress Pengisian (%)',
-                            data: chartData.progressValues || [],
-                            backgroundColor: '#0d9488',
-                            borderRadius: 6
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            tooltip: {
-                                callbacks: {
-                                    label: function (context) {
-                                        const val = context.parsed.y;
-                                        const c = progCounts[context.dataIndex];
-                                        if (c && c.total > 0) {
-                                            return `Progress Pengisian: ${val}% (${c.filled}/${c.total} santri)`;
-                                        }
-                                        return `Progress Pengisian: ${val}%`;
-                                    }
-                                }
-                            }
-                        },
-                        scales: {
-                            y: {
-                                beginAtZero: true,
-                                max: 100
-                            }
-                        }
-                    }
-                });
+                chartProgressInstance = renderProgressBarChart(
+                    'chartProgressKelas',
+                    chartProgressInstance,
+                    chartData.progressLabels,
+                    chartData.progressValues,
+                    chartData.progressCounts,
+                    'Progress Pengisian (%)',
+                    '#0d9488'
+                );
 
-                if (chartProgressWalasInstance) chartProgressWalasInstance.destroy();
-                const ctxProgWalas = document.getElementById('chartProgressWalas').getContext('2d');
-                chartProgressWalasInstance = new Chart(ctxProgWalas, {
-                    type: 'bar',
-                    data: {
-                        labels: chartData.progressLabels || [],
-                        datasets: [{
-                            label: 'Progress RO Walas (%)',
-                            data: chartData.progressWalasValues || [],
-                            backgroundColor: '#2563eb', // blue
-                            borderRadius: 6
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: { y: { beginAtZero: true, max: 100 } }
-                    }
-                });
+                chartProgressWalasInstance = renderProgressBarChart(
+                    'chartProgressWalas',
+                    chartProgressWalasInstance,
+                    chartData.progressLabels,
+                    chartData.progressWalasValues,
+                    chartData.progressWalasCounts,
+                    'Progress RO Walas (%)',
+                    '#2563eb'
+                );
 
-                if (chartProgressWasuhInstance) chartProgressWasuhInstance.destroy();
-                const ctxProgWasuh = document.getElementById('chartProgressWasuh').getContext('2d');
-                chartProgressWasuhInstance = new Chart(ctxProgWasuh, {
-                    type: 'bar',
-                    data: {
-                        labels: chartData.progressLabels || [],
-                        datasets: [{
-                            label: 'Progress RO Wasuh (%)',
-                            data: chartData.progressWasuhValues || [],
-                            backgroundColor: '#d97706', // orange
-                            borderRadius: 6
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: { y: { beginAtZero: true, max: 100 } }
-                    }
-                });
+                chartProgressWasuhInstance = renderProgressBarChart(
+                    'chartProgressWasuh',
+                    chartProgressWasuhInstance,
+                    chartData.progressLabels,
+                    chartData.progressWasuhValues,
+                    chartData.progressWasuhCounts,
+                    'Progress RO Wasuh (%)',
+                    '#d97706'
+                );
             }
 
             function getBadge(kategori) {
