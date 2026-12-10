@@ -1560,9 +1560,14 @@
                             <select id="filter-kelas-diri" class="form-select w-auto">
                                 <option value="">Semua Kelas</option>
                             </select>
-                            <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportDiri()">
-                                <i class="fa-solid fa-file-excel me-2"></i>Export Excel
-                            </button>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-warning btn-sm text-dark fw-bold shadow-sm" onclick="recalculateAndSyncCurrentPeriod()">
+                                    <i class="fa-solid fa-rotate me-1"></i>Hitung Ulang &amp; Sync
+                                </button>
+                                <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportDiri()">
+                                    <i class="fa-solid fa-file-excel me-2"></i>Export Excel
+                                </button>
+                            </div>
                         </div>
                         <div class="table-responsive">
                             <table id="table-penilaian-diri" class="table table-hover align-middle w-100">
@@ -1590,13 +1595,18 @@
                             <select id="filter-kelas-hifdzul" class="form-select w-auto">
                                 <option value="">Semua Kelas</option>
                             </select>
-                            <button class="btn btn-danger btn-sm fw-bold shadow-sm me-2"
-                                onclick="exportToPDF_Hifdzul()">
-                                <i class="fa-solid fa-file-pdf me-2"></i>Export PDF
-                            </button>
-                            <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportHifdzul()">
-                                <i class="fa-solid fa-file-excel me-2"></i>Export Excel
-                            </button>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-warning btn-sm text-dark fw-bold shadow-sm" onclick="recalculateAndSyncCurrentPeriod()">
+                                    <i class="fa-solid fa-rotate me-1"></i>Hitung Ulang &amp; Sync
+                                </button>
+                                <button class="btn btn-danger btn-sm fw-bold shadow-sm"
+                                    onclick="exportToPDF_Hifdzul()">
+                                    <i class="fa-solid fa-file-pdf me-2"></i>Export PDF
+                                </button>
+                                <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportHifdzul()">
+                                    <i class="fa-solid fa-file-excel me-2"></i>Export Excel
+                                </button>
+                            </div>
                         </div>
                         <div class="table-responsive">
                             <table id="table-hifdzul-lisan" class="table table-hover align-middle w-100">
@@ -1624,12 +1634,17 @@
                             <select id="filter-kelas-teman" class="form-select w-auto">
                                 <option value="">Semua Kelas</option>
                             </select>
-                            <button class="btn btn-danger btn-sm fw-bold shadow-sm me-2" onclick="exportToPDF_Teman()">
-                                <i class="fa-solid fa-file-pdf me-2"></i>Export PDF
-                            </button>
-                            <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportTeman()">
-                                <i class="fa-solid fa-file-excel me-2"></i>Export Excel
-                            </button>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-warning btn-sm text-dark fw-bold shadow-sm" onclick="recalculateAndSyncCurrentPeriod()">
+                                    <i class="fa-solid fa-rotate me-1"></i>Hitung Ulang &amp; Sync
+                                </button>
+                                <button class="btn btn-danger btn-sm fw-bold shadow-sm" onclick="exportToPDF_Teman()">
+                                    <i class="fa-solid fa-file-pdf me-2"></i>Export PDF
+                                </button>
+                                <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportTeman()">
+                                    <i class="fa-solid fa-file-excel me-2"></i>Export Excel
+                                </button>
+                            </div>
                         </div>
                         <div class="table-responsive">
                             <table id="table-penilaian-teman" class="table table-hover align-middle w-100">
@@ -1642,6 +1657,7 @@
                                         <th rowspan="2" class="align-middle">Jumlah</th>
                                         <th rowspan="2" class="align-middle">Rata-rata</th>
                                         <th rowspan="2" class="align-middle">Keterangan</th>
+                                        <th rowspan="2" class="align-middle">Aksi</th>
                                     </tr>
                                     <tr>
                                         <th>1</th>
@@ -1665,12 +1681,17 @@
                             <select id="filter-kelas-walas" class="form-select w-auto">
                                 <option value="">Semua Kelas</option>
                             </select>
-                            <button class="btn btn-danger btn-sm fw-bold shadow-sm me-2" onclick="exportToPDF_Walas()">
-                                <i class="fa-solid fa-file-pdf me-2"></i>Export PDF
-                            </button>
-                            <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportWalas()">
-                                <i class="fa-solid fa-file-excel me-2"></i>Export Excel
-                            </button>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-warning btn-sm text-dark fw-bold shadow-sm" onclick="recalculateAndSyncCurrentPeriod()">
+                                    <i class="fa-solid fa-rotate me-1"></i>Hitung Ulang &amp; Sync
+                                </button>
+                                <button class="btn btn-danger btn-sm fw-bold shadow-sm" onclick="exportToPDF_Walas()">
+                                    <i class="fa-solid fa-file-pdf me-2"></i>Export PDF
+                                </button>
+                                <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportWalas()">
+                                    <i class="fa-solid fa-file-excel me-2"></i>Export Excel
+                                </button>
+                            </div>
                         </div>
                         <div class="table-responsive">
                             <table id="table-ro-walas" class="table table-hover align-middle w-100">
@@ -1701,12 +1722,17 @@
                             <select id="filter-kelas-wasuh" class="form-select w-auto">
                                 <option value="">Semua Kelas</option>
                             </select>
-                            <button class="btn btn-danger btn-sm fw-bold shadow-sm me-2" onclick="exportToPDF_Wasuh()">
-                                <i class="fa-solid fa-file-pdf me-2"></i>Export PDF
-                            </button>
-                            <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportWasuh()">
-                                <i class="fa-solid fa-file-excel me-2"></i>Export Excel
-                            </button>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-warning btn-sm text-dark fw-bold shadow-sm" onclick="recalculateAndSyncCurrentPeriod()">
+                                    <i class="fa-solid fa-rotate me-1"></i>Hitung Ulang &amp; Sync
+                                </button>
+                                <button class="btn btn-danger btn-sm fw-bold shadow-sm" onclick="exportToPDF_Wasuh()">
+                                    <i class="fa-solid fa-file-pdf me-2"></i>Export PDF
+                                </button>
+                                <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportWasuh()">
+                                    <i class="fa-solid fa-file-excel me-2"></i>Export Excel
+                                </button>
+                            </div>
                         </div>
                         <div class="table-responsive">
                             <table id="table-ro-wasuh" class="table table-hover align-middle w-100">
@@ -1731,12 +1757,17 @@
                 <!-- JAWABAN SANTRI SECTION -->
                 <div id="jawaban-santri" class="page-section">
                     <div class="card-table">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                             <h5 class="fw-bold text-primary mb-0"><i class="fa-solid fa-clipboard-list me-2"></i>Raw
                                 Data: Jawaban Santri</h5>
-                            <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportJawabanSantri()">
-                                <i class="fa-solid fa-file-excel me-2"></i>Export Excel
-                            </button>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-warning btn-sm text-dark fw-bold shadow-sm" onclick="recalculateAndSyncCurrentPeriod()">
+                                    <i class="fa-solid fa-rotate me-1"></i>Hitung Ulang &amp; Sync
+                                </button>
+                                <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="exportJawabanSantri()">
+                                    <i class="fa-solid fa-file-excel me-2"></i>Export Excel
+                                </button>
+                            </div>
                         </div>
                         <p class="text-muted">Tampilan data mentah kuesioner penilaian diri santri pada periode aktif.
                         </p>
@@ -2191,6 +2222,52 @@
                                     </div>
                                     <button type="submit" class="btn btn-primary w-100 fw-bold">Simpan Soal</button>
                                 </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Editor Nilai Admin -->
+                <div class="modal fade" id="modalAdminScoreEditor" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                        <div class="modal-content">
+                            <div class="modal-header bg-light">
+                                <div>
+                                    <h5 class="modal-title fw-bold mb-0"><i class="fa-solid fa-pen-to-square text-warning me-2"></i>Editor Nilai Santri</h5>
+                                    <small class="text-muted" id="editor-modal-subtitle">Ubah skor butir penilaian lalu simpan untuk hitung ulang otomatis.</small>
+                                </div>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 bg-light rounded border mb-3">
+                                    <div>
+                                        <div class="fw-bold text-primary" id="editor-santri-nama">-</div>
+                                        <div class="small text-muted">Kelas: <strong id="editor-santri-kelas">-</strong> &bull; Periode: <strong id="editor-santri-periode">-</strong></div>
+                                    </div>
+                                    <span class="badge bg-primary" id="editor-type-badge">-</span>
+                                </div>
+
+                                <div id="editor-fields-container"></div>
+
+                                <div id="editor-catatan-wrapper" class="mt-3 d-none">
+                                    <label class="form-label fw-semibold small">Catatan Observasi</label>
+                                    <textarea id="editor-catatan-input" class="form-control bg-light" rows="3" placeholder="Tambahkan/ubah catatan..."></textarea>
+                                </div>
+
+                                <div class="alert alert-info mt-3 mb-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div class="small">
+                                        <strong>Pratinjau Hitung Ulang:</strong>
+                                        Total: <span id="editor-live-total" class="fw-bold text-primary">0</span> &bull;
+                                        Rata-rata: <span id="editor-live-rata" class="fw-bold text-primary">0,00</span>
+                                    </div>
+                                    <span id="editor-live-predikat" class="badge bg-secondary">-</span>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                                <button type="button" class="btn btn-primary fw-bold" onclick="saveAdminScoreEdit()">
+                                    <i class="fa-solid fa-floppy-disk me-1"></i> Simpan &amp; Hitung Ulang
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -2677,6 +2754,10 @@
                         })
                         .withSuccessHandler(function (res) {
                             if (res.success) {
+                                if (role === 'admin') {
+                                    window.adminAuth = { username: userName, password: password };
+                                    try { sessionStorage.setItem('pdpat_admin_auth', JSON.stringify(window.adminAuth)); } catch (e) {}
+                                }
                                 executeLogin(role, userName, userRole);
                             } else {
                                 $('#global-loader').fadeOut();
@@ -2715,6 +2796,8 @@
 
             // Fungsi Logout
             function logout() {
+                window.adminAuth = null;
+                try { sessionStorage.removeItem('pdpat_admin_auth'); } catch (e) {}
                 $('#global-loader').show();
                 setTimeout(() => {
                     // Sembunyikan semua wrapper konten
@@ -4039,7 +4122,7 @@
                     let tooltipText = q.kategori ? `[${q.kategori}] ${q.pertanyaan}` : q.pertanyaan;
                     theadDiri += `<th class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="${escapeHtmlAttr(tooltipText)}">${idx + 1}</th>`;
                 });
-                theadDiri += '<th>Skor Total</th><th>Predikat</th></tr>';
+                theadDiri += '<th>Skor Total</th><th>Predikat</th><th class="text-center">Aksi</th></tr>';
                 $('#table-penilaian-diri').empty().append(`<thead class="table-light">${theadDiri}</thead><tbody></tbody>`);
 
                 const colsDiri = [
@@ -4056,6 +4139,13 @@
                 });
                 colsDiri.push({ data: 'skor', render: data => `<span class="fw-bold">${data}</span>` });
                 colsDiri.push({ data: 'predikat', render: data => getBadge(data) });
+                colsDiri.push({
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: 'text-center',
+                    render: () => `<button class="btn btn-sm btn-outline-warning text-dark fw-semibold py-0 px-2" onclick="openAdminEditorFromRow('diri', this)"><i class="fa-solid fa-pen me-1"></i>Edit</button>`
+                });
 
                 dtDiri = $('#table-penilaian-diri').DataTable({
                     ...commonOptions,
@@ -4083,7 +4173,7 @@
                     let tooltipText = q.kategori ? `[${q.kategori}] ${q.pertanyaan}` : q.pertanyaan;
                     theadHifdzul += `<th class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="${escapeHtmlAttr(tooltipText)}">${idx + 1}</th>`;
                 });
-                theadHifdzul += '<th>Skor Total</th><th>Predikat</th></tr>';
+                theadHifdzul += '<th>Skor Total</th><th>Predikat</th><th class="text-center">Aksi</th></tr>';
                 $('#table-hifdzul-lisan').empty().append(`<thead class="table-light">${theadHifdzul}</thead><tbody></tbody>`);
 
                 const colsHifdzul = [
@@ -4100,6 +4190,13 @@
                 });
                 colsHifdzul.push({ data: 'skor', render: data => `<span class="fw-bold">${data}</span>` });
                 colsHifdzul.push({ data: 'predikat', render: data => getBadge(data) });
+                colsHifdzul.push({
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: 'text-center',
+                    render: () => `<button class="btn btn-sm btn-outline-warning text-dark fw-semibold py-0 px-2" onclick="openAdminEditorFromRow('hifdzul', this)"><i class="fa-solid fa-pen me-1"></i>Edit</button>`
+                });
 
                 dtHifdzul = $('#table-hifdzul-lisan').DataTable({
                     ...commonOptions,
@@ -4131,7 +4228,14 @@
                         { data: 'n4', className: 'text-center', render: (data, type, row) => renderNilai(data, row, 3) },
                         { data: 'jumlah', className: 'text-center' },
                         { data: 'skor', className: 'text-center', render: data => `<span class="fw-bold">${data}</span>` },
-                        { data: 'predikat', className: 'text-center', render: data => getBadge(data) }
+                        { data: 'predikat', className: 'text-center', render: data => getBadge(data) },
+                        {
+                            data: null,
+                            orderable: false,
+                            searchable: false,
+                            className: 'text-center',
+                            render: () => `<button class="btn btn-sm btn-outline-warning text-dark fw-semibold py-0 px-2" onclick="openAdminEditorFromRow('teman', this)"><i class="fa-solid fa-pen me-1"></i>Edit</button>`
+                        }
                     ]
                 });
                 dtTeman.on('order.dt search.dt', function () {
@@ -4185,7 +4289,7 @@
                     let tooltipText = q.kategori ? `[${q.kategori}] ${q.pertanyaan}` : q.pertanyaan;
                     theadWalas += `<th class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="${escapeHtmlAttr(tooltipText)}">${idx + 1}</th>`;
                 });
-                theadWalas += '<th class="text-center">Jumlah Skor</th><th class="text-center">Rata-rata</th><th class="text-center">Keterangan</th><th>Catatan Walas</th><th class="text-center" style="width: 100px;">Detail Soal</th></tr>';
+                theadWalas += '<th class="text-center">Jumlah Skor</th><th class="text-center">Rata-rata</th><th class="text-center">Keterangan</th><th>Catatan Walas</th><th class="text-center" style="width: 100px;">Detail Soal</th><th class="text-center">Aksi</th></tr>';
                 $('#table-ro-walas').empty().append(`<thead class="table-light">${theadWalas}</thead><tbody></tbody>`);
 
                 const colsWalas = [
@@ -4220,6 +4324,13 @@
                         return `<button class="btn btn-sm btn-outline-success py-0 px-2 fw-semibold" onclick="showRoDetail('Walas', '${encodeURIComponent(JSON.stringify(row))}')"><i class="fa-solid fa-eye me-1"></i>Detail</button>`;
                     }
                 });
+                colsWalas.push({
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: 'text-center',
+                    render: () => `<button class="btn btn-sm btn-outline-warning text-dark fw-semibold py-0 px-2" onclick="openAdminEditorFromRow('walas', this)"><i class="fa-solid fa-pen me-1"></i>Edit</button>`
+                });
 
                 dtWalas = $('#table-ro-walas').DataTable({
                     ...commonOptions,
@@ -4244,7 +4355,7 @@
                     let tooltipText = q.kategori ? `[${q.kategori}] ${q.pertanyaan}` : q.pertanyaan;
                     theadWasuh += `<th class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="${escapeHtmlAttr(tooltipText)}">${idx + 1}</th>`;
                 });
-                theadWasuh += '<th class="text-center">Jumlah Skor</th><th class="text-center">Rata-rata</th><th class="text-center">Keterangan</th><th>Catatan Musyrifah</th><th class="text-center" style="width: 100px;">Detail Soal</th></tr>';
+                theadWasuh += '<th class="text-center">Jumlah Skor</th><th class="text-center">Rata-rata</th><th class="text-center">Keterangan</th><th>Catatan Musyrifah</th><th class="text-center" style="width: 100px;">Detail Soal</th><th class="text-center">Aksi</th></tr>';
                 $('#table-ro-wasuh').empty().append(`<thead class="table-light">${theadWasuh}</thead><tbody></tbody>`);
 
                 const colsWasuh = [
@@ -4279,6 +4390,13 @@
                         return `<button class="btn btn-sm btn-outline-info text-dark py-0 px-2 fw-semibold" onclick="showRoDetail('Wasuh', '${encodeURIComponent(JSON.stringify(row))}')"><i class="fa-solid fa-eye me-1"></i>Detail</button>`;
                     }
                 });
+                colsWasuh.push({
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: 'text-center',
+                    render: () => `<button class="btn btn-sm btn-outline-warning text-dark fw-semibold py-0 px-2" onclick="openAdminEditorFromRow('wasuh', this)"><i class="fa-solid fa-pen me-1"></i>Edit</button>`
+                });
 
                 dtWasuh = $('#table-ro-wasuh').DataTable({
                     ...commonOptions,
@@ -4303,7 +4421,7 @@
                     let tooltipText = q.kategori ? `[${q.kategori}] ${q.pertanyaan}` : q.pertanyaan;
                     theadJawaban += `<th class="text-center" data-bs-toggle="tooltip" data-bs-placement="top" title="${escapeHtmlAttr(tooltipText)}">${idx + 1}</th>`;
                 });
-                theadJawaban += '<th>Skor Total</th><th>Predikat</th></tr>';
+                theadJawaban += '<th>Skor Total</th><th>Predikat</th><th class="text-center">Aksi</th></tr>';
                 $('#table-jawaban-santri').empty().append(`<thead class="table-light">${theadJawaban}</thead><tbody></tbody>`);
 
                 const colsJawaban = [
@@ -4321,6 +4439,16 @@
                 });
                 colsJawaban.push({ data: 'skor', render: data => `<span class="fw-bold">${data || 0}</span>` });
                 colsJawaban.push({ data: 'predikat', render: data => getBadge(data) });
+                colsJawaban.push({
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: 'text-center text-nowrap',
+                    render: () => `
+                        <button class="btn btn-sm btn-outline-warning text-dark fw-semibold py-0 px-2 me-1" onclick="openAdminEditorFromRow('jawaban', this)"><i class="fa-solid fa-pen me-1"></i>Edit</button>
+                        <button class="btn btn-sm btn-outline-danger fw-semibold py-0 px-2" onclick="confirmDeleteJawabanFromRow(this)"><i class="fa-solid fa-trash"></i></button>
+                    `
+                });
 
                 const jawabanRows = (Array.isArray(tablesData.jawaban) && tablesData.jawaban.length > 0)
                     ? tablesData.jawaban
@@ -4328,6 +4456,7 @@
                         ? tablesData.diri
                             .filter(r => r && r.skor !== undefined && r.skor !== null && String(r.skor).trim() !== '' && String(r.skor).trim() !== '-' && String(r.predikat || '').toLowerCase() !== 'belum')
                             .map(r => ({
+                                rowIndex: r.rowIndex || -1,
                                 timestamp: r.timestamp || '-',
                                 nis: r.nis || '-',
                                 nama: r.nama || '-',
@@ -5570,21 +5699,371 @@
                     keterangan: row.keterangan
                 }));
 
+                const selectedPeriod = $('#filter-bulan-dashboard').val() || window.activePeriod || '';
                 $('#global-loader').show();
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     google.script.run
                         .withSuccessHandler(function (res) {
                             $('#global-loader').fadeOut();
-                            Swal.fire('Berhasil!', 'Data Nilai Akhir berhasil disinkronisasi ke Spreadsheet.', 'success');
+                            Swal.fire('Berhasil!', res || 'Data Nilai Akhir berhasil disinkronisasi ke Spreadsheet.', 'success');
                         })
                         .withFailureHandler(function (err) {
                             $('#global-loader').fadeOut();
                             Swal.fire('Gagal!', 'Gagal sinkronisasi: ' + err.message, 'error');
                         })
-                        .syncNilaiAkhirData(dataToSync);
+                        .syncNilaiAkhirData(dataToSync, selectedPeriod);
                 } else {
                     $('#global-loader').fadeOut();
                     Swal.fire('Simulasi', 'Data tersinkronisasi (Mock UI).', 'info');
+                }
+            }
+
+            // =========================================================================
+            // ADMIN SCORE EDITOR, HAPUS DUPLIKAT & HITUNG ULANG OTOMATIS
+            // =========================================================================
+
+            window.currentEditorState = null;
+
+            function getAdminAuthPayload() {
+                if (window.adminAuth && window.adminAuth.username && window.adminAuth.password) {
+                    return window.adminAuth;
+                }
+                try {
+                    const saved = sessionStorage.getItem('pdpat_admin_auth');
+                    if (saved) {
+                        window.adminAuth = JSON.parse(saved);
+                        return window.adminAuth;
+                    }
+                } catch (e) {}
+                return null;
+            }
+
+            function resolveExistingAnswerKey(detail, idx, soal, prefix) {
+                const cleanId = (soal && soal.id) ? String(soal.id).replace(/[^a-zA-Z0-9_-]/g, '_') : String(idx + 1);
+                if (detail && typeof detail === 'object') {
+                    const candidates = [
+                        prefix ? `${prefix}_${idx}_${cleanId}` : null,
+                        `${idx + 1}_${cleanId}`,
+                        cleanId,
+                        `${idx}_${cleanId}`,
+                        prefix ? `${prefix}_${idx + 1}_${cleanId}` : null,
+                        prefix ? `${prefix}${idx + 1}` : null,
+                        prefix ? `${prefix}${idx}` : null,
+                        `soal_${idx + 1}`,
+                        `soal_${idx}`
+                    ].filter(Boolean);
+                    for (let i = 0; i < candidates.length; i++) {
+                        if (detail[candidates[i]] !== undefined && detail[candidates[i]] !== null && detail[candidates[i]] !== '') {
+                            return candidates[i];
+                        }
+                    }
+                }
+                if (prefix === 'diri' || prefix === 'hifdzul') {
+                    return `${prefix}_${idx}_${cleanId}`;
+                }
+                return `${idx + 1}_${cleanId}`;
+            }
+
+            function openAdminEditorFromRow(type, btnEl) {
+                const dtMap = { diri: dtDiri, hifdzul: dtHifdzul, teman: dtTeman, walas: dtWalas, wasuh: dtWasuh, jawaban: dtJawaban };
+                const dt = dtMap[type];
+                if (!dt) return;
+                const row = dt.row($(btnEl).closest('tr')).data();
+                if (!row) return;
+
+                const periode = $('#filter-bulan-dashboard').val() || window.activePeriod || 'Agustus - Berani';
+                const labelMap = {
+                    diri: 'Penilaian Diri',
+                    hifdzul: 'Hifdzul Lisan',
+                    teman: 'Penilaian Antar Teman',
+                    walas: 'RO Wali Kelas',
+                    wasuh: 'RO Wali Asuh',
+                    jawaban: 'Jawaban Santri (Raw)'
+                };
+
+                $('#editor-santri-nama').text(row.nama || '-');
+                $('#editor-santri-kelas').text(row.kelas || '-');
+                $('#editor-santri-periode').text(periode);
+                $('#editor-type-badge').text(labelMap[type] || type);
+
+                const container = $('#editor-fields-container');
+                container.empty();
+
+                window.currentEditorState = {
+                    type: type,
+                    rowIndex: row.rowIndex || -1,
+                    nis: row.nis || '',
+                    nama: row.nama,
+                    kelas: row.kelas || '',
+                    periode: periode,
+                    keys: []
+                };
+
+                if (type === 'teman') {
+                    $('#editor-catatan-wrapper').addClass('d-none');
+                    const feedbacks = Array.isArray(row.feedbacks) ? row.feedbacks : [];
+                    const slots = ['n1', 'n2', 'n3', 'n4'];
+                    let html = '<div class="row g-3">';
+                    slots.forEach((slot, i) => {
+                        const rawVal = row[slot] !== undefined && row[slot] !== '-' ? String(row[slot]).replace(',', '.') : '';
+                        const fb = feedbacks[i] ? `Penilai: ${escapeHtmlAttr(feedbacks[i].penilai || 'Anonim')}` : 'Belum ada penilai';
+                        html += `
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded bg-white">
+                                    <label class="form-label fw-semibold small mb-1">Nilai ke-${i + 1}</label>
+                                    <input type="number" step="0.01" min="1" max="4" class="form-control editor-teman-input" id="editor-${slot}" value="${escapeHtmlAttr(rawVal)}" placeholder="Kosong / 1.00 - 4.00" oninput="recalcEditorLivePreview()">
+                                    <small class="text-muted">${fb}</small>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    container.html(html);
+                } else {
+                    const qObj = window.cachedQuestions || {};
+                    let questionsList = [];
+                    if (type === 'diri') questionsList = qObj.diri || window.activeThemeQuestions || [];
+                    else if (type === 'hifdzul') questionsList = qObj.hifdzul || [];
+                    else if (type === 'walas') questionsList = qObj.walas || window.activeThemeQuestions || [];
+                    else if (type === 'wasuh') questionsList = qObj.wasuh || window.activeThemeQuestions || [];
+                    else if (type === 'jawaban') {
+                        questionsList = [
+                            ...(qObj.diri || window.activeThemeQuestions || []).map((q, i) => ({ ...q, _prefix: 'diri', _idx: i })),
+                            ...(qObj.hifdzul || []).map((q, i) => ({ ...q, _prefix: 'hifdzul', _idx: i }))
+                        ];
+                    }
+
+                    if (type === 'walas' || type === 'wasuh') {
+                        $('#editor-catatan-wrapper').removeClass('d-none');
+                        $('#editor-catatan-input').val(row.catatan || '');
+                    } else {
+                        $('#editor-catatan-wrapper').addClass('d-none');
+                    }
+
+                    const detail = row.detail || {};
+                    let html = '<div class="list-group">';
+                    questionsList.forEach((q, i) => {
+                        const prefix = q._prefix || (type === 'walas' ? 'walas' : (type === 'wasuh' ? 'wasuh' : (type === 'hifdzul' ? 'hifdzul' : 'diri')));
+                        const qIdx = (q._idx !== undefined) ? q._idx : i;
+                        const keyName = resolveExistingAnswerKey(detail, qIdx, q, prefix);
+                        const currValRaw = getAnswerValue(detail, qIdx, q, prefix);
+                        const currVal = (currValRaw !== '-' && currValRaw !== '') ? String(currValRaw) : '';
+                        window.currentEditorState.keys.push(keyName);
+
+                        html += `
+                            <div class="list-group-item py-2">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div class="small" style="flex: 1 1 260px;">
+                                        <span class="badge bg-light text-dark border me-1">${i + 1}</span>
+                                        <span class="fw-semibold">${escapeHtmlAttr(q.pertanyaan || 'Butir Soal ' + (i + 1))}</span>
+                                        ${q.kategori ? `<div class="text-muted" style="font-size: 0.72rem;">${escapeHtmlAttr(q.kategori)}</div>` : ''}
+                                    </div>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        ${[1, 2, 3, 4].map(val => `
+                                            <input type="radio" class="btn-check editor-score-radio" name="ed_q_${i}" id="ed_q_${i}_${val}" value="${val}" data-key="${escapeHtmlAttr(keyName)}" ${currVal === String(val) ? 'checked' : ''} onchange="recalcEditorLivePreview()">
+                                            <label class="btn btn-outline-primary fw-semibold" for="ed_q_${i}_${val}">${val}</label>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    container.html(html);
+                }
+
+                recalcEditorLivePreview();
+                const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('modalAdminScoreEditor'));
+                modal.show();
+            }
+
+            function recalcEditorLivePreview() {
+                if (!window.currentEditorState) return;
+                const type = window.currentEditorState.type;
+                let total = 0;
+                let count = 0;
+
+                if (type === 'teman') {
+                    ['n1', 'n2', 'n3', 'n4'].forEach(slot => {
+                        const v = parseFloat($(`#editor-${slot}`).val());
+                        if (!isNaN(v) && v > 0) {
+                            total += v;
+                            count++;
+                        }
+                    });
+                    const rata = count > 0 ? (total / count) : 0;
+                    let pred = 'Belum';
+                    if (count > 0) {
+                        if (rata > 3.33) pred = 'Sangat Baik';
+                        else if (rata >= 2.67) pred = 'Baik';
+                        else if (rata >= 1.67) pred = 'Cukup';
+                        else pred = 'Kurang';
+                    }
+                    $('#editor-live-total').text(count > 0 ? total.toFixed(2).replace('.', ',') : '0');
+                    $('#editor-live-rata').text(count > 0 ? rata.toFixed(2).replace('.', ',') : '0,00');
+                    $('#editor-live-predikat').attr('class', 'badge bg-primary').text(pred);
+                } else {
+                    $('#editor-fields-container input.editor-score-radio:checked').each(function () {
+                        const v = parseFloat($(this).val());
+                        if (!isNaN(v) && v > 0) {
+                            total += v;
+                            count++;
+                        }
+                    });
+                    const rata = count > 0 ? (total / count) : 0;
+                    let pred = 'Belum';
+                    if (count > 0) {
+                        if (type === 'walas' || type === 'wasuh') {
+                            if (rata > 3.33) pred = 'Sangat Baik';
+                            else if (rata > 2.67) pred = 'Baik';
+                            else if (rata > 1.67) pred = 'Cukup';
+                            else pred = 'Kurang';
+                        } else {
+                            if (rata > 3.33) pred = 'Sangat Baik';
+                            else if (rata >= 2.67) pred = 'Baik';
+                            else if (rata >= 1.67) pred = 'Cukup';
+                            else pred = 'Kurang';
+                        }
+                    }
+                    $('#editor-live-total').text(total);
+                    $('#editor-live-rata').text(count > 0 ? rata.toFixed(2).replace('.', ',') : '0,00');
+                    $('#editor-live-predikat').attr('class', 'badge bg-primary').text(pred);
+                }
+            }
+
+            function refreshAfterBackendUpdate(res, fallbackMsg) {
+                if (res && res.appData) {
+                    const p = $('#filter-bulan-dashboard').val() || window.activePeriod || '';
+                    window.lastAppDataByPeriod = {};
+                    if (p) window.lastAppDataByPeriod[p] = res.appData;
+                    window.semesterRaportData = null;
+                    window.bulanRaportData = null;
+                    initData(res.appData);
+                    if (typeof loadRaportKumulatif === 'function') {
+                        loadRaportKumulatif(false);
+                    }
+                } else {
+                    loadDashboardData();
+                }
+                Swal.fire('Berhasil!', (res && res.message) ? res.message : fallbackMsg, 'success');
+            }
+
+            function saveAdminScoreEdit() {
+                if (!window.currentEditorState) return;
+                const auth = getAdminAuthPayload();
+                if (!auth) {
+                    Swal.fire('Sesi Berakhir', 'Silakan login ulang sebagai Admin untuk menyimpan perubahan.', 'warning');
+                    return;
+                }
+
+                const st = window.currentEditorState;
+                const payload = {
+                    type: st.type,
+                    rowIndex: st.rowIndex,
+                    nis: st.nis,
+                    nama: st.nama,
+                    kelas: st.kelas,
+                    periode: st.periode
+                };
+
+                if (st.type === 'teman') {
+                    payload.n1 = $('#editor-n1').val();
+                    payload.n2 = $('#editor-n2').val();
+                    payload.n3 = $('#editor-n3').val();
+                    payload.n4 = $('#editor-n4').val();
+                } else {
+                    const detail = {};
+                    $('#editor-fields-container input.editor-score-radio:checked').each(function () {
+                        const key = $(this).data('key');
+                        detail[key] = parseInt($(this).val(), 10);
+                    });
+                    payload.detail = detail;
+                    if (st.type === 'walas' || st.type === 'wasuh') {
+                        payload.catatan = $('#editor-catatan-input').val();
+                    }
+                }
+
+                $('#global-loader').fadeIn();
+                if (typeof google !== 'undefined' && google.script && google.script.run) {
+                    google.script.run
+                        .withFailureHandler(function (err) {
+                            $('#global-loader').fadeOut();
+                            Swal.fire('Gagal Menyimpan', err && err.message ? err.message : 'Terjadi kesalahan saat menyimpan nilai.', 'error');
+                        })
+                        .withSuccessHandler(function (res) {
+                            $('#global-loader').fadeOut();
+                            const modalEl = document.getElementById('modalAdminScoreEditor');
+                            const modal = bootstrap.Modal.getInstance(modalEl);
+                            if (modal) modal.hide();
+                            refreshAfterBackendUpdate(res, 'Nilai berhasil diperbarui & dihitung ulang!');
+                        })
+                        .updateAdminScore(payload, auth);
+                } else {
+                    $('#global-loader').fadeOut();
+                    Swal.fire('Simulasi', 'Editor hanya dapat menyimpan bila terhubung ke Google Apps Script.', 'info');
+                }
+            }
+
+            function confirmDeleteJawabanFromRow(btnEl) {
+                if (!dtJawaban) return;
+                const row = dtJawaban.row($(btnEl).closest('tr')).data();
+                if (!row || !row.rowIndex || row.rowIndex <= 1) {
+                    Swal.fire('Info', 'Baris ini belum memiliki nomor baris Spreadsheet. Pastikan code.gs terbaru sudah di-deploy lalu muat ulang.', 'info');
+                    return;
+                }
+                const auth = getAdminAuthPayload();
+                if (!auth) {
+                    Swal.fire('Sesi Berakhir', 'Silakan login ulang sebagai Admin untuk menghapus baris.', 'warning');
+                    return;
+                }
+                const periode = $('#filter-bulan-dashboard').val() || window.activePeriod || '';
+
+                Swal.fire({
+                    title: 'Hapus Baris Jawaban?',
+                    html: `Anda yakin ingin menghapus entri jawaban <strong>${escapeHtmlAttr(row.nama)}</strong> (${escapeHtmlAttr(row.timestamp)}) dari sheet <code>Jawaban_Diri</code>?`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc3545',
+                    confirmButtonText: 'Ya, Hapus & Hitung Ulang',
+                    cancelButtonText: 'Batal'
+                }).then(result => {
+                    if (!result.isConfirmed) return;
+                    $('#global-loader').fadeIn();
+                    google.script.run
+                        .withFailureHandler(function (err) {
+                            $('#global-loader').fadeOut();
+                            Swal.fire('Gagal Menghapus', err && err.message ? err.message : 'Error saat menghapus baris.', 'error');
+                        })
+                        .withSuccessHandler(function (res) {
+                            $('#global-loader').fadeOut();
+                            refreshAfterBackendUpdate(res, 'Baris jawaban berhasil dihapus & dihitung ulang.');
+                        })
+                        .deleteJawabanRow(row.rowIndex, row.nama, periode, auth);
+                });
+            }
+
+            function recalculateAndSyncCurrentPeriod() {
+                const auth = getAdminAuthPayload();
+                if (!auth) {
+                    Swal.fire('Sesi Berakhir', 'Silakan login ulang sebagai Admin untuk menjalankan hitung ulang & sync.', 'warning');
+                    return;
+                }
+                const periode = $('#filter-bulan-dashboard').val() || window.activePeriod || '';
+                $('#global-loader').fadeIn();
+                if (typeof google !== 'undefined' && google.script && google.script.run) {
+                    google.script.run
+                        .withFailureHandler(function (err) {
+                            $('#global-loader').fadeOut();
+                            Swal.fire('Gagal Hitung Ulang', err && err.message ? err.message : 'Terjadi kesalahan saat hitung ulang.', 'error');
+                        })
+                        .withSuccessHandler(function (res) {
+                            $('#global-loader').fadeOut();
+                            refreshAfterBackendUpdate(res, 'Seluruh nilai berhasil dihitung ulang & disinkronkan!');
+                        })
+                        .recalculateAndSync(periode, auth);
+                } else {
+                    $('#global-loader').fadeOut();
+                    loadDashboardData();
                 }
             }
 
