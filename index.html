@@ -713,11 +713,11 @@
             width: 100%;
             max-width: 210mm;
             margin: 0 auto;
-            padding: 10mm 14mm;
+            padding: 8mm 12mm;
             box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
             border: 1px solid #e2e8f0;
-            font-size: 11px;
-            line-height: 1.3;
+            font-size: 10.5px;
+            line-height: 1.25;
         }
 
         .raport-kop-table {
@@ -778,7 +778,7 @@
         .raport-grid-table th,
         .raport-grid-table td {
             border: 1px solid #000;
-            padding: 3px 5px;
+            padding: 2.5px 5px;
             vertical-align: middle;
         }
 
@@ -1991,6 +1991,7 @@
                                         <th>Jujur</th>
                                         <th>Tawadhu</th>
                                         <th>Hifdzul Lisan</th>
+                                        <th>BR3T</th>
                                         <th>Aksi</th>
                                     </tr>
                                 </thead>
@@ -4979,10 +4980,18 @@
 
                 ratings['hifdzul_0'] = (manualMap['hifdzul_0'] !== undefined) ? manualMap['hifdzul_0'] : scoreToKodeRaport(hAvg);
 
+                const kelasVal = akhirRow.kelas || diriRow.kelas || '-';
+                const br3tMap = (appData && appData.br3tByKelas) ? appData.br3tByKelas : {};
+                const kelasNorm = String(kelasVal).trim().toUpperCase().replace(/\s+/g, ' ');
+                const kelasAlt = kelasNorm.replace(/-/g, ' ');
+                const br3tInfo = br3tMap[kelasNorm] || br3tMap[kelasAlt] || { rata: '-', total: '-', count: 0, predikat: 'Belum' };
+                const br3tRataNum = parseFloat(String(br3tInfo.rata || '').replace(',', '.')) || 0;
+                ratings['br3t_0'] = (manualMap['br3t_0'] !== undefined) ? manualMap['br3t_0'] : scoreToKodeRaport(br3tRataNum);
+
                 return {
                     nis: akhirRow.nis || diriRow.nis || '-',
                     nama: namaKey,
-                    kelas: akhirRow.kelas || diriRow.kelas || '-',
+                    kelas: kelasVal,
                     ratings: ratings,
                     hifdzul: {
                         kode: ratings['hifdzul_0'],
@@ -4990,6 +4999,13 @@
                         max: hCount > 0 ? (hCount * 4) : (qHifdzul.length > 0 ? qHifdzul.length * 4 : '-'),
                         rata: hAvg > 0 ? hAvg.toFixed(2).replace('.', ',') : '-',
                         predikat: hifdzulRow.predikat || 'Belum'
+                    },
+                    br3t: {
+                        kode: ratings['br3t_0'],
+                        rata: br3tInfo.rata || '-',
+                        total: br3tInfo.total !== undefined ? br3tInfo.total : '-',
+                        count: br3tInfo.count || 0,
+                        predikat: br3tInfo.predikat || 'Belum'
                     }
                 };
             }
@@ -5044,6 +5060,7 @@
                         { data: null, className: 'text-center', render: (d, t, row) => getCategorySummaryBadge(row.ratings, 'jujur') },
                         { data: null, className: 'text-center', render: (d, t, row) => getCategorySummaryBadge(row.ratings, 'tawadhu') },
                         { data: null, className: 'text-center', render: (d, t, row) => getSingleKodeBadge(row.ratings.hifdzul_0) },
+                        { data: null, className: 'text-center', render: (d, t, row) => getSingleKodeBadge(row.ratings.br3t_0) },
                         {
                             data: null,
                             orderable: false,
@@ -5109,17 +5126,20 @@
                     </svg>
                 `;
 
+                function renderRaportCheckCells(cellId, currentVal) {
+                    const clsMap = { KT: 'cell-kt', MT: 'cell-mt', T: 'cell-t', K: 'cell-k' };
+                    return ['KT', 'MT', 'T', 'K'].map(kode => {
+                        const active = (currentVal === kode);
+                        const clickAttr = interactive ? `onclick="toggleSemesterCell('${encodeURIComponent(data.nama)}', '${cellId}', '${kode}')"` : '';
+                        return `<td class="raport-check-cell ${active ? clsMap[kode] : ''}" ${clickAttr}>${active ? '&#10003;' : ''}</td>`;
+                    }).join('');
+                }
+
                 let rowsHtml = '';
                 SEMESTER_RAPORT_SCHEMA.forEach(group => {
                     group.indikator.forEach((ind, idx) => {
                         const cellId = `${group.key}_${idx}`;
                         const val = data.ratings[cellId] || '';
-
-                        const renderCell = (kode, cls) => {
-                            const active = (val === kode);
-                            const clickAttr = interactive ? `onclick="toggleSemesterCell('${encodeURIComponent(data.nama)}', '${cellId}', '${kode}')"` : '';
-                            return `<td class="raport-check-cell ${active ? cls : ''}" ${clickAttr}>${active ? '&#10003;' : ''}</td>`;
-                        };
 
                         rowsHtml += '<tr>';
                         if (idx === 0) {
@@ -5132,10 +5152,7 @@
                         }
                         rowsHtml += `
                             <td>${escapeHtmlAttr(ind.label)}</td>
-                            ${renderCell('KT', 'cell-kt')}
-                            ${renderCell('MT', 'cell-mt')}
-                            ${renderCell('T', 'cell-t')}
-                            ${renderCell('K', 'cell-k')}
+                            ${renderRaportCheckCells(cellId, val)}
                         </tr>`;
                     });
                 });
@@ -5207,14 +5224,20 @@
                                     </td>
                                     <td style="width: 50%;">
                                         <div>Menjaga lisan dari perkataan dusta, ucapan kotor/celaan, panggilan buruk, dan tutur kata yang baik</div>
-                                        <div style="font-size: 9.5px; margin-top: 2px;"><strong>Skor:</strong> ${escapeHtmlAttr(String(data.hifdzul.skor))}${data.hifdzul.max !== '-' ? ' / ' + data.hifdzul.max : ''} &nbsp;|&nbsp; <strong>Rata-rata:</strong> ${escapeHtmlAttr(data.hifdzul.rata)} &nbsp;|&nbsp; <strong>Predikat:</strong> ${escapeHtmlAttr(data.hifdzul.predikat)}</div>
+                                        <div style="font-size: 9px; margin-top: 1px;"><strong>Skor:</strong> ${escapeHtmlAttr(String(data.hifdzul.skor))}${data.hifdzul.max !== '-' ? ' / ' + data.hifdzul.max : ''} &nbsp;|&nbsp; <strong>Rata-rata:</strong> ${escapeHtmlAttr(data.hifdzul.rata)} &nbsp;|&nbsp; <strong>Predikat:</strong> ${escapeHtmlAttr(data.hifdzul.predikat)}</div>
                                     </td>
-                                    ${['KT', 'MT', 'T', 'K'].map(kode => {
-                                        const clsMap = { KT: 'cell-kt', MT: 'cell-mt', T: 'cell-t', K: 'cell-k' };
-                                        const active = (data.hifdzul.kode === kode);
-                                        const clickAttr = interactive ? `onclick="toggleSemesterCell('${encodeURIComponent(data.nama)}', 'hifdzul_0', '${kode}')"` : '';
-                                        return `<td class="raport-check-cell ${active ? clsMap[kode] : ''}" ${clickAttr}>${active ? '&#10003;' : ''}</td>`;
-                                    }).join('')}
+                                    ${renderRaportCheckCells('hifdzul_0', data.hifdzul.kode)}
+                                </tr>
+                                <tr>
+                                    <td class="raport-karakter-cell">
+                                        <div>BR3T</div>
+                                        <div class="raport-karakter-tagline">(Bersih, Rapi, Tertib, Teratur)</div>
+                                    </td>
+                                    <td style="width: 50%;">
+                                        <div>Kebersihan, kerapihan, ketertiban, dan keteraturan ruang kelas (${escapeHtmlAttr(data.kelas)})</div>
+                                        <div style="font-size: 9px; margin-top: 1px;"><strong>Rata-rata:</strong> ${escapeHtmlAttr(data.br3t.rata)} &nbsp;|&nbsp; <strong>Penilaian:</strong> ${data.br3t.count}x &nbsp;|&nbsp; <strong>Predikat:</strong> ${escapeHtmlAttr(data.br3t.predikat)}</div>
+                                    </td>
+                                    ${renderRaportCheckCells('br3t_0', data.br3t.kode)}
                                 </tr>
                             </tbody>
                         </table>
