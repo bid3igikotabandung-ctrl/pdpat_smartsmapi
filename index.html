@@ -5005,7 +5005,8 @@
                         rata: br3tInfo.rata || '-',
                         total: br3tInfo.total !== undefined ? br3tInfo.total : '-',
                         count: br3tInfo.count || 0,
-                        predikat: br3tInfo.predikat || 'Belum'
+                        predikat: br3tInfo.predikat || 'Belum',
+                        deskripsi: br3tInfo.deskripsi || ''
                     }
                 };
             }
@@ -5235,7 +5236,8 @@
                                     </td>
                                     <td style="width: 50%;">
                                         <div>Kebersihan, kerapihan, ketertiban, dan keteraturan ruang kelas (${escapeHtmlAttr(data.kelas)})</div>
-                                        <div style="font-size: 9px; margin-top: 1px;"><strong>Rata-rata:</strong> ${escapeHtmlAttr(data.br3t.rata)} &nbsp;|&nbsp; <strong>Penilaian:</strong> ${data.br3t.count}x &nbsp;|&nbsp; <strong>Predikat:</strong> ${escapeHtmlAttr(data.br3t.predikat)}</div>
+                                        ${data.br3t.deskripsi ? `<div style="font-size: 8.8px; color: #1e293b; margin-top: 2px; line-height: 1.2;">${escapeHtmlAttr(data.br3t.deskripsi)}</div>` : ''}
+                                        <div style="font-size: 9px; margin-top: 2px;"><strong>Rata-rata:</strong> ${escapeHtmlAttr(data.br3t.rata)} &nbsp;|&nbsp; <strong>Penilaian:</strong> ${data.br3t.count}x &nbsp;|&nbsp; <strong>Predikat:</strong> ${escapeHtmlAttr(data.br3t.predikat)}</div>
                                     </td>
                                     ${renderRaportCheckCells('br3t_0', data.br3t.kode)}
                                 </tr>
