@@ -2287,17 +2287,24 @@
                             </div>
                             <div class="modal-body bg-secondary bg-opacity-10">
                                 <div class="row g-2 mb-3 p-2 bg-white rounded border">
-                                    <div class="col-md-5">
-                                        <label class="form-label small fw-semibold mb-1">Nama Wali Asuh (untuk santri ini)</label>
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-semibold mb-1">Nama Wali Asuh / Musyrifah</label>
                                         <input type="text" id="preview-waliasuh-nama" class="form-control form-control-sm" oninput="updatePreviewSignature()">
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <label class="form-label small fw-semibold mb-1">NIK DT. Wali Asuh</label>
                                         <input type="text" id="preview-waliasuh-nik" class="form-control form-control-sm" oninput="updatePreviewSignature()">
                                     </div>
-                                    <div class="col-md-3 d-flex align-items-end">
+                                    <div class="col-md-3">
+                                        <label class="form-label small fw-semibold mb-1">Tanggal (di atas Kepsek)</label>
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" id="preview-tanggal-cetak" class="form-control" oninput="updatePreviewSignature()" placeholder="Bandung, ...">
+                                            <button type="button" class="btn btn-outline-primary" onclick="setPreviewTodayDate()" title="Isi tanggal hari ini">Hari Ini</button>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2 d-flex align-items-end">
                                         <button type="button" class="btn btn-outline-secondary btn-sm w-100" onclick="resetCurrentSemesterOverrides()">
-                                            <i class="fa-solid fa-rotate-left me-1"></i> Reset Otomatis
+                                            <i class="fa-solid fa-rotate-left me-1"></i> Reset
                                         </button>
                                     </div>
                                 </div>
@@ -4768,8 +4775,19 @@
             window.semesterManualOverrides = {};
             window.bulanManualOverrides = {};
             window.semesterWaliAsuhOverrides = {};
+            window.semesterTanggalOverrides = {};
             window.currentPreviewStudent = null;
             window.currentPreviewMode = 'SEMESTER';
+
+            function getTodayBandungText() {
+                return 'Bandung, ' + new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            }
+
+            $(function () {
+                const todayTxt = getTodayBandungText();
+                if ($('#sem-meta-tanggal').length) $('#sem-meta-tanggal').val(todayTxt);
+                if ($('#bul-meta-tanggal').length) $('#bul-meta-tanggal').val(todayTxt);
+            });
 
             function ensureSemesterRaportLoaded() {
                 if (window.activePeriod && window.activePeriod.toLowerCase().includes('semester 2')) {
@@ -5102,7 +5120,8 @@
 
                 const semesterText = isBulanMode ? ($('#bul-meta-bulan').val() || $('#bulan-raport-select').val() || 'Juli - Disiplin') : ($('#sem-meta-semester').val() || 'I (Satu)');
                 const tapelText = isBulanMode ? ($('#bul-meta-tapel').val() || '2025/2026') : ($('#sem-meta-tapel').val() || '2025/2026');
-                const tanggalText = isBulanMode ? ($('#bul-meta-tanggal').val() || 'Bandung, 4 Mei 2026') : ($('#sem-meta-tanggal').val() || 'Bandung, 4 Mei 2026');
+                const defaultTanggalText = isBulanMode ? ($('#bul-meta-tanggal').val() || getTodayBandungText()) : ($('#sem-meta-tanggal').val() || getTodayBandungText());
+                const tanggalText = window.semesterTanggalOverrides[String(namaSantri || '').trim()] || defaultTanggalText;
                 const kepsekText = isBulanMode ? ($('#bul-meta-kepsek').val() || 'Dewi Puspita, S.Si') : ($('#sem-meta-kepsek').val() || 'Dewi Puspita, S.Si');
                 const nikKepsekText = isBulanMode ? ($('#bul-meta-nik-kepsek').val() || '220712.2.053') : ($('#sem-meta-nik-kepsek').val() || '220712.2.053');
                 const periodMetaLabel = isBulanMode ? 'Kelas / Bulan' : 'Kelas / Semester';
@@ -5291,6 +5310,7 @@
                 const wasuhInfo = getWaliAsuhInfoForStudent(nama, window.semesterRaportData);
                 $('#preview-waliasuh-nama').val(wasuhInfo.nama.startsWith('...') ? '' : wasuhInfo.nama);
                 $('#preview-waliasuh-nik').val(wasuhInfo.nik || '-');
+                $('#preview-tanggal-cetak').val(window.semesterTanggalOverrides[nama] || $('#sem-meta-tanggal').val() || getTodayBandungText());
                 $('#semester-raport-preview-container').html(buildSemesterRaportSheetHtml(nama, true, 'SEMESTER'));
                 const modalEl = document.getElementById('modalPreviewRaportSemester');
                 const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
@@ -5305,6 +5325,7 @@
                     const wasuhInfo = getWaliAsuhInfoForStudent(nama, appData);
                     $('#preview-waliasuh-nama').val(wasuhInfo.nama.startsWith('...') ? '' : wasuhInfo.nama);
                     $('#preview-waliasuh-nik').val(wasuhInfo.nik || '-');
+                    $('#preview-tanggal-cetak').val(window.semesterTanggalOverrides[nama] || $('#bul-meta-tanggal').val() || getTodayBandungText());
                     $('#semester-raport-preview-container').html(buildSemesterRaportSheetHtml(nama, true, 'BULAN'));
                     const modalEl = document.getElementById('modalPreviewRaportSemester');
                     const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
@@ -5324,6 +5345,11 @@
                 }
             }
 
+            function setPreviewTodayDate() {
+                $('#preview-tanggal-cetak').val(getTodayBandungText());
+                updatePreviewSignature();
+            }
+
             function updatePreviewSignature() {
                 if (!window.currentPreviewStudent) return;
                 const nama = window.currentPreviewStudent;
@@ -5332,6 +5358,12 @@
                     nama: $('#preview-waliasuh-nama').val().trim() || '........................................',
                     nik: $('#preview-waliasuh-nik').val().trim() || '-'
                 };
+                const tglVal = $('#preview-tanggal-cetak').val().trim();
+                if (tglVal) {
+                    window.semesterTanggalOverrides[nama] = tglVal;
+                } else {
+                    delete window.semesterTanggalOverrides[nama];
+                }
                 $('#semester-raport-preview-container').html(buildSemesterRaportSheetHtml(nama, true, mode));
             }
 
@@ -5342,9 +5374,12 @@
                 const appData = (mode === 'BULAN') ? window.bulanRaportData : window.semesterRaportData;
                 delete store[window.currentPreviewStudent];
                 delete window.semesterWaliAsuhOverrides[window.currentPreviewStudent];
+                delete window.semesterTanggalOverrides[window.currentPreviewStudent];
                 const wasuhInfo = getWaliAsuhInfoForStudent(window.currentPreviewStudent, appData);
                 $('#preview-waliasuh-nama').val(wasuhInfo.nama.startsWith('...') ? '' : wasuhInfo.nama);
                 $('#preview-waliasuh-nik').val(wasuhInfo.nik || '-');
+                const defaultTgl = mode === 'BULAN' ? ($('#bul-meta-tanggal').val() || getTodayBandungText()) : ($('#sem-meta-tanggal').val() || getTodayBandungText());
+                $('#preview-tanggal-cetak').val(defaultTgl);
                 $('#semester-raport-preview-container').html(buildSemesterRaportSheetHtml(window.currentPreviewStudent, true, mode));
                 if (mode === 'SEMESTER' && window.semesterRaportData) {
                     renderSemesterRaportTable(window.semesterRaportData);
