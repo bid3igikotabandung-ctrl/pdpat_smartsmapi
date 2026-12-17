@@ -5244,7 +5244,7 @@
                                     </td>
                                     <td style="width: 50%;">
                                         <div>Menjaga lisan dari perkataan dusta, ucapan kotor/celaan, panggilan buruk, dan tutur kata yang baik</div>
-                                        <div style="font-size: 9px; margin-top: 1px;"><strong>Skor:</strong> ${escapeHtmlAttr(String(data.hifdzul.skor))}${data.hifdzul.max !== '-' ? ' / ' + data.hifdzul.max : ''} &nbsp;|&nbsp; <strong>Rata-rata:</strong> ${escapeHtmlAttr(data.hifdzul.rata)} &nbsp;|&nbsp; <strong>Predikat:</strong> ${escapeHtmlAttr(data.hifdzul.predikat)}</div>
+                                        <div style="font-size: 9px; margin-top: 1px;"><strong>Skor:</strong> ${escapeHtmlAttr(String(data.hifdzul.skor))}${data.hifdzul.max !== '-' ? ' / ' + data.hifdzul.max : ''} &nbsp;|&nbsp; <strong>Rata-rata:</strong> ${escapeHtmlAttr(data.hifdzul.rata)}</div>
                                     </td>
                                     ${renderRaportCheckCells('hifdzul_0', data.hifdzul.kode)}
                                 </tr>
@@ -5256,7 +5256,7 @@
                                     <td style="width: 50%;">
                                         <div>Kebersihan, kerapihan, ketertiban, dan keteraturan ruang kelas (${escapeHtmlAttr(data.kelas)})</div>
                                         ${data.br3t.deskripsi ? `<div style="font-size: 8.8px; color: #1e293b; margin-top: 2px; line-height: 1.2;">${escapeHtmlAttr(data.br3t.deskripsi)}</div>` : ''}
-                                        <div style="font-size: 9px; margin-top: 2px;"><strong>Rata-rata:</strong> ${escapeHtmlAttr(data.br3t.rata)} &nbsp;|&nbsp; <strong>Penilaian:</strong> ${data.br3t.count}x &nbsp;|&nbsp; <strong>Predikat:</strong> ${escapeHtmlAttr(data.br3t.predikat)}</div>
+                                        <div style="font-size: 9px; margin-top: 2px;"><strong>Rata-rata:</strong> ${escapeHtmlAttr(data.br3t.rata)} &nbsp;|&nbsp; <strong>Penilaian:</strong> ${data.br3t.count}x</div>
                                     </td>
                                     ${renderRaportCheckCells('br3t_0', data.br3t.kode)}
                                 </tr>
