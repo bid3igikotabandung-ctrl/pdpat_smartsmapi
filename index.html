@@ -4062,6 +4062,11 @@
                     .replace(/>/g, '&gt;');
             }
 
+            function safeEncodeParam(str) {
+                if (str === undefined || str === null) return '';
+                return encodeURIComponent(String(str)).replace(/'/g, '%27');
+            }
+
             function getAnswerValue(detail, idx, soal, prefix) {
                 if (!detail || typeof detail !== 'object') return '-';
                 const cleanId = (soal && soal.id) ? String(soal.id).replace(/[^a-zA-Z0-9_-]/g, '_') : String(idx + 1);
@@ -4329,7 +4334,7 @@
                     className: 'text-center',
                     render: function (data, type, row) {
                         if (!row.detail || Object.keys(row.detail).length === 0) return '<span class="text-muted">-</span>';
-                        return `<button class="btn btn-sm btn-outline-success py-0 px-2 fw-semibold" onclick="showRoDetail('Walas', '${encodeURIComponent(JSON.stringify(row))}')"><i class="fa-solid fa-eye me-1"></i>Detail</button>`;
+                        return `<button class="btn btn-sm btn-outline-success py-0 px-2 fw-semibold" onclick="showRoDetail('Walas', '${safeEncodeParam(JSON.stringify(row))}')"><i class="fa-solid fa-eye me-1"></i>Detail</button>`;
                     }
                 });
                 colsWalas.push({
@@ -4395,7 +4400,7 @@
                     className: 'text-center',
                     render: function (data, type, row) {
                         if (!row.detail || Object.keys(row.detail).length === 0) return '<span class="text-muted">-</span>';
-                        return `<button class="btn btn-sm btn-outline-info text-dark py-0 px-2 fw-semibold" onclick="showRoDetail('Wasuh', '${encodeURIComponent(JSON.stringify(row))}')"><i class="fa-solid fa-eye me-1"></i>Detail</button>`;
+                        return `<button class="btn btn-sm btn-outline-info text-dark py-0 px-2 fw-semibold" onclick="showRoDetail('Wasuh', '${safeEncodeParam(JSON.stringify(row))}')"><i class="fa-solid fa-eye me-1"></i>Detail</button>`;
                     }
                 });
                 colsWasuh.push({
@@ -4630,7 +4635,7 @@
                             orderable: false,
                             searchable: false,
                             className: 'text-center',
-                            render: (d, t, row) => `<button class="btn btn-sm btn-outline-primary fw-semibold" onclick="openBulanRaportModal('${encodeURIComponent(row.nama)}')"><i class="fa-solid fa-eye me-1"></i>Lihat / Cetak</button>`
+                            render: (d, t, row) => `<button class="btn btn-sm btn-outline-primary fw-semibold" onclick="openBulanRaportModal('${safeEncodeParam(row.nama)}')"><i class="fa-solid fa-eye me-1"></i>Lihat / Cetak</button>`
                         }
                     ]
                 });
@@ -5085,7 +5090,7 @@
                             orderable: false,
                             searchable: false,
                             className: 'text-center',
-                            render: (d, t, row) => `<button class="btn btn-sm btn-outline-primary fw-semibold" onclick="openSemesterRaportModal('${encodeURIComponent(row.nama)}')"><i class="fa-solid fa-eye me-1"></i>Lihat / Cetak</button>`
+                            render: (d, t, row) => `<button class="btn btn-sm btn-outline-primary fw-semibold" onclick="openSemesterRaportModal('${safeEncodeParam(row.nama)}')"><i class="fa-solid fa-eye me-1"></i>Lihat / Cetak</button>`
                         }
                     ]
                 });
@@ -5150,7 +5155,7 @@
                     const clsMap = { KT: 'cell-kt', MT: 'cell-mt', T: 'cell-t', K: 'cell-k' };
                     return ['KT', 'MT', 'T', 'K'].map(kode => {
                         const active = (currentVal === kode);
-                        const clickAttr = interactive ? `onclick="toggleSemesterCell('${encodeURIComponent(data.nama)}', '${cellId}', '${kode}')"` : '';
+                        const clickAttr = interactive ? `onclick="toggleSemesterCell('${safeEncodeParam(data.nama)}', '${cellId}', '${kode}')"` : '';
                         return `<td class="raport-check-cell ${active ? clsMap[kode] : ''}" ${clickAttr}>${active ? '&#10003;' : ''}</td>`;
                     }).join('');
                 }
