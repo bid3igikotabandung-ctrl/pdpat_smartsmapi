@@ -1339,6 +1339,18 @@
                             <h5 class="mb-0 fw-semibold" id="page-title">Dashboard Utama</h5>
                         </div>
                         <div class="d-flex align-items-center gap-2">
+                            <div class="d-flex align-items-center gap-1 bg-light border rounded-pill px-2 py-1" id="auto-refresh-control" title="Auto-Refresh Data Terbaru">
+                                <button type="button" class="btn btn-sm p-0 border-0 bg-transparent text-primary d-flex align-items-center" id="btn-manual-refresh" onclick="triggerManualRefresh()" title="Muat Ulang Data Sekarang">
+                                    <i class="fa-solid fa-arrows-rotate" id="auto-refresh-icon"></i>
+                                </button>
+                                <select id="auto-refresh-interval" class="form-select form-select-sm border-0 bg-transparent fw-semibold text-secondary py-0 ps-1 pe-4" style="width: auto; font-size: 0.78rem; box-shadow: none; cursor: pointer;" onchange="onAutoRefreshIntervalChange(this.value)">
+                                    <option value="0">Auto: Off</option>
+                                    <option value="30000">Auto: 30d</option>
+                                    <option value="60000" selected>Auto: 1m</option>
+                                    <option value="300000">Auto: 5m</option>
+                                </select>
+                                <span id="last-refresh-time" class="text-muted d-none d-lg-inline" style="font-size: 0.72rem; white-space: nowrap;"></span>
+                            </div>
                             <span class="me-1 text-muted d-none d-sm-inline"><i class="fa-regular fa-bell"></i></span>
                             <div class="d-flex align-items-center me-2 me-md-3">
                                 <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2"
@@ -2797,6 +2809,7 @@
                     $('#user-display-name').text(userName);
                     $('#user-display-role').text(userRole);
                     $('#app-wrapper').show();
+                    initAutoRefreshControls();
                     loadDashboardData();
                     loadRaportKumulatif();
                 }
@@ -2804,6 +2817,7 @@
 
             // Fungsi Logout
             function logout() {
+                stopAutoRefreshTimer();
                 window.adminAuth = null;
                 try { sessionStorage.removeItem('pdpat_admin_auth'); } catch (e) {}
                 $('#global-loader').show();
@@ -3701,42 +3715,75 @@
                 reader.readAsArrayBuffer(file);
             }
 
-            function loadDashboardData() {
+            function loadDashboardData(opts) {
+                const options = opts || {};
+                const silent = !!options.silent;
+                const showError = options.showError !== undefined ? !!options.showError : !silent;
+                const includeQuestions = options.includeQuestions !== undefined ? !!options.includeQuestions : !silent;
+
                 const selectedPeriod = $('#filter-bulan-dashboard').val() || window.activePeriod || 'Agustus - Berani';
                 const modeText = selectedPeriod.toLowerCase().includes('kumulatif') ? 'Kumulatif' : (window.assessmentMode === 'KUMULATIF' && selectedPeriod === window.activePeriod ? 'Kumulatif' : 'Bulanan');
                 $('#progress-period-badge').text(`Periode: ${selectedPeriod} • Mode: ${modeText}`);
                 $('#progress-walas-period-badge, #progress-wasuh-period-badge').text(`${selectedPeriod} (${modeText})`);
 
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
-                    $('#global-loader').fadeIn();
-                    google.script.run
-                        .withFailureHandler(function (err) {
-                            console.error(err);
-                            Swal.fire('Error', 'Gagal memuat data: ' + err.message, 'error');
-                            $('#global-loader').fadeOut();
-                        })
-                        .withSuccessHandler(function (data) {
-                            window.lastAppDataByPeriod = window.lastAppDataByPeriod || {};
-                            window.lastAppDataByPeriod[selectedPeriod] = data;
-                            initData(data);
-                        }).getAppData(selectedPeriod);
+                    activeRefreshRequests++;
+                    setRefreshIndicatorState(true, false);
+                    if (!silent) $('#global-loader').fadeIn();
 
                     google.script.run
                         .withFailureHandler(function (err) {
                             console.error(err);
+                            activeRefreshRequests = Math.max(0, activeRefreshRequests - 1);
+                            setRefreshIndicatorState(activeRefreshRequests > 0, false);
+                            if (!silent) $('#global-loader').fadeOut();
+                            if (showError) {
+                                Swal.fire('Error', 'Gagal memuat data: ' + (err && err.message ? err.message : err), 'error');
+                            }
                         })
-                        .withSuccessHandler(renderManajemenSoal).getSoalAktif();
+                        .withSuccessHandler(function (data) {
+                            activeRefreshRequests = Math.max(0, activeRefreshRequests - 1);
+                            window.lastAppDataByPeriod = window.lastAppDataByPeriod || {};
+                            window.lastAppDataByPeriod[selectedPeriod] = data;
+                            initData(data, silent);
+
+                            if ($('#raport-semester').hasClass('active')) {
+                                const semPeriod = $('#semester-period-select').val() || 'Semester 1 - Kumulatif';
+                                if (semPeriod === selectedPeriod) {
+                                    window.semesterRaportData = data;
+                                    renderSemesterRaportTable(data);
+                                }
+                            }
+                            if ($('#raport-kumulatif').hasClass('active')) {
+                                const bulanPeriod = $('#bulan-raport-select').val() || 'Juli - Disiplin';
+                                if (bulanPeriod === selectedPeriod) {
+                                    window.bulanRaportData = data;
+                                }
+                            }
+                            setRefreshIndicatorState(activeRefreshRequests > 0, true);
+                        }).getAppData(selectedPeriod);
+
+                    if (includeQuestions) {
+                        google.script.run
+                            .withFailureHandler(function (err) {
+                                console.error(err);
+                            })
+                            .withSuccessHandler(renderManajemenSoal).getSoalAktif();
+                    }
                 } else {
                     setTimeout(() => {
-                        initData(getMockData());
-                        renderManajemenSoal({
-                            all_soal: [
-                                { id: "DS-1", kategori: "Penilaian Diri", pertanyaan: "Melaksanakan ibadah tepat waktu", status: "Aktif" },
-                                { id: "DS-2", kategori: "Penilaian Diri", pertanyaan: "Istiqomah menutup aurat dengan syar’i", status: "Aktif" },
-                                { id: "HL99", kategori: "Hifdzul Lisan", pertanyaan: "Saya mematuhi guru (Pertanyaan bulan lalu)", status: "Nonaktif" }
-                            ]
-                        });
-                    }, 500);
+                        initData(getMockData(), silent);
+                        setRefreshIndicatorState(activeRefreshRequests > 0, true);
+                        if (includeQuestions) {
+                            renderManajemenSoal({
+                                all_soal: [
+                                    { id: "DS-1", kategori: "Penilaian Diri", pertanyaan: "Melaksanakan ibadah tepat waktu", status: "Aktif" },
+                                    { id: "DS-2", kategori: "Penilaian Diri", pertanyaan: "Istiqomah menutup aurat dengan syar’i", status: "Aktif" },
+                                    { id: "HL99", kategori: "Hifdzul Lisan", pertanyaan: "Saya mematuhi guru (Pertanyaan bulan lalu)", status: "Nonaktif" }
+                                ]
+                            });
+                        }
+                    }, silent ? 200 : 500);
                 }
             }
 
@@ -3826,7 +3873,7 @@
                 };
             }
 
-            function initData(data) {
+            function initData(data, silent) {
                 // Save Questions Globally for Tables and Exports
                 window.cachedQuestions = data.questions || {};
 
@@ -3891,22 +3938,27 @@
                 renderWAButtons(computedCharts.progressLabels || [], '#wa-walas-button-container', 'walas');
                 renderWAButtons(computedCharts.progressLabels || [], '#wa-wasuh-button-container', 'wasuh');
 
-                // 5. Populate Filter Dropdowns
+                // 5. Populate Filter Dropdowns (pertahankan filter aktif saat refresh)
                 const kelasOptions = data.kelasOptions || [];
                 const selects = ['#filter-kelas-diri', '#filter-kelas-hifdzul', '#filter-kelas-teman', '#filter-kelas-walas', '#filter-kelas-wasuh', '#filter-kelas-akhir'];
                 selects.forEach(sel => {
                     const $sel = $(sel);
+                    const prevVal = $sel.val() || '';
                     $sel.find('option:not(:first)').remove(); // Clear previous options except "Semua Kelas"
                     kelasOptions.forEach(k => {
                         $sel.append(`<option value="${k}">${k}</option>`);
                     });
+                    if (prevVal && kelasOptions.includes(prevVal)) {
+                        $sel.val(prevVal);
+                    }
                 });
 
                 // 6. Initialize Tables
                 initTables(data.tables, data.questions);
+                setRefreshIndicatorState(activeRefreshRequests > 0, true);
 
                 // Hide Loader
-                $('#global-loader').fadeOut();
+                if (!silent) $('#global-loader').fadeOut();
             }
 
             function renderWAButtons(labels, containerId, tipe) {
@@ -4106,9 +4158,178 @@
                 return '-';
             }
 
+            const AUTO_REFRESH_STORAGE_KEY = 'pdpat_auto_refresh_ms';
+            let autoRefreshTimerId = null;
+            let lastRefreshTimestamp = 0;
+            let activeRefreshRequests = 0;
+
+            function setRefreshIndicatorState(isSpinning, markUpdated) {
+                const icon = $('#auto-refresh-icon');
+                if (isSpinning) {
+                    icon.addClass('fa-spin');
+                } else {
+                    icon.removeClass('fa-spin');
+                }
+                if (markUpdated) {
+                    lastRefreshTimestamp = Date.now();
+                    const timeStr = new Date(lastRefreshTimestamp).toLocaleTimeString('id-ID', {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    });
+                    $('#last-refresh-time').text('Update ' + timeStr);
+                }
+            }
+
+            function getAutoRefreshIntervalMs() {
+                let stored = '60000';
+                try {
+                    const raw = localStorage.getItem(AUTO_REFRESH_STORAGE_KEY);
+                    if (raw !== null && ['0', '30000', '60000', '300000'].includes(raw)) {
+                        stored = raw;
+                    }
+                } catch (e) {}
+                return parseInt(stored, 10);
+            }
+
+            function initAutoRefreshControls() {
+                const ms = getAutoRefreshIntervalMs();
+                $('#auto-refresh-interval').val(String(ms));
+                startAutoRefreshTimer();
+            }
+
+            function onAutoRefreshIntervalChange(val) {
+                const allowed = ['0', '30000', '60000', '300000'];
+                const safeVal = allowed.includes(String(val)) ? String(val) : '60000';
+                try {
+                    localStorage.setItem(AUTO_REFRESH_STORAGE_KEY, safeVal);
+                } catch (e) {}
+                startAutoRefreshTimer();
+                if (parseInt(safeVal, 10) > 0) {
+                    runRefreshCycle(true);
+                }
+            }
+
+            function stopAutoRefreshTimer() {
+                if (autoRefreshTimerId) {
+                    clearInterval(autoRefreshTimerId);
+                    autoRefreshTimerId = null;
+                }
+            }
+
+            function startAutoRefreshTimer() {
+                stopAutoRefreshTimer();
+                const ms = getAutoRefreshIntervalMs();
+                if (ms > 0) {
+                    autoRefreshTimerId = setInterval(function () {
+                        runRefreshCycle(true);
+                    }, ms);
+                }
+            }
+
+            function triggerManualRefresh() {
+                runRefreshCycle(false);
+            }
+
+            function runRefreshCycle(isAuto) {
+                if (!$('#app-wrapper').is(':visible')) return;
+                if (isAuto && document.hidden) return;
+                if (isAuto && $('.modal.show').length > 0) return;
+                if (activeRefreshRequests > 0) return;
+
+                loadDashboardData({ silent: true, showError: !isAuto, includeQuestions: !isAuto });
+
+                if ($('#raport-kumulatif').hasClass('active')) {
+                    loadRaportKumulatif(true, { silent: true, showError: !isAuto });
+                } else if ($('#raport-semester').hasClass('active')) {
+                    const semPeriod = $('#semester-period-select').val() || 'Semester 1 - Kumulatif';
+                    const dashPeriod = $('#filter-bulan-dashboard').val() || window.activePeriod || 'Agustus - Berani';
+                    if (semPeriod !== dashPeriod) {
+                        loadSemesterRaportData(true, { silent: true, showError: !isAuto });
+                    }
+                }
+            }
+
+            document.addEventListener('visibilitychange', function () {
+                if (!document.hidden && $('#app-wrapper').is(':visible')) {
+                    const ms = getAutoRefreshIntervalMs();
+                    if (ms > 0 && lastRefreshTimestamp > 0 && (Date.now() - lastRefreshTimestamp) >= ms) {
+                        runRefreshCycle(true);
+                    }
+                }
+            });
+
+            function captureSingleTableState(dt, filterSelector, filterCol) {
+                const filterVal = filterSelector ? ($(filterSelector).val() || '') : '';
+                if (!dt) return { filterVal: filterVal, filterCol: filterCol };
+                return {
+                    filterVal: filterVal,
+                    filterCol: filterCol,
+                    search: dt.search() || '',
+                    length: dt.page.len(),
+                    page: dt.page(),
+                    order: dt.order()
+                };
+            }
+
+            function restoreSingleTableState(dt, state, filterSelector) {
+                if (!dt || !state) return;
+                let needsDraw = false;
+                if (filterSelector && state.filterVal) {
+                    $(filterSelector).val(state.filterVal);
+                    if (typeof state.filterCol === 'number') {
+                        const esc = $.fn.dataTable.util.escapeRegex(state.filterVal);
+                        dt.column(state.filterCol).search(esc ? '^' + esc + '$' : '', true, false);
+                        needsDraw = true;
+                    }
+                }
+                if (state.length && state.length !== dt.page.len()) {
+                    dt.page.len(state.length);
+                    needsDraw = true;
+                }
+                if (state.search) {
+                    dt.search(state.search);
+                    needsDraw = true;
+                }
+                if (Array.isArray(state.order) && state.order.length) {
+                    dt.order(state.order);
+                    needsDraw = true;
+                }
+                if (needsDraw) dt.draw(false);
+                if (typeof state.page === 'number' && state.page > 0) {
+                    const info = dt.page.info();
+                    const targetPage = Math.min(state.page, Math.max(0, info.pages - 1));
+                    if (targetPage !== info.page) {
+                        dt.page(targetPage).draw('page');
+                    }
+                }
+            }
+
+            const TABLE_FILTER_SPECS = [
+                { key: 'diri', getDt: () => dtDiri, filterSel: '#filter-kelas-diri', filterCol: 2 },
+                { key: 'hifdzul', getDt: () => dtHifdzul, filterSel: '#filter-kelas-hifdzul', filterCol: 2 },
+                { key: 'teman', getDt: () => dtTeman, filterSel: '#filter-kelas-teman', filterCol: 2 },
+                { key: 'walas', getDt: () => dtWalas, filterSel: '#filter-kelas-walas', filterCol: 2 },
+                { key: 'wasuh', getDt: () => dtWasuh, filterSel: '#filter-kelas-wasuh', filterCol: 2 },
+                { key: 'jawaban', getDt: () => dtJawaban, filterSel: null, filterCol: null },
+                { key: 'akhir', getDt: () => dtAkhir, filterSel: '#filter-kelas-akhir', filterCol: 9 }
+            ];
+
             function initTables(tablesData, questionsData) {
                 tablesData = tablesData || {};
                 questionsData = questionsData || window.cachedQuestions || {};
+
+                const savedTableStates = {};
+                TABLE_FILTER_SPECS.forEach(spec => {
+                    savedTableStates[spec.key] = captureSingleTableState(spec.getDt(), spec.filterSel, spec.filterCol);
+                });
+
+                if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+                    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+                        const inst = bootstrap.Tooltip.getInstance(el);
+                        if (inst) inst.dispose();
+                    });
+                }
 
                 const qDiri = questionsData.diri || [];
                 const qHifdzul = questionsData.hifdzul || [];
@@ -4522,6 +4743,10 @@
                     dtAkhir.column(9).search(val ? '^' + val + '$' : '', true, false).draw();
                 });
 
+                TABLE_FILTER_SPECS.forEach(spec => {
+                    restoreSingleTableState(spec.getDt(), savedTableStates[spec.key], spec.filterSel);
+                });
+
                 // Initialize Bootstrap tooltips on question number headers
                 setTimeout(function () {
                     if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
@@ -4571,7 +4796,11 @@
                 }
             }
 
-            function loadRaportKumulatif(forceMonthReload) {
+            function loadRaportKumulatif(forceMonthReload, opts) {
+                const options = opts || {};
+                const silent = !!options.silent;
+                const showError = options.showError !== undefined ? !!options.showError : !silent;
+
                 if (forceMonthReload) {
                     const selectedMonth = $('#bulan-raport-select').val() || 'Juli - Disiplin';
                     if (window.lastAppDataByPeriod) {
@@ -4584,21 +4813,31 @@
                     $('#bul-meta-bulan').val(window.activePeriod);
                 }
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
-                    $('#global-loader').fadeIn();
+                    activeRefreshRequests++;
+                    setRefreshIndicatorState(true, false);
+                    if (!silent) $('#global-loader').fadeIn();
+
                     google.script.run
                         .withFailureHandler(function (err) {
                             console.error(err);
-                            Swal.fire('Error', 'Gagal memuat Raport: ' + err.message, 'error');
-                            $('#global-loader').fadeOut();
+                            activeRefreshRequests = Math.max(0, activeRefreshRequests - 1);
+                            setRefreshIndicatorState(activeRefreshRequests > 0, false);
+                            if (!silent) $('#global-loader').fadeOut();
+                            if (showError) {
+                                Swal.fire('Error', 'Gagal memuat Raport: ' + (err && err.message ? err.message : err), 'error');
+                            }
                         })
                         .withSuccessHandler(function (res) {
+                            activeRefreshRequests = Math.max(0, activeRefreshRequests - 1);
                             initRaportTable(res.raport);
-                            $('#global-loader').fadeOut();
+                            setRefreshIndicatorState(activeRefreshRequests > 0, true);
+                            if (!silent) $('#global-loader').fadeOut();
                         }).getKumulatifData();
                 }
             }
 
             function initRaportTable(data) {
+                const savedRaportState = captureSingleTableState(dtRaport, '#filter-kelas-raport', 15);
                 if ($.fn.DataTable.isDataTable('#table-raport-kumulatif')) {
                     $('#table-raport-kumulatif').DataTable().destroy();
                 }
@@ -4656,10 +4895,12 @@
                     });
                 }
 
-                $('#filter-kelas-raport').on('change', function () {
+                $('#filter-kelas-raport').off('change').on('change', function () {
                     var val = $.fn.dataTable.util.escapeRegex(this.value);
                     dtRaport.column(15).search(val ? '^' + val + '$' : '', true, false).draw();
                 });
+
+                restoreSingleTableState(dtRaport, savedRaportState, '#filter-kelas-raport');
             }
 
             function exportRaportKumulatif() {
@@ -4807,7 +5048,11 @@
                 }
             }
 
-            function loadSemesterRaportData(forceFetch) {
+            function loadSemesterRaportData(forceFetch, opts) {
+                const options = opts || {};
+                const silent = !!options.silent;
+                const showError = options.showError !== undefined ? !!options.showError : !silent;
+
                 const semPeriod = $('#semester-period-select').val() || 'Semester 1 - Kumulatif';
                 $('#sem-meta-semester').val(semPeriod.toLowerCase().includes('semester 2') ? 'II (Dua)' : 'I (Satu)');
 
@@ -4818,25 +5063,35 @@
                 }
 
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
-                    $('#global-loader').fadeIn();
+                    activeRefreshRequests++;
+                    setRefreshIndicatorState(true, false);
+                    if (!silent) $('#global-loader').fadeIn();
+
                     google.script.run
                         .withFailureHandler(function (err) {
                             console.error(err);
-                            $('#global-loader').fadeOut();
-                            Swal.fire('Error', 'Gagal memuat data Raport Semester: ' + err.message, 'error');
+                            activeRefreshRequests = Math.max(0, activeRefreshRequests - 1);
+                            setRefreshIndicatorState(activeRefreshRequests > 0, false);
+                            if (!silent) $('#global-loader').fadeOut();
+                            if (showError) {
+                                Swal.fire('Error', 'Gagal memuat data Raport Semester: ' + (err && err.message ? err.message : err), 'error');
+                            }
                         })
                         .withSuccessHandler(function (res) {
+                            activeRefreshRequests = Math.max(0, activeRefreshRequests - 1);
                             window.lastAppDataByPeriod = window.lastAppDataByPeriod || {};
                             window.lastAppDataByPeriod[semPeriod] = res;
                             window.semesterRaportData = res;
                             renderSemesterRaportTable(res);
-                            $('#global-loader').fadeOut();
+                            setRefreshIndicatorState(activeRefreshRequests > 0, true);
+                            if (!silent) $('#global-loader').fadeOut();
                         })
                         .getAppData(semPeriod);
                 } else {
                     const mock = getMockData();
                     window.semesterRaportData = mock;
                     renderSemesterRaportTable(mock);
+                    setRefreshIndicatorState(activeRefreshRequests > 0, true);
                 }
             }
 
@@ -5050,6 +5305,7 @@
             }
 
             function renderSemesterRaportTable(appData) {
+                const savedSemState = captureSingleTableState(dtRaportSemester, '#filter-kelas-semester', 3);
                 if ($.fn.DataTable.isDataTable('#table-raport-semester')) {
                     $('#table-raport-semester').DataTable().destroy();
                 }
@@ -5113,6 +5369,8 @@
                     var val = $.fn.dataTable.util.escapeRegex(this.value);
                     dtRaportSemester.column(3).search(val ? '^' + val + '$' : '', true, false).draw();
                 });
+
+                restoreSingleTableState(dtRaportSemester, savedSemState, '#filter-kelas-semester');
             }
 
             function buildSemesterRaportSheetHtml(namaSantri, interactive, mode) {
